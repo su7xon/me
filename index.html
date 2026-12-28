@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Name — Freelance Web &amp; App Developer, UI/UX Designer</title>
-  <meta name="description" content="Independent freelance web developer, app developer, UI/UX designer, graphic designer, and photographer. Available worldwide." />
+  <title>Ayush — Full Stack, GenAI &amp; Agentic Developer</title>
+  <meta name="description" content="Ayush — Intern at @L&amp;T, 5x Hackathon Winner, SIH 2025 Finalist, IDE Bootcamp 2026 Winner, Ex-SDE at @Infotech. Full Stack, Agentic AI, Blockchain, GenAI &amp; Automation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
@@ -19,6 +19,7 @@
     })();
   </script>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="board.css" />
 </head>
 <body>
   <a class="skip-link" href="#home">Skip to content</a>
@@ -28,13 +29,15 @@
     <div class="ld__bg"></div>
     <div class="ld__inner">
       <div class="ld__pills" id="ldPills">
-        <span class="ld__pill" style="--pill:#22304a;--dir:-1;--d:0ms">Web Developer</span>
-        <span class="ld__pill" style="--pill:#4a3540;--dir:1;--d:45ms">App Developer</span>
-        <span class="ld__pill" style="--pill:#7a8670;--dir:-1;--d:90ms">UI/UX Designer</span>
-        <span class="ld__pill" style="--pill:#a4552c;--dir:1;--d:135ms">Graphic Designer</span>
+        <span class="ld__pill" style="--pill:#2a2626;--dir:-1;--k:0">Ayush</span>
+        <span class="ld__pill" style="--pill:#22304a;--dir:1;--k:1">Web development</span>
+        <span class="ld__pill" style="--pill:#3b2938;--dir:-1;--k:2">App development</span>
+        <span class="ld__pill" style="--pill:#5a6b5c;--dir:1;--k:3">UI/UX design</span>
+        <span class="ld__pill" style="--pill:#a4552c;--dir:-1;--k:4">Graphic design</span>
+        <span class="ld__pill" style="--pill:#8d7878;--dir:1;--k:5">Photography</span>
       </div>
-      <div class="ld__bottom">
-        <div class="ld__count mono" id="ldCount">00%</div>
+      <div class="ld__hud">
+        <div class="ld__count mono" id="ldCount">000</div>
         <div class="ld__bar"><span id="ldFill"></span></div>
         <div class="ld__label mono">LOADING PORTFOLIO</div>
       </div>
@@ -50,6 +53,7 @@
         <a href="#app-developer" class="hdr__link" data-room="app">App Development</a>
         <a href="#ui-ux-designer" class="hdr__link" data-room="uiux">UI/UX Design</a>
         <a href="#graphic-designer" class="hdr__link" data-room="graphic">Graphic Design</a>
+        <a href="#board" class="hdr__link" data-section="board">Pinboard</a>
         <a href="#about" class="hdr__link" data-section="about">My story</a>
         <a href="#contact-footer" class="hdr__link" data-open-hire>Contact</a>
       </nav>
@@ -76,6 +80,7 @@
       <a href="#app-developer" data-room="app">App Development</a>
       <a href="#ui-ux-designer" data-room="uiux">UI/UX Design</a>
       <a href="#graphic-designer" data-room="graphic">Graphic Design</a>
+      <a href="#board" data-section="board">Pinboard</a>
       <a href="#about" data-section="about">My story</a>
       <a href="#contact-footer" data-open-hire>Contact</a>
     </nav>
@@ -104,11 +109,11 @@
         <div class="hero__left">
           <p class="eyebrow rv" style="--rv-d:80ms">
             <span class="dot"></span>
-            <span>Independent Freelancer</span>
+            <span>Intern at @L&amp;T &middot; 5x Hackathon Winner &middot; SIH '25 Finalist</span>
           </p>
 
           <h1 class="h1 hero__title">
-            <span class="line"><span>Hi, I'm Your Name.</span></span>
+            <span class="line"><span>Hi, I'm Ayush.</span></span>
             <span class="line"><span class="muted">I am a</span></span>
           </h1>
 
@@ -123,13 +128,19 @@
               <div class="cal__sheet cal__sheet--back" aria-hidden="true"></div>
               <div class="cal__sheet cal__sheet--base">
                 <div class="cal__holes" aria-hidden="true"></div>
-                <p class="cal__role" id="calRoleBase">Web Developer</p>
+                <p class="cal__role" id="calRoleBase">Full Stack Developer</p>
                 <span class="cal__count mono" id="calCount">01 / 05</span>
               </div>
               <div class="cal__leaf" id="calLeaf" aria-hidden="true">
-                <div class="cal__holes"></div>
-                <p class="cal__role" id="calRoleLeaf">Web Developer</p>
+                <div class="cal__leaf-front">
+                  <div class="cal__holes"></div>
+                  <p class="cal__role" id="calRoleLeaf">Full Stack Developer</p>
+                </div>
+                <div class="cal__leaf-back">
+                  <div class="cal__holes"></div>
+                </div>
               </div>
+              <div class="cal__cast" id="calCast" aria-hidden="true"></div>
               <div class="cal__stack" aria-hidden="true"></div>
             </div>
           </div>
@@ -147,7 +158,14 @@
 
         <div class="hero__right rv" style="--rv-d:220ms">
           <div class="hero__portrait-wrap">
-            <img class="hero__photo" src="images/portrait-cutout.png" alt="Your Name portrait" />
+            <span class="hero__deva" lang="hi" aria-hidden="true">आयुष</span>
+            <div class="hero__figure" style="--ar:458/757">
+              <img class="hero__photo" src="images/portrait-cutout.png" alt="Ayush portrait" />
+              <img class="hero__tee" src="images/portrait-lettering.png" alt="" aria-hidden="true" />
+            </div>
+            <div class="sticker sticker--a">5&times; winner<small>Hackathons</small></div>
+            <div class="sticker sticker--b">SIH '25<small>National finalist</small></div>
+            <div class="sticker sticker--c">Intern<small>@L&amp;T</small></div>
 
             <button class="ability-pill" id="openAbilityCard" type="button">
               <span class="ability-pill__shine" aria-hidden="true"></span>
@@ -157,10 +175,10 @@
         </div>
       </div>
 
-      <div class="hero__meta">
+      <div class="hero__meta rv">
         <div class="hero__meta-inner shell mono">
-          <span>AVAILABLE FOR WORK</span>
-          <span>REMOTE-FIRST, WORLDWIDE</span>
+          <span>HALDWANI, UTTARAKHAND, INDIA</span>
+          <span>EX-SDE @INFOTECH &middot; INTERN @L&amp;T</span>
           <a href="#works" class="hero__scroll-cue" data-section="works">SCROLL TO EXPLORE &darr;</a>
         </div>
       </div>
@@ -168,13 +186,14 @@
 
     <!-- ===== SECTION 2: DOORS / WORK ===== -->
     <section id="works" class="doors">
-      <div class="doors__wall" aria-hidden="true"></div>
-      <div class="doors__glow" id="doorsGlow" aria-hidden="true"></div>
+      <div class="doors__camera" id="doorsCamera">
+        <div class="doors__wall" aria-hidden="true"></div>
+        <div class="doors__glow" id="doorsGlow" aria-hidden="true"></div>
 
-      <div class="doors__inner shell">
-        <h2 class="doors__title">
-          <span class="line"><span>Magic happens behind the doors</span></span>
-        </h2>
+        <div class="doors__inner shell">
+          <h2 class="doors__title" id="doorsTitle" aria-label="Magic happens behind the doors">
+            <span class="doors__type" id="doorsType"></span><span class="doors__caret" aria-hidden="true"></span>
+          </h2>
 
         <div class="doors__stage" id="doorsStage">
           <div class="door-row" id="doorRow">
@@ -233,11 +252,76 @@
         </div>
       </div>
 
-      <div class="doors__baseboard" aria-hidden="true"></div>
-      <div class="doors__floor" aria-hidden="true"></div>
+        <div class="doors__baseboard" aria-hidden="true"></div>
+        <div class="doors__floor" aria-hidden="true"></div>
+      </div>
 
       <!-- Custom magnetic cursor pill over doors -->
       <div class="door-cursor" id="doorCursor" aria-hidden="true">Click to enter</div>
+    </section>
+
+    <!-- ===== TAPE ===== -->
+    <div class="tape">
+      <div class="tape__run">
+        <ul class="tape__set">
+          <li>Full stack</li><li>Agentic AI</li><li>GenAI</li><li>Blockchain</li><li>Automation</li><li>UI/UX</li><li>Open source</li><li>Pitch decks</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===== PINBOARD (pins are built in board.js) ===== -->
+    <section id="board" class="board" aria-labelledby="boardTitle">
+      <div class="shell">
+        <div class="board__head">
+          <h2 class="board__title" id="boardTitle">Everything I've pinned&nbsp;up</h2>
+          <p class="board__sub">Projects, decks and experiments on one wall. Open a pin, or save the ones you like.</p>
+        </div>
+        <div class="board__chips" id="boardChips" role="group" aria-label="Filter pins">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="web" aria-pressed="false">Web</button>
+        <button type="button" data-filter="app" aria-pressed="false">Apps</button>
+        <button type="button" data-filter="uiux" aria-pressed="false">UI/UX</button>
+        <button type="button" data-filter="graphic" aria-pressed="false">Graphics</button>
+        <button type="button" data-filter="saved" aria-pressed="false">Saved <span id="savedCount">0</span></button>
+        </div>
+      </div>
+      <div class="board__wall" id="boardWall"></div>
+      <p class="board__empty" id="boardEmpty" hidden>Nothing saved yet. Press Save on any pin and it shows up here.</p>
+    </section>
+
+    <!-- ===== BENTO ===== -->
+    <section class="about-bento" aria-labelledby="bentoTitle">
+      <div class="shell">
+        <h2 class="bento__title" id="bentoTitle">How I work, in four boxes</h2>
+        <div class="bento">
+          <div class="tile tile--say">
+            <p id="sayText">I build full-stack products and AI agents, and I like taking them from a rough architecture sketch to a live, working demo in 24 to 48 hours.</p>
+          </div>
+          <div class="tile tile--orbit">
+            <div class="orbit" id="orbit">
+              <div class="orbit__me"><img src="images/portrait-cutout.png" alt="" loading="lazy" /></div>
+            </div>
+          </div>
+          <div class="tile tile--wins">
+            <p class="wins__n">5&times;</p>
+            <p class="wins__t">hackathon<br />winner</p>
+            <div class="wins__fan">
+              <span style="--i:0;--c:#22304a;--t:#f4f0eb">SIH 2025<br />finalist</span>
+              <span style="--i:1;--c:#fbf8f3;--t:#1a1818">5 hackathon<br />wins</span>
+              <span style="--i:2;--c:#1a1818;--t:#f4f0eb">IDE Bootcamp<br />2026 winner</span>
+            </div>
+          </div>
+          <div class="tile tile--sky" id="skyTile">
+            <p class="sky__text">Haldwani, Uttarakhand<span id="skyTime"></span></p>
+            <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <circle id="skyOrb" cx="200" cy="60" r="24" />
+              <path class="sky__h1" d="M0 150 L70 88 L118 126 L190 62 L262 132 L320 92 L400 150 V260 H0z" />
+              <path class="sky__h2" d="M0 186 L60 146 L132 184 L214 128 L290 182 L352 150 L400 180 V260 H0z" />
+              <path class="sky__h3" d="M0 226 Q90 180 180 214 T400 204 V260 H0z" />
+            </svg>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== SECTION 3: MY STORY / SCROLL TIMELINE ===== -->
@@ -250,8 +334,13 @@
           <div class="story__dial" id="storyDial" aria-hidden="true"></div>
           <p class="eyebrow"><span class="dot"></span> <span>My story</span></p>
           <h2 class="story__heading">Let's go back in time.</h2>
-          <p class="story__year" id="bigYear">2026</p>
-          <p class="story__range mono" id="yearRange">OCT 2026 — NOW</p>
+          <p class="story__year" id="bigYear" aria-label="2026">
+            <span class="yr-col"><span class="yr-strip"><span>2</span></span></span>
+            <span class="yr-col"><span class="yr-strip"><span>0</span></span></span>
+            <span class="yr-col"><span class="yr-strip"><span>2</span></span></span>
+            <span class="yr-col"><span class="yr-strip" id="yrDigit4"><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></span></span>
+          </p>
+          <p class="story__range mono" id="yearRange">2026 &mdash; PRESENT</p>
           <div class="story__progress mono">
             <span class="story__clock-ico" aria-hidden="true">&#8634;</span>
             <strong id="stepNow">01</strong>
@@ -266,58 +355,58 @@
             <span class="story__track-fill" id="storyTrackFill"></span>
           </div>
 
-          <article class="tl-item active" data-year="2026" data-range="OCT 2026 — NOW" data-hue="peach">
+          <article class="tl-item active" data-year="2026" data-range="2026 — PRESENT" data-hue="peach">
             <span class="tl-item__dot tl-item__dot--live" aria-hidden="true"></span>
-            <span class="tl-item__date mono">OCT 2026 — NOW</span>
-            <h3>Independent freelancer</h3>
-            <p class="tl-item__sub">Working for myself, remote-first</p>
+            <span class="tl-item__date mono">2026 &mdash; PRESENT</span>
+            <h3>Software Engineering Intern</h3>
+            <p class="tl-item__sub">L&amp;T Technology Services (@L&amp;T)</p>
             <ul>
-              <li>Websites, iOS apps, interfaces and brand creatives, carried from the first sketch to launch.</li>
-              <li>Working directly with clients, wherever they are.</li>
+              <li>Building full-stack engineering tools, GenAI automation workflows, and production web interfaces.</li>
+              <li>Collaborating across engineering teams to ship scalable, high-reliability features.</li>
             </ul>
           </article>
 
-          <article class="tl-item" data-year="2026" data-range="JUL 2026 — SEP 2026" data-hue="rose">
+          <article class="tl-item" data-year="2026" data-range="IDE BOOTCAMP 2026 · 5X WINNER" data-hue="rose">
             <span class="tl-item__dot" aria-hidden="true"></span>
-            <span class="tl-item__date mono">JUL 2026 — SEP 2026</span>
-            <h3>Graphic designer</h3>
-            <p class="tl-item__sub">Your Company LLC</p>
+            <span class="tl-item__date mono">IDE BOOTCAMP 2026</span>
+            <h3>IDE Bootcamp 2026 Winner &amp; 5x Hackathon Winner</h3>
+            <p class="tl-item__sub">National Innovation &amp; Product Sprints</p>
             <ul>
-              <li>Managed visual content across social media handles for client brands.</li>
-              <li>Designed social media creatives, stories and carousels, keeping every brand consistent.</li>
+              <li>Won 5 hackathons including IDE Bootcamp 2026 by shipping Agentic AI, GenAI, and Blockchain prototypes.</li>
+              <li>Took products from rapid architecture and UI design to live working demos in 24&ndash;48 hours.</li>
             </ul>
           </article>
 
-          <article class="tl-item" data-year="2026" data-range="JAN 2026 — JUN 2026" data-hue="sage">
+          <article class="tl-item" data-year="2025" data-range="SMART INDIA HACKATHON 2025" data-hue="sage">
             <span class="tl-item__dot" aria-hidden="true"></span>
-            <span class="tl-item__date mono">JAN 2026 — JUN 2026</span>
-            <h3>UI/UX designer</h3>
-            <p class="tl-item__sub">Your Company, Your City</p>
+            <span class="tl-item__date mono">SIH 2025</span>
+            <h3>Smart India Hackathon Finalist</h3>
+            <p class="tl-item__sub">SIH 2025 National Finals</p>
             <ul>
-              <li>Designed interfaces and flows for web and mobile products, balancing clarity with speed.</li>
-              <li>Built reusable component libraries and interactive prototypes for engineering handoff.</li>
+              <li>Led full-stack development, agentic automation pipelines, and system integration for a national problem statement.</li>
+              <li>Designed clean user flows and real-time dashboards judged across multiple evaluation rounds.</li>
             </ul>
           </article>
 
-          <article class="tl-item" data-year="2025" data-range="JAN 2025 — MAY 2025" data-hue="slate">
+          <article class="tl-item" data-year="2024" data-range="EX-SDE · INFOTECH" data-hue="slate">
             <span class="tl-item__dot" aria-hidden="true"></span>
-            <span class="tl-item__date mono">JAN 2025 — MAY 2025</span>
-            <h3>Graphic designer intern</h3>
-            <p class="tl-item__sub">Your Studio, Remote</p>
+            <span class="tl-item__date mono">EX-SDE</span>
+            <h3>Software Development Engineer</h3>
+            <p class="tl-item__sub">@Infotech</p>
             <ul>
-              <li>Designed pitch decks and presentations that communicate ideas clearly.</li>
-              <li>Created social media creatives and visual assets for branding and marketing.</li>
+              <li>Engineered full-stack web services, REST APIs, and responsive front-end applications.</li>
+              <li>Automated repetitive workflows and deployment checks to accelerate release cycles.</li>
             </ul>
           </article>
 
-          <article class="tl-item" data-year="2022" data-range="JUL 2022 — MAY 2026" data-hue="amber">
+          <article class="tl-item" data-year="2023" data-range="OPEN SOURCE &amp; FULL STACK" data-hue="amber">
             <span class="tl-item__dot" aria-hidden="true"></span>
-            <span class="tl-item__date mono">JUL 2022 — MAY 2026</span>
-            <h3>B.Tech, Computer Science</h3>
-            <p class="tl-item__sub">Your University</p>
+            <span class="tl-item__date mono">2023 &mdash; ONGOING</span>
+            <h3>Open Source Contributor &amp; Builder</h3>
+            <p class="tl-item__sub">Haldwani, Uttarakhand, India</p>
             <ul>
-              <li>Four years of computer science: code in the classroom and design on the side.</li>
-              <li>Built interfaces, mobile experiments, and visual systems for real-world products.</li>
+              <li>Contributing to open-source GenAI tools, agentic frameworks, and Web3/blockchain developer kits.</li>
+              <li>Bridging clean product design with full-stack engineering and automation.</li>
             </ul>
           </article>
         </div>
@@ -366,6 +455,7 @@
           <p class="sf__head mono">NAVIGATE</p>
           <div class="sf__links">
             <a href="#home" data-section="home">Home</a>
+            <a href="#board" data-section="board">Pinboard</a>
             <a href="#about" data-section="about">My story</a>
             <a href="#contact-footer" data-open-hire>Contact</a>
           </div>
@@ -382,17 +472,45 @@
       </div>
 
       <div class="sf__bottom">
-        <span>&copy; 2026 Your Name. Designed and built by Your Name.</span>
+        <span>&copy; 2026 Ayush. Designed and built in Haldwani, India.</span>
         <div class="sf__bottom-right">
           <button class="sf__legal-btn" type="button" id="openLegalBtn">Privacy &amp; credits</button>
           <a href="#home" data-section="home">Back to top &uarr;</a>
         </div>
       </div>
     </div>
+    <div class="wordmark" aria-hidden="true"><span style="--n:0">A</span><span style="--n:1">Y</span><span style="--n:2">U</span><span style="--n:3">S</span><span style="--n:4">H</span></div>
   </footer>
 
-  <!-- Floating Back to Top Pill -->
-  <button class="to-top" id="toTopBtn" type="button" aria-label="Back to top">&uarr;</button>
+  <!-- Floating Back to Top Pill with SVG Progress Ring -->
+  <button class="to-top" id="toTopBtn" type="button" aria-label="Back to top">
+    <svg class="to-top__ring" viewBox="0 0 52 52" aria-hidden="true">
+      <circle class="to-top__track" cx="26" cy="26" r="23" />
+      <circle class="to-top__fill" id="toTopRing" cx="26" cy="26" r="23" />
+    </svg>
+    <span class="to-top__arrow" aria-hidden="true">&uarr;</span>
+  </button>
+
+  <!-- ===== PIN DETAIL ===== -->
+  <div class="pinm" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinmTitle" hidden>
+    <div class="pinm__backdrop" data-close-pin></div>
+    <div class="pinm__card">
+      <div class="pinm__plate"></div>
+      <div class="pinm__art" id="pinmArt"></div>
+      <div class="pinm__info">
+        <div class="pinm__bar">
+          <button type="button" id="pinmSave">Save</button>
+          <button type="button" id="pinmClose" data-close-pin>Close</button>
+        </div>
+        <p id="pinmLabel"></p>
+        <h3 id="pinmTitle"></h3>
+        <p id="pinmDesc"></p>
+        <ul id="pinmTags"></ul>
+        <button type="button" id="pinmRoom"></button>
+        <div class="pinm__more"><h4>More like this</h4><div id="pinmMore"></div></div>
+      </div>
+    </div>
+  </div>
 
   <!-- ===== OVERLAY 1: EMBEDDED ROOM VIEW (Web / App / UI-UX / Graphic / Photography) ===== -->
   <div class="room-overlay" id="roomOverlay" role="dialog" aria-modal="true" aria-labelledby="roomTitle" hidden>
@@ -410,14 +528,14 @@
 
     <div class="ability-modal__top">
       <div class="ability-modal__brand">
-        <span class="mono">YOUR NAME</span>
+        <span class="mono">AYUSH</span>
         <strong>Ability card</strong>
       </div>
       <button class="ability-modal__close" id="closeAbilityModal" type="button">&times; Close</button>
     </div>
 
     <div class="ability-modal__loader" id="abilityLoader">
-      <p class="ability-modal__loader-name">YOUR NAME</p>
+      <p class="ability-modal__loader-name">AYUSH</p>
       <div class="ability-modal__loader-bar"><span id="abilityLoaderFill"></span></div>
       <p class="ability-modal__loader-pct mono" id="abilityLoaderPct">LOADING THE CARD 00%</p>
     </div>
@@ -426,43 +544,44 @@
       <div class="ability-card" id="abilityCard" tabindex="0">
         <!-- FRONT FACE -->
         <div class="ability-card__face ability-card__front">
+          <div class="ability-card__ember-wipe" id="abilityEmberWipe" aria-hidden="true"></div>
           <div class="ability-card__holo" id="abilityHolo" aria-hidden="true"></div>
           <div class="ability-card__sparkles" aria-hidden="true"></div>
           <div class="ability-card__border">
             <div class="ability-card__banner">
-              <span class="ability-card__title">Your Name</span>
-              <span class="ability-card__lv mono">LVL 26</span>
+              <span class="ability-card__title">Ayush</span>
+              <span class="ability-card__lv mono">5X WINNER</span>
             </div>
             <div class="ability-card__art">
-              <img class="ability-card__photo" src="images/portrait-cutout.png" alt="Your Name portrait" />
-              <span class="ability-card__edition mono">FREELANCE EDITION</span>
+              <img class="ability-card__photo" src="images/portrait-cutout.png" alt="Ayush portrait" />
+              <span class="ability-card__edition mono">L&amp;T INTERN &middot; EX-SDE</span>
             </div>
             <div class="ability-card__stats">
               <div class="stat-row">
-                <span>Web Development</span>
+                <span>Full Stack Dev</span>
+                <div class="stat-pips" data-score="95"></div>
+                <strong class="mono">95</strong>
+              </div>
+              <div class="stat-row">
+                <span>GenAI &amp; Agents</span>
                 <div class="stat-pips" data-score="90"></div>
                 <strong class="mono">90</strong>
               </div>
               <div class="stat-row">
-                <span>UI/UX Design</span>
+                <span>Blockchain / Web3</span>
                 <div class="stat-pips" data-score="85"></div>
                 <strong class="mono">85</strong>
               </div>
               <div class="stat-row">
-                <span>Graphic Design</span>
-                <div class="stat-pips" data-score="85"></div>
-                <strong class="mono">85</strong>
-              </div>
-              <div class="stat-row">
-                <span>App Development</span>
-                <div class="stat-pips" data-score="75"></div>
-                <strong class="mono">75</strong>
+                <span>Automation &amp; OSS</span>
+                <div class="stat-pips" data-score="90"></div>
+                <strong class="mono">90</strong>
               </div>
             </div>
             <div class="ability-card__foot mono">
-              <span>based Remote</span>
-              <span>works Worldwide</span>
-              <span>replies &lt; 5 hrs</span>
+              <span>Haldwani, IN</span>
+              <span>SIH '25 Finalist</span>
+              <span>IDE '26 Winner</span>
             </div>
           </div>
         </div>
@@ -477,8 +596,8 @@
                 <polygon points="60,12 67,53 108,60 67,67 60,108 53,67 12,60 53,53" fill="currentColor" opacity="0.85" />
               </svg>
             </div>
-            <p class="ability-card__back-title">YOUR NAME</p>
-            <p class="ability-card__back-sub mono">CREATIVE DEVELOPER &amp; DESIGNER</p>
+            <p class="ability-card__back-title">AYUSH</p>
+            <p class="ability-card__back-sub mono">FULL STACK &middot; GENAI &middot; BLOCKCHAIN</p>
           </div>
         </div>
       </div>
@@ -572,13 +691,14 @@
       </div>
       <h3 class="hire-modal__title" id="legalHeading">Privacy &amp; credits</h3>
       <div class="legal-body">
-        <p><strong>Local storage:</strong> This portfolio only stores your light/dark mode preference under <code>portfolio-mode</code> in browser localStorage. No third-party tracking scripts run here.</p>
-        <p><strong>Typography:</strong> Set in Onest, EB Garamond, and JetBrains Mono.</p>
-        <p><strong>Copyright:</strong> &copy; 2026 Your Name. Replace placeholder text, projects, and portrait with your own work.</p>
+        <p><strong>Local storage:</strong> This portfolio stores your light/dark preference (<code>portfolio-mode</code>) and the pins you save (<code>portfolio-saved-pins</code>) in browser localStorage, and nowhere else. No third-party tracking scripts run here.</p>
+        <p><strong>Typography:</strong> Set in Onest, EB Garamond, JetBrains Mono, and Baloo 2.</p>
+        <p><strong>Copyright:</strong> &copy; 2026 Ayush &middot; Haldwani, Uttarakhand, India.</p>
       </div>
     </div>
   </div>
 
   <script src="script.js"></script>
+  <script src="board.js"></script>
 </body>
 </html>

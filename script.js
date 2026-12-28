@@ -20,187 +20,325 @@
   const DOOR_CAPABILITIES = [
     {
       room: 'web',
-      title: 'Web Development',
+      title: 'Web & Full Stack',
       tag: 'FAST, CLEAN, SHIPPED',
       items: [
-        'Custom websites from sketch to launch',
-        'Responsive, accessible front-end systems',
-        'Smooth motion & interactive storytelling',
-        'Performance-focused builds & SEO basics',
-        'CMS, forms & production deployment'
+        'Full-stack web apps (React, Next.js, Node)',
+        'GenAI & Agentic AI workflow dashboards',
+        'Scalable REST/GraphQL APIs & databases',
+        'Blockchain dApps & smart contract UIs',
+        'Open-source tools & CI/CD automation'
       ]
     },
     {
       room: 'app',
-      title: 'App Development',
+      title: 'App & Agent Builds',
       tag: 'SMALL APPS, REAL USE',
       items: [
-        'Native iOS & cross-platform mobile apps',
-        'Clean state & offline-first storage',
-        'REST/GraphQL APIs & backend wiring',
-        'Micro-interactions & haptic feedback',
-        'TestFlight & App Store shipping'
+        'Mobile & cross-platform product builds',
+        'AI copilot & autonomous agent interfaces',
+        'Real-time telemetry & notification flows',
+        'Offline-first sync & local encryption',
+        'Rapid 24-48 hr hackathon MVP shipping'
       ]
     },
     {
       room: 'uiux',
-      title: 'UI/UX Design',
+      title: 'UI/UX & Systems',
       tag: 'RESEARCH FIRST, PIXELS SECOND',
       items: [
-        'Brand & business requirements analysis',
-        'User flows & information architecture',
-        'Wireframes & high-fidelity interface design',
+        'Product architecture & user journey mapping',
+        'Developer & AI tool interface systems',
         'Interactive prototypes & usability testing',
-        'Developer-ready design systems'
+        'High-craft motion & micro-interactions',
+        'Clean handoff & reusable component kits'
       ]
     },
     {
       room: 'graphic',
-      title: 'Graphic Design',
-      tag: 'BRANDS PEOPLE REMEMBER',
+      title: 'Decks & Visuals',
+      tag: 'STORYTELLING THAT WINS',
       items: [
-        'Visual identities & brand guidelines',
-        'Social media carousels & campaign kits',
-        'Pitch decks & editorial layouts',
-        'Posters, print collateral & typography',
-        'Custom iconography & illustration direction'
+        '5x Hackathon & SIH winning pitch decks',
+        'IDE Bootcamp product showcase visuals',
+        'Open-source docs, banners & launch kits',
+        'Social carousels & technical infographics',
+        'Brand identity & poster typography'
       ]
     }
   ];
 
   const ROOM_CONTENT = {
     web: {
-      kicker: 'ROOM 01 · WEB DEVELOPMENT',
+      kicker: 'ROOM 01 · WEB & FULL STACK',
       title: 'Web Development',
-      subtitle: 'Selected web builds focused on motion, speed, and clear product storytelling.',
-      type: 'cards',
+      subtitle: 'Full-stack platforms, GenAI agentic dashboards, and blockchain interfaces built from Haldwani to production.',
+      type: 'stack-mon',
+      cue: 'SCROLL TO EXPLORE',
       projects: [
         {
-          name: 'Studio Showcase Platform',
-          desc: 'Editorial landing page with smooth scroll transitions, interactive grids, and responsive layout.',
-          tags: ['HTML/CSS', 'Vanilla JS', 'Motion'],
-          accent: '#22304a'
+          icon: 'AI',
+          iconBg: '#22304a',
+          cat: 'AGENTIC AI · FULL STACK',
+          name: 'Autonomous Agent Orchestrator',
+          desc: 'Multi-agent GenAI workspace automating research, tool execution, and real-time workflow monitoring.',
+          tags: ['GenAI', 'Agentic Works', 'TypeScript', 'WebSockets'],
+          accent: '#22304a',
+          screenTitle: 'AgentFlow Studio',
+          screenSub: 'Multi-agent pipeline · 12 active nodes',
+          tiles: ['99.4% Uptime', '42ms Latency', 'Auto-Retry', 'Tool Graph']
         },
         {
-          name: 'Interactive Portfolio v2',
-          desc: 'Personal site with spring-physics theme switcher, 3D role card, and room overlays.',
-          tags: ['View Transitions', 'CSS 3D', 'SVG'],
-          accent: '#394b6e'
+          icon: 'BC',
+          iconBg: '#2c3d59',
+          cat: 'BLOCKCHAIN · WEB3',
+          name: 'Zero-Trust Credential Vault',
+          desc: 'Decentralized verification portal using smart contracts and cryptographic proofs for instant tamper-proof audits.',
+          tags: ['Solidity', 'Web3', 'Next.js', 'Smart Contracts'],
+          accent: '#2c3d59',
+          screenTitle: 'ChainVerify Portal',
+          screenSub: 'On-chain attestation & instant hash lookup',
+          tiles: ['Gas Optimized', 'EVM Ready', 'IPFS Pinning', 'Audit Log']
         },
         {
-          name: 'Fintech Calculator Suite',
-          desc: 'Fast, client-side tax and P&L breakdown tools with instant chart feedback.',
-          tags: ['TypeScript', 'Calculations', 'Accessibility'],
-          accent: '#2c3d59'
+          icon: 'LT',
+          iconBg: '#394b6e',
+          cat: 'ENTERPRISE · L&T / INFOTECH',
+          name: 'Automated Release & Telemetry Hub',
+          desc: 'Internal engineering portal streamlining CI pipelines, test coverage reports, and automated incident alerts.',
+          tags: ['Full Stack', 'Automation', 'Node.js', 'CI/CD'],
+          accent: '#394b6e',
+          screenTitle: 'OpsPulse Console',
+          screenSub: 'Automated QA gates & deployment velocity',
+          tiles: ['3.4x Faster', 'Zero-Touch CI', 'Live Logs', 'Role Auth']
         },
         {
-          name: 'SaaS Product Launch Page',
-          desc: 'Conversion-focused marketing site with live interactive UI fragments and pricing toggle.',
-          tags: ['React', 'Performance', 'Design System'],
-          accent: '#1c2840'
+          icon: 'OS',
+          iconBg: '#1c2840',
+          cat: 'OPEN SOURCE · DEVELOPER TOOL',
+          name: 'CLI & SDK Starter Kit',
+          desc: 'Open-source boilerplate for shipping AI-powered web tools with built-in streaming, caching, and rate limits.',
+          tags: ['Open Source', 'CLI', 'REST API', 'Docs'],
+          accent: '#1c2840',
+          screenTitle: 'DevKit OSS',
+          screenSub: '1.2k+ installs · MIT Licensed',
+          tiles: ['Edge Ready', 'Typed SDK', 'CLI Wizard', 'MIT License']
         }
       ]
     },
     app: {
       kicker: 'ROOM 02 · APP DEVELOPMENT',
       title: 'App Development',
-      subtitle: 'Focused mobile utilities and playful experiences built for everyday use.',
-      type: 'cards',
+      subtitle: 'Hackathon-winning mobile experiences, AI copilots, and crisp everyday utilities.',
+      type: 'stack-phone',
+      cue: 'SCROLL TO EXPLORE',
       projects: [
         {
-          name: 'Expense Tracker',
-          desc: 'Minimal personal finance log with category budgets, quick entry, and monthly summaries.',
-          tags: ['iOS', 'Local Storage', 'Charts'],
-          accent: '#4a3540'
+          icon: 'SI',
+          iconBg: '#4a3540',
+          cat: 'SIH 2025 FINALIST · MOBILE',
+          name: 'Smart Civic & Field Companion',
+          desc: 'Real-time mobile app built for Smart India Hackathon 2025 with offline sync, geo-tagging, and AI triage.',
+          tags: ['SIH 2025', 'React Native', 'Offline Sync', 'GenAI'],
+          accent: '#4a3540',
+          screenTitle: 'CivicSync Mobile',
+          screenSub: 'Live field dispatch · Offline queue ready',
+          tiles: ['GPS Lock', 'AI Triage', 'Push Alerts', '98% Sync']
         },
         {
-          name: 'Secret Vault',
-          desc: 'Privacy-first encrypted notes and document locker with biometric lock support.',
-          tags: ['Security', 'Mobile UI', 'Encryption'],
-          accent: '#5d4250'
+          icon: 'ID',
+          iconBg: '#5d4250',
+          cat: 'IDE BOOTCAMP 2026 WINNER',
+          name: 'Voice-First Agentic Assistant',
+          desc: 'Winning prototype from IDE Bootcamp 2026 turning natural voice commands into automated multi-step actions.',
+          tags: ['IDE 2026', 'Voice AI', 'Agents', 'Automation'],
+          accent: '#5d4250',
+          screenTitle: 'EchoAgent App',
+          screenSub: 'Speak once · 5 tasks automated',
+          tiles: ['<300ms', 'Tool Calls', 'Calendar', 'Reminders']
         },
         {
-          name: 'Brick Breaker Arcade',
-          desc: '60fps canvas arcade game with progressive levels, combo multipliers, and crisp sound.',
-          tags: ['Game Loop', 'Canvas', 'Physics'],
-          accent: '#3f2d37'
+          icon: 'W3',
+          iconBg: '#3f2d37',
+          cat: 'MOBILE · BLOCKCHAIN',
+          name: 'Gasless Pay & Split Wallet',
+          desc: 'Clean peer-to-peer Web3 wallet with QR splits, biometric sign-off, and human-readable transaction previews.',
+          tags: ['Blockchain', 'Biometrics', 'Mobile UI', 'Account Abstraction'],
+          accent: '#3f2d37',
+          screenTitle: 'PocketVault',
+          screenSub: 'Instant split · Zero seed phrase UX',
+          tiles: ['FaceID', 'QR Scan', 'Multi-Chain', '0% Friction']
         },
         {
-          name: 'Minimalist Dice',
-          desc: 'Tactile 3D dice roller built for tabletop sessions with custom presets.',
-          tags: ['Gestures', 'Haptics', 'Utility'],
-          accent: '#6a4b5b'
+          icon: 'AU',
+          iconBg: '#6a4b5b',
+          cat: 'UTILITY · AUTOMATION',
+          name: 'Habit & Focus Automator',
+          desc: 'Minimalist mobile tracker that triggers webhooks, focus timers, and daily summaries automatically.',
+          tags: ['Automation', 'iOS / Android', 'Widgets', 'Webhooks'],
+          accent: '#6a4b5b',
+          screenTitle: 'PulseTrack',
+          screenSub: '14-day streak · Automated digest',
+          tiles: ['Deep Work', 'Webhooks', 'Widgets', 'Dark Mode']
         }
       ]
     },
     uiux: {
       kicker: 'ROOM 03 · UI/UX DESIGN',
       title: 'UI/UX Design',
-      subtitle: 'Case studies covering user research, flows, and high-craft interface systems.',
-      type: 'cards',
+      subtitle: 'Interfaces and product systems designed to make complex AI, Web3, and dev tools feel effortless.',
+      type: 'stack-mon',
+      cue: 'SCROLL TO EXPLORE',
       projects: [
         {
-          name: 'Cliq Workspace Redesign',
-          desc: 'Streamlined team messaging navigation and search flows to reduce cognitive load.',
-          tags: ['UX Research', 'Information Arch', 'Figma'],
-          accent: '#7a8670'
+          icon: 'UX',
+          iconBg: '#7a8670',
+          cat: 'PRODUCT DESIGN · GENAI',
+          name: 'Agentic Workflow Canvas UX',
+          desc: 'Replaced dense JSON configs with a clean visual node editor and live step-by-step execution inspector.',
+          tags: ['UX Research', 'Node UI', 'Figma', 'Prototyping'],
+          accent: '#7a8670',
+          screenTitle: 'FlowCanvas UI',
+          screenSub: '40% faster onboarding for non-tech teams',
+          tiles: ['Drag Nodes', 'Live Trace', 'Keyboard First', 'Tokens']
         },
         {
-          name: 'Prime Hostel Booking',
-          desc: 'End-to-end mobile booking flow with clear bed availability, transparent pricing, and reviews.',
-          tags: ['Mobile UX', 'Prototyping', 'User Testing'],
-          accent: '#66705d'
+          icon: 'DS',
+          iconBg: '#66705d',
+          cat: 'DESIGN SYSTEM · FULL STACK',
+          name: 'Unified Engineering Design System',
+          desc: 'Accessible token library with light/dark parity, keyboard navigation, and 45+ production components.',
+          tags: ['Design System', 'Accessibility', 'CSS Tokens', 'Storybook'],
+          accent: '#66705d',
+          screenTitle: 'Foundry UI Kit',
+          screenSub: 'WCAG AA · Zero layout shift',
+          tiles: ['45+ Blocks', 'Dark Mode', 'RTL Safe', 'Motion Spec']
         },
         {
-          name: 'SaaS Pricing & API Explorer',
-          desc: 'Interactive cost estimator and documentation layout designed for developer clarity.',
-          tags: ['Product Design', 'Design System', 'Copy'],
-          accent: '#8b9880'
-        },
-        {
-          name: 'Sneaker Drop Concept',
-          desc: 'High-impact product detail page featuring interactive colorway switcher and sizing guide.',
-          tags: ['E-Commerce', 'Visual UI', 'Micro-interactions'],
-          accent: '#5a6352'
+          icon: 'HK',
+          iconBg: '#8b9880',
+          cat: 'HACKATHON SPRINT · 5X WINNER',
+          name: '48-Hour Product Design Playbook',
+          desc: 'Rapid wireframe-to-interactive-prototype workflow used across 5 winning national hackathon submissions.',
+          tags: ['Rapid UX', 'Pitch Flows', 'Micro-UI', 'User Testing'],
+          accent: '#8b9880',
+          screenTitle: 'SprintKit Flows',
+          screenSub: 'From problem statement to clickable demo',
+          tiles: ['0 -> 1 UX', 'Judge Clarity', 'Live States', 'Edge Cases']
         }
       ]
     },
     graphic: {
-      kicker: 'ROOM 04 · GRAPHIC DESIGN',
+      kicker: 'ROOM 04 · GRAPHIC DESIGN & DECKS',
       title: 'Graphic Design',
-      subtitle: 'Brand campaigns, social kits, and posters pinned along the studio clothesline.',
-      type: 'clothesline',
-      prints: [
-        { title: 'Brand Identity System', meta: '01 · Visual Identity', bg: '#22304a', tilt: '-2.2deg' },
-        { title: 'Social Campaign Series', meta: '02 · Art Direction', bg: '#a4552c', tilt: '1.8deg' },
-        { title: 'Minimalist Product Pack', meta: '03 · Packaging', bg: '#4a3540', tilt: '-1.2deg' },
-        { title: 'Event Poster Collection', meta: '04 · Editorial Print', bg: '#7a8670', tilt: '2.4deg' },
-        { title: 'Startup Pitch Deck', meta: '05 · Presentation', bg: '#2f2a28', tilt: '-1.8deg' }
+      subtitle: 'Hackathon winning decks, product launch kits, and posters pinned across 5 themed clotheslines. Scroll to walk the line.',
+      type: 'worlds',
+      cue: 'SCROLL TO WALK THE LINE',
+      worlds: [
+        {
+          num: '01',
+          name: 'IDE Bootcamp 2026',
+          cat: 'PITCH DECK & LAUNCH · WINNER',
+          wbg: '#1A1818',
+          wfg: '#E8E4E0',
+          wacc: '#C4B0B0',
+          prints: [
+            { title: 'Winning Problem Slide', cap: '01 / 06 · Opening Hook', bg: '#2a2424', dark: true, tilt: '-1.8deg' },
+            { title: 'Agentic Architecture', cap: '02 / 06 · System Diagram', bg: '#22304a', dark: true, tilt: '1.5deg' },
+            { title: 'Live Demo Walkthrough', cap: '03 / 06 · Product Flow', bg: '#3b2938', dark: true, tilt: '-1.2deg' },
+            { title: 'Market & Impact', cap: '04 / 06 · Metrics Grid', bg: '#5a6b5c', dark: true, tilt: '2.1deg' },
+            { title: 'Go-To-Market Roadmap', cap: '05 / 06 · Execution', bg: '#a4552c', dark: true, tilt: '-1.5deg' },
+            { title: 'Finale Trophy Card', cap: '06 / 06 · Winner Badge', bg: '#1e1b1b', dark: true, tilt: '1.2deg' }
+          ]
+        },
+        {
+          num: '02',
+          name: 'SIH 2025 Nationals',
+          cat: 'SYSTEM VISUALS · FINALIST',
+          wbg: '#E8E4E0',
+          wfg: '#1A1818',
+          wacc: '#6B4F4F',
+          prints: [
+            { title: 'SIH Problem Brief', cap: '01 / 06 · Research Insights', bg: '#22304a', dark: false, tilt: '1.6deg' },
+            { title: 'Field Data Pipeline', cap: '02 / 06 · Architecture', bg: '#4a3540', dark: false, tilt: '-2.0deg' },
+            { title: 'Mobile Triage Mock', cap: '03 / 06 · Offline Sync', bg: '#7a8670', dark: false, tilt: '1.3deg' },
+            { title: 'Admin Command View', cap: '04 / 06 · Real-time Map', bg: '#a4552c', dark: false, tilt: '-1.4deg' },
+            { title: 'Scalability Matrix', cap: '05 / 06 · Cloud Infra', bg: '#323a46', dark: false, tilt: '1.9deg' },
+            { title: 'Jury Defense Deck', cap: '06 / 06 · Grand Finale', bg: '#1a1818', dark: false, tilt: '-1.1deg' }
+          ]
+        },
+        {
+          num: '03',
+          name: 'GenAI & Web3 Kits',
+          cat: 'SOCIAL & LAUNCH CAROUSELS',
+          wbg: '#C4B0B0',
+          wfg: '#1A1818',
+          wacc: '#4A3C3C',
+          prints: [
+            { title: 'Agentic AI Playbook', cap: 'Carousel · 6 slides', bg: '#22304a', deck: 'Carousel · 6 slides', tilt: '-1.8deg' },
+            { title: 'Zero-Knowledge Intro', cap: 'Carousel · 5 slides', bg: '#4a3540', deck: 'Carousel · 5 slides', tilt: '1.4deg' },
+            { title: 'Automation Cheatsheet', cap: 'Carousel · 7 slides', bg: '#5a6b5c', deck: 'Carousel · 7 slides', tilt: '-1.2deg' },
+            { title: 'OSS Release Notes', cap: 'Carousel · 4 slides', bg: '#a4552c', deck: 'Carousel · 4 slides', tilt: '1.8deg' },
+            { title: 'Hackathon Checklist', cap: 'Carousel · 5 slides', bg: '#2d2928', deck: 'Carousel · 5 slides', tilt: '-1.5deg' }
+          ]
+        },
+        {
+          num: '04',
+          name: 'Open Source Posters',
+          cat: 'COMMUNITY · BRANDING',
+          wbg: '#6B5C5C',
+          wfg: '#F3EEEC',
+          wacc: '#E8D6D6',
+          prints: [
+            { title: 'Hacktoberfest Haldwani', cap: 'Event Poster', bg: '#1f2937', tilt: '-1.4deg' },
+            { title: 'DevSummit Sticker Pack', cap: 'Identity Set', bg: '#7c2d12', tilt: '1.7deg' },
+            { title: 'CLI Launch Banner', cap: 'Open Graph Art', bg: '#312e81', tilt: '-1.1deg' },
+            { title: 'Builder Manifesto', cap: 'Typography Print', bg: '#18181b', tilt: '1.5deg' }
+          ]
+        },
+        {
+          num: '05',
+          name: 'Identity & Marks',
+          cat: 'LOGOS · TYPOGRAPHY',
+          wbg: '#1A1818',
+          wfg: '#E8E4E0',
+          wacc: '#C4B0B0',
+          prints: [
+            { title: 'AgentFlow Monogram', cap: 'Logomark', bg: '#22304a', dark: true, tilt: '-1.7deg' },
+            { title: 'ChainVerify Seal', cap: 'Badge System', bg: '#4a3540', dark: true, tilt: '1.5deg' },
+            { title: 'OpsPulse Wordmark', cap: 'Typography', bg: '#5a6b5c', dark: true, tilt: '-1.2deg' },
+            { title: 'Uttarakhand Dev Club', cap: 'Community Crest', bg: '#a4552c', dark: true, tilt: '1.9deg' },
+            { title: 'Ayush Personal Stamp', cap: 'Signature Mark', bg: '#2b2626', dark: true, tilt: '-1.4deg' }
+          ]
+        }
       ]
     },
     photo: {
       kicker: 'ROOM 05 · PHOTOGRAPHY',
       title: 'Photography',
-      subtitle: 'An open spatial canvas. Drag anywhere or use arrow keys to explore frames.',
+      subtitle: 'Frames from Haldwani, Uttarakhand & late-night builds. Drag anywhere or press arrow keys + Enter.',
       type: 'spatial',
       frames: [
-        { label: '01 · Morning Light', x: 70, y: 55, bg: 'linear-gradient(155deg,#4f453d,#241f1c)' },
-        { label: '02 · Street Geometry', x: 320, y: 30, bg: 'linear-gradient(155deg,#33404f,#171d24)' },
-        { label: '03 · Concrete & Shadow', x: 575, y: 80, bg: 'linear-gradient(155deg,#4a4440,#1c1a19)' },
-        { label: '04 · Dusk Horizon', x: 185, y: 315, bg: 'linear-gradient(155deg,#6b4836,#281a14)' },
-        { label: '05 · Quiet Corner', x: 455, y: 335, bg: 'linear-gradient(155deg,#3d4a3f,#19201a)' },
-        { label: '06 · Monochrome Study', x: 730, y: 270, bg: 'linear-gradient(155deg,#55514e,#1f1d1c)' }
+        { label: '01 · Haldwani Dawn', x: 60, y: 40, z: 1.04, fx: '10px', fy: '-12px', fr: '1.8deg', fdl: '0s', b: '0.05s', bg: 'linear-gradient(155deg,#5a4b3f,#1f1a16)' },
+        { label: '02 · Foothill Mist', x: 330, y: 20, z: 0.94, fx: '-9px', fy: '11px', fr: '-1.4deg', fdl: '-2.5s', b: '0.12s', bg: 'linear-gradient(155deg,#334352,#141a21)' },
+        { label: '03 · Hackathon 3AM', x: 610, y: 65, z: 1.08, fx: '12px', fy: '8px', fr: '1.2deg', fdl: '-5s', b: '0.18s', bg: 'linear-gradient(155deg,#4f4048,#1b1619)' },
+        { label: '04 · Mountain Highway', x: 170, y: 315, z: 0.98, fx: '-11px', fy: '-9px', fr: '-1.6deg', fdl: '-1.5s', b: '0.24s', bg: 'linear-gradient(155deg,#6b4836,#241712)' },
+        { label: '05 · Quiet Pine Trail', x: 465, y: 335, z: 1.05, fx: '8px', fy: '12px', fr: '1.5deg', fdl: '-4s', b: '0.30s', bg: 'linear-gradient(155deg,#3d4d40,#171e18)' },
+        { label: '06 · Concrete & Neon', x: 750, y: 275, z: 0.95, fx: '-8px', fy: '-10px', fr: '-1.2deg', fdl: '-6.5s', b: '0.36s', bg: 'linear-gradient(155deg,#524e4b,#1d1b1a)' },
+        { label: '07 · Nainital Dusk', x: 960, y: 90, z: 1.02, fx: '10px', fy: '9px', fr: '1.4deg', fdl: '-3.2s', b: '0.42s', bg: 'linear-gradient(155deg,#3c3852,#15131f)' },
+        { label: '08 · Studio Desk', x: 980, y: 360, z: 0.96, fx: '-10px', fy: '10px', fr: '-1.5deg', fdl: '-7.5s', b: '0.48s', bg: 'linear-gradient(155deg,#5c493e,#1c1714)' }
       ]
     }
   };
 
   /* ------------------------------------------------------------------------
-     1. PRELOADER & REVEAL CHOREOGRAPHY
+     1. PRELOADER & REVEAL CHOREOGRAPHY (6 staggered pills + curtain wipe)
      ------------------------------------------------------------------------ */
   function initPreloader() {
     const loader = document.getElementById('preloader');
     const count = document.getElementById('ldCount');
     const fill = document.getElementById('ldFill');
+    const pills = loader ? Array.from(loader.querySelectorAll('.ld__pill')) : [];
     if (!loader) {
       document.body.classList.add('ready');
       return;
@@ -212,23 +350,28 @@
       return;
     }
 
+    // Stagger pills in
+    pills.forEach((pill, i) => {
+      setTimeout(() => pill.classList.add('on'), 60 + i * 65);
+    });
+
     let pct = 0;
     const step = () => {
-      pct = Math.min(100, pct + Math.floor(Math.random() * 14) + 9);
-      if (count) count.textContent = String(pct).padStart(2, '0') + '%';
-      if (fill) fill.style.width = pct + '%';
+      pct = Math.min(100, pct + Math.floor(Math.random() * 11) + 7);
+      if (count) count.textContent = String(pct).padStart(3, '0');
+      if (fill) fill.style.transform = `scaleX(${(pct / 100).toFixed(3)})`;
 
       if (pct < 100) {
-        setTimeout(step, 42);
+        setTimeout(step, 38);
       } else {
         setTimeout(() => {
-          loader.classList.add('leaving');
-          document.body.classList.add('ready');
-          setTimeout(() => loader.classList.add('done'), 900);
-        }, 160);
+          loader.classList.add('out');
+          setTimeout(() => document.body.classList.add('ready'), 260);
+          setTimeout(() => loader.classList.add('done'), 980);
+        }, 320);
       }
     };
-    setTimeout(step, 60);
+    setTimeout(step, 90);
   }
 
   /* ------------------------------------------------------------------------
@@ -274,16 +417,25 @@
           hdr.classList.remove('away');
         }
       }
+      const footerEl = document.getElementById('contact-footer');
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const scrollPct = Math.max(0, Math.min(1, y / maxScroll));
+
       if (toTop) {
-        toTop.classList.toggle('show', y > window.innerHeight * 0.7);
+        toTop.style.setProperty('--scroll-p', scrollPct.toFixed(3));
+        const nearFooter = footerEl && footerEl.getBoundingClientRect().top < window.innerHeight - 60;
+        toTop.classList.toggle('show', y > window.innerHeight * 0.65 && !nearFooter);
       }
 
       // Active nav highlight by scroll section
       const worksEl = document.getElementById('works');
       const aboutEl = document.getElementById('about');
+      const boardEl = document.getElementById('board');
       let current = 'home';
       if (aboutEl && y + window.innerHeight * 0.4 >= aboutEl.offsetTop) {
         current = 'about';
+      } else if (boardEl && y + window.innerHeight * 0.4 >= boardEl.offsetTop) {
+        current = 'board';
       } else if (worksEl && y + window.innerHeight * 0.4 >= worksEl.offsetTop) {
         current = 'works';
       }
@@ -322,7 +474,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. HANGING PULL CORD PHYSICS + VIEW TRANSITIONS DARK MODE
+     4. HANGING PULL CORD S-CURVE WHIP PHYSICS + VIEW TRANSITIONS DARK MODE
      ------------------------------------------------------------------------ */
   function toggleThemeMode() {
     const html = document.documentElement;
@@ -351,10 +503,13 @@
 
     const restX = 40;
     const restY = 264;
-    let x = restX;
-    let y = restY;
-    let vx = 0;
-    let vy = 0;
+    // 3 dynamic nodes below anchor (40,0) for realistic S-curve whip physics
+    const nodes = [
+      { x: restX, y: restY * 0.34, vx: 0, vy: 0, rx: restX, ry: restY * 0.34 },
+      { x: restX, y: restY * 0.68, vx: 0, vy: 0, rx: restX, ry: restY * 0.68 },
+      { x: restX, y: restY, vx: 0, vy: 0, rx: restX, ry: restY }
+    ];
+
     let dragging = false;
     let startClientX = 0;
     let startClientY = 0;
@@ -362,41 +517,64 @@
     let pulledEnough = false;
     let rafId = null;
 
-    function drawRope(px, py) {
-      const cx = (restX + px) * 0.5 + (px - restX) * 0.2;
-      const cy = py * 0.52;
-      const d = `M${restX} 0 Q${cx.toFixed(1)} ${cy.toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)}`;
+    function drawRope() {
+      const n0 = nodes[0], n1 = nodes[1], n2 = nodes[2];
+      const d = `M${restX} 0 C${n0.x.toFixed(1)} ${n0.y.toFixed(1)}, ${n1.x.toFixed(1)} ${n1.y.toFixed(1)}, ${n2.x.toFixed(1)} ${n2.y.toFixed(1)}`;
       rope.setAttribute('d', d);
       if (ropeShadow) ropeShadow.setAttribute('d', d);
       if (ropeBraid) ropeBraid.setAttribute('d', d);
-      hit.style.transform = `translate(${(px - restX).toFixed(1)}px, ${(py - restY).toFixed(1)}px)`;
+      hit.style.transform = `translate(${(n2.x - restX).toFixed(1)}px, ${(n2.y - restY).toFixed(1)}px)`;
     }
 
     function tick() {
+      let moving = dragging;
       if (!dragging) {
-        const k = 0.14;
-        const damp = 0.84;
-        vx = (vx + (restX - x) * k) * damp;
-        vy = (vy + (restY - y) * k) * damp;
-        x += vx;
-        y += vy;
-        drawRope(x, y);
-
-        if (Math.abs(x - restX) < 0.08 && Math.abs(y - restY) < 0.08 && Math.abs(vx) < 0.08 && Math.abs(vy) < 0.08) {
-          x = restX;
-          y = restY;
-          vx = 0;
-          vy = 0;
-          drawRope(x, y);
-          rafId = null;
-          return;
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          const prev = i === 0 ? { x: restX, y: 0 } : nodes[i - 1];
+          const next = i < nodes.length - 1 ? nodes[i + 1] : null;
+          const targetX = next ? (prev.x * 0.45 + next.x * 0.35 + n.rx * 0.2) : n.rx;
+          const targetY = next ? (prev.y * 0.45 + next.y * 0.35 + n.ry * 0.2) : n.ry;
+          const k = i === 2 ? 0.16 : 0.22;
+          const damp = i === 2 ? 0.86 : 0.82;
+          n.vx = (n.vx + (targetX - n.x) * k) * damp;
+          n.vy = (n.vy + (targetY - n.y) * k) * damp;
+          n.x += n.vx;
+          n.y += n.vy;
+          if (Math.abs(n.x - n.rx) > 0.08 || Math.abs(n.y - n.ry) > 0.08 || Math.abs(n.vx) > 0.08 || Math.abs(n.vy) > 0.08) {
+            moving = true;
+          }
         }
+        drawRope();
+      } else {
+        // Gentle lag on upper rope nodes while dragging
+        nodes[0].x += (restX + (nodes[2].x - restX) * 0.28 - nodes[0].x) * 0.28;
+        nodes[0].y += (nodes[2].y * 0.34 - nodes[0].y) * 0.28;
+        nodes[1].x += (restX + (nodes[2].x - restX) * 0.68 - nodes[1].x) * 0.34;
+        nodes[1].y += (nodes[2].y * 0.68 - nodes[1].y) * 0.34;
+        drawRope();
       }
-      rafId = requestAnimationFrame(tick);
+
+      if (moving) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        nodes.forEach((n) => { n.x = n.rx; n.y = n.ry; n.vx = 0; n.vy = 0; });
+        drawRope();
+        rafId = null;
+      }
     }
 
     function startLoop() {
       if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    // Gentle residual sway when cord drops in after hero
+    if (!reducedMotion) {
+      setTimeout(() => {
+        nodes[1].vx = -4.5;
+        nodes[2].vx = 6.5;
+        startLoop();
+      }, 1750);
     }
 
     hit.addEventListener('pointerdown', (e) => {
@@ -414,10 +592,9 @@
       const dx = e.clientX - startClientX;
       const dy = e.clientY - startClientY;
       movedDist = Math.hypot(dx, dy);
-      x = restX + Math.max(-42, Math.min(42, dx * 0.65));
-      y = restY + Math.max(-18, Math.min(72, dy * 0.85));
-      if (dy > 32) pulledEnough = true;
-      drawRope(x, y);
+      nodes[2].x = restX + Math.max(-52, Math.min(52, dx * 0.78));
+      nodes[2].y = restY + Math.max(-22, Math.min(82, dy * 0.9));
+      if (dy > 28) pulledEnough = true;
     });
 
     function release(e) {
@@ -425,11 +602,16 @@
       dragging = false;
       try { hit.releasePointerCapture(e.pointerId); } catch (err) {}
 
-      // Toggle if clicked OR pulled down meaningfully
       if (movedDist < 8 || pulledEnough) {
         if (movedDist < 8) {
-          vy = 14;
-          vx = (Math.random() - 0.5) * 6;
+          nodes[1].vx = -9;
+          nodes[2].vx = 11;
+          nodes[2].vy = 16;
+        } else {
+          // Whip snap-back impulse opposite release offset
+          nodes[0].vx = (restX - nodes[2].x) * 0.18;
+          nodes[1].vx = -(restX - nodes[2].x) * 0.24;
+          nodes[2].vy = -6;
         }
         toggleThemeMode();
       }
@@ -441,7 +623,9 @@
     hit.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        vy = 14;
+        nodes[1].vx = -8;
+        nodes[2].vx = 10;
+        nodes[2].vy = 14;
         startLoop();
         toggleThemeMode();
       }
@@ -449,17 +633,24 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. 3D FLIP-CALENDAR ROLE CARD
+     5. 3D FLIP-CALENDAR ROLE CARD (with cast shadow & back face toss)
      ------------------------------------------------------------------------ */
   function initRoleCalendar() {
     const cal = document.getElementById('cal');
     const roleBase = document.getElementById('calRoleBase');
     const roleLeaf = document.getElementById('calRoleLeaf');
     const leaf = document.getElementById('calLeaf');
+    const cast = document.getElementById('calCast');
     const count = document.getElementById('calCount');
     if (!cal || !roleBase || !roleLeaf || !leaf) return;
 
-    const roles = ['Web Developer', 'App Developer', 'UI/UX Designer', 'Graphic Designer', 'Photographer'];
+    const roles = [
+      'Full Stack Developer',
+      'GenAI & Agent Builder',
+      'Blockchain Developer',
+      'Automation Engineer',
+      'Open Source Contributor'
+    ];
     let idx = 0;
     let animating = false;
 
@@ -480,44 +671,82 @@
       }
 
       leaf.classList.remove('flipping');
+      if (cast) cast.classList.remove('flipping');
       void leaf.offsetWidth;
       leaf.classList.add('flipping');
+      if (cast) cast.classList.add('flipping');
       setTimeout(() => {
         leaf.classList.remove('flipping');
+        if (cast) cast.classList.remove('flipping');
         animating = false;
-      }, 570);
+      }, 480);
     }
 
-    let timer = setInterval(flipNext, 2600);
+    let timer = setInterval(flipNext, 3000);
     cal.addEventListener('click', () => {
       clearInterval(timer);
       flipNext();
-      timer = setInterval(flipNext, 2600);
+      timer = setInterval(flipNext, 3000);
     });
     cal.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         clearInterval(timer);
         flipNext();
-        timer = setInterval(flipNext, 2600);
+        timer = setInterval(flipNext, 3000);
       }
     });
   }
 
   /* ------------------------------------------------------------------------
-     6. DOORS GALLERY + 3D SWING + MAGNETIC PILL CURSOR
+     6. DOORS GALLERY + TYPEWRITER + STAGGERED BREAKDOWN + 3-STAGE ZOOM
      ------------------------------------------------------------------------ */
   function initDoors(openRoomFn) {
     const section = document.getElementById('works');
+    const camera = document.getElementById('doorsCamera');
     const doors = document.querySelectorAll('.door');
     const info = document.getElementById('doorInfo');
     const infoTag = document.getElementById('doorInfoTag');
     const infoTitle = document.getElementById('doorInfoTitle');
     const infoList = document.getElementById('doorInfoList');
     const cursor = document.getElementById('doorCursor');
+    const titleEl = document.getElementById('doorsTitle');
+    const typeEl = document.getElementById('doorsType');
     if (!section || !doors.length || !info) return;
 
+    let entering = false;
+
+    // Typewriter entrance when #works enters viewport
+    if (titleEl && typeEl) {
+      const fullText = 'Magic happens behind the doors';
+      if (reducedMotion) {
+        typeEl.textContent = fullText;
+        titleEl.classList.add('typed');
+      } else {
+        let typed = false;
+        const obs = new IntersectionObserver((entries) => {
+          if (!typed && entries.some((e) => e.isIntersecting)) {
+            typed = true;
+            obs.disconnect();
+            let i = 0;
+            const typeNext = () => {
+              i += 1;
+              typeEl.textContent = fullText.slice(0, i);
+              if (i < fullText.length) {
+                setTimeout(typeNext, 28);
+              } else {
+                setTimeout(() => titleEl.classList.add('typed'), 650);
+              }
+            };
+            typeNext();
+          }
+        }, { threshold: 0.25 });
+        obs.observe(section);
+      }
+    }
+
     function focusDoor(door) {
+      if (entering) return;
       const idx = Number(door.dataset.door);
       const data = DOOR_CAPABILITIES[idx];
       if (!data) return;
@@ -527,21 +756,67 @@
 
       infoTag.textContent = data.tag;
       infoTitle.textContent = data.title;
-      infoList.innerHTML = data.items.map((item) => `<li>${item}</li>`).join('');
+      infoList.innerHTML = data.items
+        .map((item, i) => `<li style="--li-i:${i}">${item}</li>`)
+        .join('');
       info.classList.remove('side-left', 'side-right');
       info.classList.add(door.dataset.side === 'left' ? 'side-left' : 'side-right', 'show');
     }
 
     function clearDoors() {
+      if (entering) return;
       section.classList.remove('focused');
       doors.forEach((d) => d.classList.remove('active'));
       info.classList.remove('show');
     }
 
+    function enterDoor(door) {
+      const roomKey = door.dataset.room;
+      if (reducedMotion || !camera) {
+        openRoomFn(roomKey);
+        return;
+      }
+      if (entering) return;
+      entering = true;
+
+      // Step 1: restore visibility of all doors, hide cursor & info card
+      section.classList.remove('focused', 'cursor-active');
+      if (cursor) cursor.classList.remove('visible');
+      info.classList.remove('show');
+      doors.forEach((d) => d.classList.remove('active'));
+
+      // Compute zoom focal point to center of clicked door
+      const camRect = camera.getBoundingClientRect();
+      const dRect = door.getBoundingClientRect();
+      const zx = (((dRect.left + dRect.width * 0.5) - camRect.left) / camRect.width) * 100;
+      const zy = (((dRect.top + dRect.height * 0.55) - camRect.top) / camRect.height) * 100;
+      camera.style.setProperty('--zoom-x', zx.toFixed(2) + '%');
+      camera.style.setProperty('--zoom-y', zy.toFixed(2) + '%');
+
+      // Step 2: unlatch brass handle
+      door.classList.add('unlatch');
+      setTimeout(() => {
+        // Step 3: swing door wide open into black interior
+        door.classList.add('entering');
+        setTimeout(() => {
+          // Step 4: zoom camera straight into the open doorway
+          section.classList.add('zooming');
+          setTimeout(() => {
+            openRoomFn(roomKey);
+            setTimeout(() => {
+              section.classList.remove('zooming');
+              door.classList.remove('entering', 'unlatch');
+              entering = false;
+            }, 350);
+          }, 680);
+        }, 200);
+      }, 90);
+    }
+
     doors.forEach((door) => {
       door.addEventListener('mouseenter', () => focusDoor(door));
       door.addEventListener('focus', () => focusDoor(door));
-      door.addEventListener('click', () => openRoomFn(door.dataset.room));
+      door.addEventListener('click', () => enterDoor(door));
     });
 
     const stage = document.getElementById('doorsStage');
@@ -558,11 +833,12 @@
         cx += (tx - cx) * 0.22;
         cy += (ty - cy) * 0.22;
         cursor.style.transform = `translate3d(${(cx + 14).toFixed(1)}px, ${(cy + 14).toFixed(1)}px, 0)`;
-        if (active) requestAnimationFrame(moveCursor);
+        if (active && !entering) requestAnimationFrame(moveCursor);
       }
 
       doors.forEach((door) => {
         door.addEventListener('mouseenter', (e) => {
+          if (entering) return;
           tx = e.clientX;
           ty = e.clientY;
           if (!active) {
@@ -588,132 +864,527 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. EMBEDDED ROOM OVERLAYS (Web, App, UI/UX, Graphic Clothesline, Photo)
+     7. EMBEDDED ROOM OVERLAYS (Stacking 3D Devices, Clothesline Worlds, Spatial Wall + Lightbox)
      ------------------------------------------------------------------------ */
   function initRooms() {
     const overlay = document.getElementById('roomOverlay');
+    const frame = document.getElementById('roomFrame');
     const body = document.getElementById('roomBody');
     const backBtn = document.getElementById('roomBackBtn');
     const navLinks = document.querySelectorAll('.hdr__link');
-    if (!overlay || !body) return;
+    if (!overlay || !body || !frame) return;
+
+    let cleanups = [];
+    function runCleanups() {
+      cleanups.forEach((fn) => fn());
+      cleanups = [];
+    }
+
+    // Shared Full-Screen Lightbox (.lb) for Graphic Prints & Photography
+    function ensureLightbox() {
+      let lb = document.getElementById('roomLightbox');
+      if (lb) return lb;
+      lb = document.createElement('div');
+      lb.id = 'roomLightbox';
+      lb.className = 'lb';
+      lb.hidden = true;
+      lb.setAttribute('role', 'dialog');
+      lb.setAttribute('aria-modal', 'true');
+      lb.innerHTML = `
+        <div class="lb__top">
+          <span class="lb__meta mono" id="lbMeta"></span>
+          <button class="lb__close" id="lbClose" type="button" aria-label="Close lightbox">&times;</button>
+        </div>
+        <div class="lb__stage">
+          <button class="lb__nav" id="lbPrev" type="button" aria-label="Previous">&larr;</button>
+          <div class="lb__card" id="lbCard"></div>
+          <button class="lb__nav" id="lbNext" type="button" aria-label="Next">&rarr;</button>
+        </div>
+        <div class="lb__dots" id="lbDots"></div>
+      `;
+      document.body.appendChild(lb);
+      return lb;
+    }
+
+    function openLightbox(items, startIdx, heading) {
+      const lb = ensureLightbox();
+      const meta = document.getElementById('lbMeta');
+      const card = document.getElementById('lbCard');
+      const dots = document.getElementById('lbDots');
+      const prevBtn = document.getElementById('lbPrev');
+      const nextBtn = document.getElementById('lbNext');
+      const closeBtn = document.getElementById('lbClose');
+      let idx = startIdx;
+
+      function render() {
+        const cur = items[idx];
+        meta.textContent = `${heading} · ${idx + 1} / ${items.length}`;
+        card.style.background = cur.bg || '#22304a';
+        card.style.color = '#f6f3ef';
+        card.innerHTML = `
+          <span class="paper__badge mono">${cur.cat || cur.deck || 'ARCHIVE FRAME'}</span>
+          <div>
+            <h3 style="font-size:1.85rem;line-height:1.1;margin-bottom:0.45rem;">${cur.title || cur.label}</h3>
+            <p class="mono" style="font-size:0.75rem;opacity:0.75;">${cur.cap || 'Ayush · Portfolio Selection'}</p>
+          </div>
+        `;
+        dots.innerHTML = items.map((_, i) => `<button type="button" class="${i === idx ? 'on' : ''}" data-lb-dot="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
+        dots.querySelectorAll('button').forEach((b) => {
+          b.onclick = () => { idx = Number(b.dataset.lbDot); render(); };
+        });
+      }
+
+      prevBtn.onclick = () => { idx = (idx - 1 + items.length) % items.length; render(); };
+      nextBtn.onclick = () => { idx = (idx + 1) % items.length; render(); };
+      closeBtn.onclick = () => { lb.hidden = true; };
+
+      const keyHandler = (e) => {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') { e.stopPropagation(); lb.hidden = true; }
+        if (e.key === 'ArrowLeft') prevBtn.click();
+        if (e.key === 'ArrowRight') nextBtn.click();
+      };
+      document.addEventListener('keydown', keyHandler);
+      cleanups.push(() => document.removeEventListener('keydown', keyHandler));
+
+      lb.hidden = false;
+      render();
+      closeBtn.focus();
+    }
+
+    function renderMonScreen(p) {
+      return `
+        <div class="mon">
+          <div class="mon__body">
+            <div class="mon__side" aria-hidden="true"></div>
+            <div class="mon__screen">
+              <div class="mon__page">
+                <div class="ui-bar"><span class="mono">${p.screenTitle}</span><span class="mono">LIVE</span></div>
+                <div class="ui-hero-box" style="--ui-c:${p.accent}">
+                  <strong>${p.name}</strong>
+                  <span>${p.screenSub}</span>
+                </div>
+                <div class="ui-rows">
+                  ${p.tiles.map((t) => `<div class="ui-tile"><span class="mono">MODULE</span><b>${t}</b></div>`).join('')}
+                </div>
+                <div class="ui-hero-box" style="--ui-c:#1f1d1d">
+                  <strong>Architecture &amp; Telemetry</strong>
+                  <span>Automated checks, streaming logs, and production deployment ready.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mon__neck" aria-hidden="true"></div>
+          <div class="mon__foot" aria-hidden="true"></div>
+        </div>
+      `;
+    }
+
+    function renderPhoneScreen(p) {
+      return `
+        <div class="phone">
+          <div class="phone__body">
+            <div class="phone__side" aria-hidden="true"></div>
+            <span class="phone__btn phone__btn--l1" aria-hidden="true"></span>
+            <span class="phone__btn phone__btn--l2" aria-hidden="true"></span>
+            <span class="phone__btn phone__btn--r" aria-hidden="true"></span>
+            <div class="phone__bezel">
+              <div class="phone__island" aria-hidden="true"></div>
+              <div class="phone__status mono"><span>9:41</span><span>5G</span></div>
+              <div class="phone__screen">
+                <div class="phone__screen-anim">
+                  <div class="ui-bar"><span class="mono">${p.screenTitle}</span><span>●</span></div>
+                  <div class="ui-hero-box" style="--ui-c:${p.accent}">
+                    <strong>${p.name}</strong>
+                    <span>${p.screenSub}</span>
+                  </div>
+                  <div class="ui-rows">
+                    ${p.tiles.map((t) => `<div class="ui-tile"><span class="mono">STATE</span><b>${t}</b></div>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
 
     function buildRoomHtml(key) {
       const room = ROOM_CONTENT[key];
       if (!room) return '';
 
-      const head = `
-        <div class="room-head">
-          <div>
-            <p class="room-head__kicker mono">${room.kicker}</p>
-            <h2 class="room-head__title" id="roomTitle">${room.title}</h2>
-          </div>
-          <p class="room-head__sub">${room.subtitle}</p>
-        </div>
-      `;
-
-      if (room.type === 'cards') {
-        const cards = room.projects.map((p) => `
-          <article class="proj-card">
-            <div class="proj-card__media" style="background:linear-gradient(145deg, ${p.accent}22, ${p.accent}44)">
-              <div class="proj-card__mock">
-                <div class="proj-card__dots"><span></span><span></span><span></span></div>
-                <div style="flex:1;border-radius:6px;background:linear-gradient(135deg,${p.accent}26,${p.accent}0f);display:flex;align-items:center;justify-content:center;font-size:0.76rem;color:var(--muted);" class="mono">PROJECT PREVIEW</div>
-              </div>
-            </div>
-            <div class="proj-card__body">
-              <h3>${p.name}</h3>
-              <p>${p.desc}</p>
-              <div class="proj-card__tags">
-                ${p.tags.map((t) => `<span class="proj-tag mono">${t}</span>`).join('')}
-              </div>
-            </div>
-          </article>
-        `).join('');
-        return head + `<div class="room-grid">${cards}</div>`;
-      }
-
-      if (room.type === 'clothesline') {
-        const prints = room.prints.map((p) => `
-          <div class="clothes-print" style="--tilt:${p.tilt}">
-            <span class="clothes-pin" aria-hidden="true"></span>
-            <div class="clothes-print__art" style="background:${p.bg}">${p.title}</div>
-            <p class="clothes-print__meta mono">${p.meta}</p>
-          </div>
-        `).join('');
-        return head + `<div class="clothesline-wrap"><div class="clothesline-rope">${prints}</div></div>`;
-      }
-
       if (room.type === 'spatial') {
         const tiles = room.frames.map((f) => `
-          <div class="photo-tile" style="left:${f.x}px;top:${f.y}px;background:${f.bg}">
-            <span class="mono">${f.label}</span>
+          <div class="photo-cell" style="left:${f.x}px;top:${f.y}px;">
+            <div class="photo-fl" style="--fx:${f.fx};--fy:${f.fy};--fr:${f.fr};--fdl:${f.fdl}">
+              <div class="photo-ph" data-photo-idx style="--z:${f.z};--b:${f.b};background:${f.bg}">
+                <span class="mono" style="font-size:0.65rem;opacity:0.7;">ARCHIVE</span>
+                <strong style="font-size:0.98rem;">${f.label}</strong>
+              </div>
+            </div>
           </div>
         `).join('');
-        return head + `
-          <div class="photo-canvas" id="photoCanvas" tabindex="0" aria-label="Draggable photography gallery. Use mouse drag or arrow keys to pan.">
-            <div class="photo-canvas__stage" id="photoStage">${tiles}</div>
-            <span class="photo-canvas__hint mono">DRAG IN ANY DIRECTION &middot; OR USE ARROW KEYS</span>
+        return `
+          <div class="room-glow" aria-hidden="true"></div>
+          <div class="photo-wall" id="photoWall" tabindex="0" aria-label="Spatial photography gallery. Drag in any direction or use arrow keys.">
+            <canvas class="photo-sky" id="photoSky" aria-hidden="true"></canvas>
+            <span class="photo-wall__badge mono">Photography &middot; Haldwani</span>
+            <div class="photo-space" id="photoSpace">${tiles}</div>
+            <span class="photo-wall__hint mono" id="photoHint">DRAG IN ANY DIRECTION &middot; ARROW KEYS + ENTER</span>
           </div>
         `;
       }
-      return head;
-    }
 
-    function wireSpatialGallery() {
-      const canvas = document.getElementById('photoCanvas');
-      const stage = document.getElementById('photoStage');
-      if (!canvas || !stage) return;
+      const hero = `
+        <div class="room-glow" aria-hidden="true"></div>
+        <header class="room-hero">
+          <p class="room-hero__kicker mono">${room.kicker}</p>
+          <h2 class="room-hero__title" id="roomTitle">${room.title}</h2>
+          <p class="room-hero__sub">${room.subtitle}</p>
+          <p class="room-hero__cue mono">&mdash; ${room.cue}</p>
+        </header>
+      `;
 
-      let px = 0, py = 0, dragging = false, sx = 0, sy = 0;
-      function apply() {
-        stage.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+      if (room.type === 'stack-mon' || room.type === 'stack-phone') {
+        const isPhone = room.type === 'stack-phone';
+        const cards = room.projects.map((p, i) => `
+          <article class="stack-card ${i % 2 === 1 ? 'flip' : ''}" style="--i:${i}">
+            <div class="stack-card__dim" aria-hidden="true"></div>
+            <div class="stack-card__info">
+              <div class="stack-card__head">
+                <span class="app-ico" style="background:${p.iconBg}">${p.icon}</span>
+                <div>
+                  <span class="stack-card__cat mono">${p.cat}</span>
+                  <h3 class="stack-card__title">${p.name}</h3>
+                </div>
+              </div>
+              <p class="stack-card__desc">${p.desc}</p>
+              <div class="stack-card__tags">
+                ${p.tags.map((t) => `<span class="proj-tag mono">${t}</span>`).join('')}
+              </div>
+              <div class="stack-card__foot">
+                <span class="rec-pill mono"><i></i>${isPhone ? 'Interactive preview on iPhone' : 'Auto-scrolling desktop preview'}</span>
+              </div>
+            </div>
+            <div class="stage ${isPhone ? 'stage--phone' : 'stage--mon'}">
+              ${isPhone ? renderPhoneScreen(p) : renderMonScreen(p)}
+            </div>
+          </article>
+        `).join('');
+        return hero + `<div class="stack" id="roomStack">${cards}</div>`;
       }
 
-      canvas.addEventListener('pointerdown', (e) => {
+      if (room.type === 'worlds') {
+        const worldsHtml = room.worlds.map((w, wi) => `
+          <section class="world" data-world="${wi}" style="--wbg:${w.wbg};--wfg:${w.wfg};--wacc:${w.wacc}">
+            <div class="world__pin">
+              <div class="world__head">
+                <div>
+                  <p class="world__cat mono">${w.num} &middot; ${w.cat}</p>
+                  <h3 class="world__title">${w.name}</h3>
+                </div>
+                <span class="mono" style="font-size:0.72rem;opacity:0.75;">CLICK ANY PRINT TO INSPECT</span>
+              </div>
+              <div class="world__viewport">
+                <div class="world__track">
+                  ${w.prints.map((p, pi) => `
+                    <figure class="print ${p.dark ? 'dark' : ''} ${p.deck ? 'deck' : ''}" data-world-idx="${wi}" data-print-idx="${pi}" style="--tilt:${p.tilt}">
+                      <span class="peg" aria-hidden="true"></span>
+                      <div class="paper">
+                        <div class="paper__art" style="background:${p.bg}">
+                          ${p.deck ? `<span class="paper__badge mono">${p.deck}</span>` : `<span class="paper__badge mono">${w.num}</span>`}
+                          <h4>${p.title}</h4>
+                        </div>
+                        <figcaption class="paper__cap mono">${p.cap}</figcaption>
+                      </div>
+                    </figure>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="world__foot">
+                <span class="world__cue mono">${wi === 0 ? 'SCROLL &rarr;' : w.name.toUpperCase()}</span>
+                <div class="w-bar"><i></i></div>
+              </div>
+            </div>
+          </section>
+        `).join('');
+        return hero + `<div class="worlds" id="roomWorlds">${worldsHtml}</div>`;
+      }
+
+      return hero;
+    }
+
+    // Wire Sticky Card Scroll Dimming & .seen Intersection Reveals
+    function wireStackCards() {
+      const cards = Array.from(body.querySelectorAll('.stack-card'));
+      if (!cards.length) return;
+
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add('seen');
+        });
+      }, { root: frame, threshold: 0.16 });
+      cards.forEach((c, idx) => {
+        if (idx === 0) c.classList.add('seen');
+        obs.observe(c);
+      });
+
+      function onFrameScroll() {
+        cards.forEach((card, i) => {
+          const next = cards[i + 1];
+          if (!next) { card.style.setProperty('--dim', '0'); return; }
+          const r = next.getBoundingClientRect();
+          const fRect = frame.getBoundingClientRect();
+          const overlap = Math.max(0, Math.min(1, (fRect.bottom - r.top) / (fRect.height * 0.75)));
+          card.style.setProperty('--dim', (overlap * 0.42).toFixed(3));
+        });
+      }
+      frame.addEventListener('scroll', onFrameScroll, { passive: true });
+      cleanups.push(() => {
+        obs.disconnect();
+        frame.removeEventListener('scroll', onFrameScroll);
+      });
+    }
+
+    // Wire 5-Band Scroll-to-Horizontal Clothesline Worlds + Lightbox
+    function wireClotheslineWorlds(roomData) {
+      const worlds = Array.from(body.querySelectorAll('.world'));
+      if (!worlds.length) return;
+
+      function measure() {
+        const viewH = frame.clientHeight || window.innerHeight;
+        const viewW = frame.clientWidth || window.innerWidth;
+        worlds.forEach((w) => {
+          const track = w.querySelector('.world__track');
+          if (!track) return;
+          const overflow = Math.max(0, track.scrollWidth - viewW + 120);
+          w.dataset.overflow = String(overflow);
+          w.style.setProperty('--h', `${Math.round(viewH + overflow)}px`);
+        });
+      }
+
+      function onFrameScroll() {
+        const fRect = frame.getBoundingClientRect();
+        worlds.forEach((w) => {
+          const overflow = Number(w.dataset.overflow || 0);
+          const track = w.querySelector('.world__track');
+          const bar = w.querySelector('.w-bar i');
+          const r = w.getBoundingClientRect();
+          const total = Math.max(1, w.offsetHeight - frame.clientHeight);
+          const p = Math.max(0, Math.min(1, (fRect.top - r.top) / total));
+          if (track) track.style.transform = `translate3d(${(-p * overflow).toFixed(1)}px, 0, 0)`;
+          if (bar) bar.style.setProperty('--p', p.toFixed(4));
+        });
+      }
+
+      body.querySelectorAll('.print').forEach((fig) => {
+        fig.addEventListener('click', () => {
+          const wi = Number(fig.dataset.worldIdx);
+          const pi = Number(fig.dataset.printIdx);
+          const world = roomData.worlds[wi];
+          if (world) openLightbox(world.prints, pi, world.name);
+        });
+      });
+
+      requestAnimationFrame(() => { measure(); onFrameScroll(); });
+      window.addEventListener('resize', measure);
+      frame.addEventListener('scroll', onFrameScroll, { passive: true });
+      cleanups.push(() => {
+        window.removeEventListener('resize', measure);
+        frame.removeEventListener('scroll', onFrameScroll);
+      });
+    }
+
+    // Wire Dark Spatial Photography Wall (Starfield + Inertia Drag + Drift + Bloom + Lightbox)
+    function wireSpatialPhotoWall(roomData) {
+      const wall = document.getElementById('photoWall');
+      const space = document.getElementById('photoSpace');
+      const sky = document.getElementById('photoSky');
+      const hint = document.getElementById('photoHint');
+      if (!wall || !space) return;
+
+      requestAnimationFrame(() => wall.classList.add('bloomed'));
+
+      // Starfield sky canvas
+      let skyRaf = null;
+      if (sky && !reducedMotion) {
+        const ctx = sky.getContext('2d');
+        sky.width = wall.clientWidth;
+        sky.height = wall.clientHeight;
+        const stars = Array.from({ length: 75 }, () => ({
+          x: Math.random() * sky.width,
+          y: Math.random() * sky.height,
+          r: Math.random() * 1.4 + 0.4,
+          a: Math.random() * 0.45 + 0.15,
+          da: (Math.random() - 0.5) * 0.01
+        }));
+        function drawSky() {
+          if (overlay.hidden) return;
+          ctx.clearRect(0, 0, sky.width, sky.height);
+          stars.forEach((s) => {
+            s.a = Math.max(0.1, Math.min(0.65, s.a + s.da));
+            if (s.a <= 0.1 || s.a >= 0.65) s.da *= -1;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(232,228,224,${s.a.toFixed(2)})`;
+            ctx.fill();
+          });
+          skyRaf = requestAnimationFrame(drawSky);
+        }
+        drawSky();
+      }
+
+      let px = 0, py = 0, vx = 0, vy = 0;
+      let dragging = false, moved = false, captured = false, sx = 0, sy = 0, lx = 0, ly = 0, activePtr = null, inertiaRaf = null;
+
+      function clamp() {
+        px = Math.max(-680, Math.min(220, px));
+        py = Math.max(-280, Math.min(180, py));
+      }
+      function apply() {
+        space.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+      }
+      function runInertia() {
+        if (dragging) return;
+        vx *= 0.92;
+        vy *= 0.92;
+        px += vx;
+        py += vy;
+        clamp();
+        apply();
+        if (Math.abs(vx) > 0.15 || Math.abs(vy) > 0.15) {
+          inertiaRaf = requestAnimationFrame(runInertia);
+        } else {
+          inertiaRaf = null;
+        }
+      }
+
+      wall.addEventListener('pointerdown', (e) => {
         dragging = true;
+        moved = false;
+        captured = false;
+        activePtr = e.pointerId;
         sx = e.clientX - px;
         sy = e.clientY - py;
-        canvas.setPointerCapture(e.pointerId);
+        lx = e.clientX;
+        ly = e.clientY;
+        vx = 0; vy = 0;
+        if (inertiaRaf) cancelAnimationFrame(inertiaRaf);
       });
-      canvas.addEventListener('pointermove', (e) => {
+
+      wall.addEventListener('pointermove', (e) => {
         if (!dragging) return;
-        px = Math.max(-460, Math.min(240, e.clientX - sx));
-        py = Math.max(-280, Math.min(180, e.clientY - sy));
+        if (!moved && Math.hypot(e.clientX - lx, e.clientY - ly) > 4) {
+          moved = true;
+          wall.classList.add('drag');
+          if (hint) hint.classList.add('gone');
+          if (!captured) {
+            captured = true;
+            try { wall.setPointerCapture(activePtr); } catch (err) {}
+          }
+        }
+        if (!moved) return;
+        vx = (e.clientX - lx) * 0.7;
+        vy = (e.clientY - ly) * 0.7;
+        lx = e.clientX;
+        ly = e.clientY;
+        px = e.clientX - sx;
+        py = e.clientY - sy;
+        clamp();
         apply();
       });
-      const stop = (e) => {
+
+      const stopDrag = (e) => {
+        if (!dragging) return;
         dragging = false;
-        try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+        wall.classList.remove('drag');
+        if (captured) {
+          try { wall.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+        if (moved) inertiaRaf = requestAnimationFrame(runInertia);
       };
-      canvas.addEventListener('pointerup', stop);
-      canvas.addEventListener('pointercancel', stop);
-      canvas.addEventListener('keydown', (e) => {
-        const step = 45;
-        if (e.key === 'ArrowLeft') px = Math.min(240, px + step);
-        else if (e.key === 'ArrowRight') px = Math.max(-460, px - step);
-        else if (e.key === 'ArrowUp') py = Math.min(180, py + step);
-        else if (e.key === 'ArrowDown') py = Math.max(-280, py - step);
-        else return;
+      wall.addEventListener('pointerup', stopDrag);
+      wall.addEventListener('pointercancel', stopDrag);
+
+      const phs = Array.from(wall.querySelectorAll('.photo-ph'));
+      phs.forEach((ph, idx) => {
+        ph.setAttribute('tabindex', '0');
+        ph.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!moved) openLightbox(roomData.frames, idx, 'Photography');
+        });
+      });
+
+      function centerFrameIndex() {
+        const wr = wall.getBoundingClientRect();
+        const cx = wr.left + wr.width * 0.5;
+        const cy = wr.top + wr.height * 0.5;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        phs.forEach((ph, idx) => {
+          const r = ph.getBoundingClientRect();
+          const d = Math.hypot((r.left + r.width * 0.5) - cx, (r.top + r.height * 0.5) - cy);
+          if (d < bestDist) { bestDist = d; bestIdx = idx; }
+        });
+        return bestIdx;
+      }
+
+      const keyHandler = (e) => {
+        const lb = document.getElementById('roomLightbox');
+        if (overlay.hidden || (lb && !lb.hidden)) return;
+        const step = 65;
+        if (e.key === 'ArrowLeft') px += step;
+        else if (e.key === 'ArrowRight') px -= step;
+        else if (e.key === 'ArrowUp') py += step;
+        else if (e.key === 'ArrowDown') py -= step;
+        else if (e.key === 'Enter' && document.activeElement !== backBtn) {
+          e.preventDefault();
+          const activeIdx = phs.indexOf(document.activeElement);
+          openLightbox(roomData.frames, activeIdx >= 0 ? activeIdx : centerFrameIndex(), 'Photography');
+          return;
+        } else return;
         e.preventDefault();
+        if (hint) hint.classList.add('gone');
+        clamp();
         apply();
+      };
+      document.addEventListener('keydown', keyHandler);
+
+      cleanups.push(() => {
+        if (skyRaf) cancelAnimationFrame(skyRaf);
+        if (inertiaRaf) cancelAnimationFrame(inertiaRaf);
+        document.removeEventListener('keydown', keyHandler);
       });
     }
 
     function openRoom(key) {
-      if (!ROOM_CONTENT[key]) return;
+      const room = ROOM_CONTENT[key];
+      if (!room) return;
+      runCleanups();
+      frame.classList.toggle('is-photo', room.type === 'spatial');
       body.innerHTML = buildRoomHtml(key);
+      frame.scrollTop = 0;
       overlay.hidden = false;
       requestAnimationFrame(() => overlay.classList.add('open'));
       document.body.style.overflow = 'hidden';
       document.getElementById('siteHeader').classList.remove('away');
 
       navLinks.forEach((l) => l.classList.toggle('active', l.dataset.room === key));
-      if (key === 'photo') wireSpatialGallery();
-      if (backBtn) backBtn.focus();
+
+      if (room.type === 'stack-mon' || room.type === 'stack-phone') wireStackCards();
+      if (room.type === 'worlds') wireClotheslineWorlds(room);
+      if (room.type === 'spatial') {
+        wireSpatialPhotoWall(room);
+        const wall = document.getElementById('photoWall');
+        if (wall) wall.focus();
+      } else if (backBtn) {
+        backBtn.focus();
+      }
     }
 
     function closeRoom() {
       if (overlay.hidden) return;
+      runCleanups();
       overlay.classList.remove('open');
       document.body.style.overflow = '';
       navLinks.forEach((l) => {
@@ -733,20 +1404,22 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !overlay.hidden) closeRoom();
+      const lb = document.getElementById('roomLightbox');
+      if (e.key === 'Escape' && !overlay.hidden && (!lb || lb.hidden)) closeRoom();
     });
 
     return openRoom;
   }
 
   /* ------------------------------------------------------------------------
-     8. STORY SCROLL TIMELINE + ROTATING DIAL + AMBIENT HUES
+     8. STORY SCROLL TIMELINE + ODOMETER YEAR + ROTATING DIAL + AMBIENT HUES
      ------------------------------------------------------------------------ */
   function initStory() {
     const story = document.getElementById('about');
     const doors = document.getElementById('works');
     const list = document.getElementById('storyList');
     const bigYear = document.getElementById('bigYear');
+    const yrDigit4 = document.getElementById('yrDigit4');
     const yearRange = document.getElementById('yearRange');
     const stepNow = document.getElementById('stepNow');
     const stepTotal = document.getElementById('stepTotal');
@@ -755,6 +1428,15 @@
 
     const items = Array.from(list.querySelectorAll('.tl-item'));
     if (stepTotal) stepTotal.textContent = String(items.length).padStart(2, '0');
+
+    function setOdometerYear(yearStr) {
+      if (bigYear) bigYear.setAttribute('aria-label', yearStr);
+      if (yrDigit4) {
+        const lastDigit = Number(yearStr.slice(-1));
+        const idx = Math.max(0, Math.min(4, lastDigit - 2)); // strip has 2,3,4,5,6
+        yrDigit4.style.transform = `translateY(${(-idx * 0.96).toFixed(2)}em)`;
+      }
+    }
 
     function onScroll() {
       if (doors) {
@@ -778,7 +1460,7 @@
       items.forEach((item, idx) => item.classList.toggle('active', idx === active));
       const cur = items[active];
       if (cur) {
-        if (bigYear) bigYear.textContent = cur.dataset.year;
+        setOdometerYear(cur.dataset.year);
         if (yearRange) yearRange.textContent = cur.dataset.range;
         if (stepNow) stepNow.textContent = String(active + 1).padStart(2, '0');
         if (fill) fill.style.width = (((active + 1) / items.length) * 100).toFixed(1) + '%';
@@ -856,7 +1538,9 @@
       modal.hidden = false;
       modal.classList.remove('card-ready');
       document.body.style.overflow = 'hidden';
-      rotX = 0; rotY = 0; flipped = false;
+      rotX = 0;
+      rotY = reducedMotion ? 0 : 180;
+      flipped = false;
       updateTransform();
       startParticles();
 
@@ -867,11 +1551,19 @@
           p = Math.min(100, p + 14);
           if (loaderFill) loaderFill.style.width = p + '%';
           if (loaderPct) loaderPct.textContent = 'LOADING THE CARD ' + String(p).padStart(2, '0') + '%';
-          if (p < 100) setTimeout(step, 32);
+          if (p < 100) setTimeout(step, 30);
           else {
             setTimeout(() => {
               loader.classList.add('hide');
-              setTimeout(() => modal.classList.add('card-ready'), 160);
+              setTimeout(() => {
+                modal.classList.add('card-ready');
+                if (!reducedMotion) {
+                  card.classList.add('flipping');
+                  rotY = 0;
+                  updateTransform();
+                  setTimeout(() => card.classList.remove('flipping'), 740);
+                }
+              }, 140);
             }, 140);
           }
         };
@@ -1099,6 +1791,64 @@
   }
 
   /* ------------------------------------------------------------------------
+     11. DESKTOP INERTIAL SMOOTH WHEEL GLIDE (Lenis-style feel)
+     ------------------------------------------------------------------------ */
+  function initSmoothWheel() {
+    if (reducedMotion || window.matchMedia('(pointer: coarse)').matches) return;
+    let targetY = window.scrollY;
+    let currentY = window.scrollY;
+    let rafId = null;
+
+    function isModalLocked() {
+      return document.body.style.overflow === 'hidden';
+    }
+
+    // A click, key press or outside jump takes over from a glide still settling
+    function stopGlide() {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    window.addEventListener('pointerdown', stopGlide, { capture: true, passive: true });
+    window.addEventListener('click', stopGlide, true);
+    window.addEventListener('keydown', stopGlide, true);
+
+    function step() {
+      if (Math.abs(window.scrollY - currentY) > 2) {
+        stopGlide();
+        return;
+      }
+      currentY += (targetY - currentY) * 0.11;
+      if (Math.abs(targetY - currentY) < 0.6) {
+        window.scrollTo({ top: targetY, behavior: 'instant' });
+        rafId = null;
+        return;
+      }
+      window.scrollTo({ top: currentY, behavior: 'instant' });
+      rafId = requestAnimationFrame(step);
+    }
+
+    window.addEventListener('wheel', (e) => {
+      if (isModalLocked() || e.ctrlKey) return;
+      if (e.target.closest('.room-overlay__frame, .clothesline-wrap')) return;
+      e.preventDefault();
+      if (!rafId) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      targetY = Math.max(0, Math.min(maxScroll, targetY + e.deltaY));
+      if (!rafId) rafId = requestAnimationFrame(step);
+    }, { passive: false });
+
+    window.addEventListener('scroll', () => {
+      if (!rafId) {
+        targetY = window.scrollY;
+        currentY = window.scrollY;
+      }
+    }, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------------
      INIT ALL
      ------------------------------------------------------------------------ */
   initPreloader();
@@ -1108,7 +1858,9 @@
   initRoleCalendar();
   const openRoomFn = initRooms();
   initDoors(openRoomFn);
+  window.PORTFOLIO = { rooms: ROOM_CONTENT, openRoom: openRoomFn }; // used by board.js
   initStory();
   initAbilityModal();
   initModals();
+  initSmoothWheel();
 })();

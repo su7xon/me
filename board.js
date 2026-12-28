@@ -1,0 +1,583 @@
+/* ==========================================================================
+   Pinboard, bento, tape, hero depth and footer wordmark
+   Reads project copy from window.PORTFOLIO (script.js), so edit it there.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const { rooms, openRoom } = window.PORTFOLIO;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* ------------------------------------------------------------------------
+     PIN ARTWORK. To use a real screenshot, give a pin `img: 'images/x.png'`.
+     ------------------------------------------------------------------------ */
+  const svg = (h, bg, inner) =>
+    `<svg viewBox="0 0 300 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="${h}" fill="${bg}"/>${inner}</svg>`;
+  const range = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
+
+  const ART = {
+    agent: svg(380, '#22304a', `
+      <g fill="none" stroke="#7f9bd0" stroke-width="2" class="a-flow">
+        <path d="M150 78 C150 130 70 120 70 172"/><path d="M150 78 C150 130 230 120 230 172"/>
+        <path d="M70 212 C70 262 150 250 150 292"/><path d="M230 212 C230 262 150 250 150 292"/>
+      </g>
+      <g font-size="13" font-weight="600" text-anchor="middle">
+        <rect x="95" y="42" width="110" height="38" rx="19" fill="#f2672a"/><text x="150" y="66" fill="#1a1818">Goal</text>
+        <rect x="20" y="173" width="100" height="40" rx="10" fill="#e8e4e0"/><text x="70" y="198" fill="#22304a">Research</text>
+        <rect x="180" y="173" width="100" height="40" rx="10" fill="#e8e4e0"/><text x="230" y="198" fill="#22304a">Tools</text>
+        <rect x="90" y="293" width="120" height="44" rx="10" fill="none" stroke="#e8e4e0" stroke-width="1.5"/><text x="150" y="320" fill="#e8e4e0">Result</text>
+      </g>`),
+    chain: svg(250, '#d9d2c8', `
+      <g stroke="#1a1818" stroke-width="1.6" stroke-linejoin="round">
+        ${[[30, 128], [114, 86], [198, 44]].map(([x, y], i) => `
+        <g class="a-bob" style="--i:${i}">
+          <path d="M${x} ${y + 21} l36 -21 l36 21 l-36 21z" fill="${i === 1 ? '#f2672a' : '#f6f2ec'}"/>
+          <path d="M${x} ${y + 21} v40 l36 21 v-40z" fill="${i === 1 ? '#c94c14' : '#b9afa2'}"/>
+          <path d="M${x + 72} ${y + 21} v40 l-36 21 v-40z" fill="${i === 1 ? '#a4552c' : '#8f8578'}"/>
+        </g>`).join('')}
+      </g>`),
+    ops: svg(230, '#16202f', `
+      <g stroke="#2b3a52">${range(5, (i) => `<path d="M0 ${40 + i * 38}H300"/>`)}</g>
+      <path class="a-draw" pathLength="1" d="M0 168 L34 160 L58 172 L86 120 L112 138 L140 92 L168 110 L196 62 L226 84 L256 44 L300 52" fill="none" stroke="#8fd3a5" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="256" cy="44" r="6" fill="#8fd3a5"/><circle class="a-ping" cx="256" cy="44" r="6" fill="none" stroke="#8fd3a5"/>`),
+    cli: svg(270, '#121111', `
+      <g fill="#5b5350"><circle cx="24" cy="24" r="5"/><circle cx="41" cy="24" r="5"/><circle cx="58" cy="24" r="5"/></g>
+      <g font-family="var(--mono)" font-size="14" class="a-lines">
+        <text x="22" y="78" fill="#e8e4e0"><tspan fill="#f2672a">$</tspan> devkit init</text>
+        <text x="22" y="108" fill="#8d837f">streaming</text><text x="150" y="108" fill="#8fd3a5">on</text>
+        <text x="22" y="134" fill="#8d837f">caching</text><text x="150" y="134" fill="#8fd3a5">on</text>
+        <text x="22" y="160" fill="#8d837f">rate limits</text><text x="150" y="160" fill="#8fd3a5">on</text>
+        <text x="22" y="206" fill="#e8e4e0"><tspan fill="#f2672a">$</tspan> ship it</text>
+      </g><rect class="a-caret" x="100" y="194" width="8" height="16" fill="#f2672a"/>`),
+    civic: svg(430, '#4a3540', `
+      <g transform="translate(62 46)">
+        <rect width="176" height="350" rx="28" fill="#120e10"/><rect x="8" y="8" width="160" height="334" rx="21" fill="#dfe3d4"/>
+        <g fill="none" stroke="#fff" stroke-width="9"><path d="M8 118 L168 82"/><path d="M52 8 L86 342"/><path d="M8 236 L168 262"/><path d="M128 8 L112 342"/></g>
+        <path d="M8 292 Q60 262 90 300 T168 288 V322 Q168 342 147 342 H29 Q8 342 8 322z" fill="#a9c4cf"/>
+        <path class="a-flow" d="M56 224 L74 122 L118 176" fill="none" stroke="#4a3540" stroke-width="3"/>
+        ${[[56, 224], [74, 122], [118, 176]].map(([x, y], i) => `<g class="a-bob" style="--i:${i}"><path d="M${x} ${y} c-20 -22 -15 -42 0 -42 s20 20 0 42z" fill="${i === 2 ? '#22304a' : '#f2672a'}"/><circle cx="${x}" cy="${y - 27}" r="5" fill="#fff"/></g>`).join('')}
+        <rect x="62" y="16" width="52" height="14" rx="7" fill="#120e10"/>
+      </g>`),
+    echo: svg(340, '#f2672a', `
+      <g fill="#1a1818">${range(15, (i) => {
+        const h = [30, 58, 96, 60, 120, 172, 110, 206, 132, 176, 90, 128, 62, 84, 34][i];
+        return `<rect class="a-wave" style="--i:${i}" x="${27 + i * 17}" y="${160 - h / 2}" width="8" height="${h}" rx="4"/>`;
+      })}</g><text x="27" y="308" font-size="17" font-weight="600" fill="#1a1818">Speak once.</text>`),
+    vault: svg(320, '#cbb7bd', `
+      ${[['#4a3540', 0], ['#a4552c', 1], ['#1a1818', 2]].map(([c, i]) => `
+      <g class="a-fan" style="--i:${i}"><rect x="48" y="${58 + i * 46}" width="204" height="126" rx="14" fill="${c}"/>
+      <rect x="66" y="${78 + i * 46}" width="28" height="20" rx="4" fill="#d9a94e"/></g>`).join('')}
+      <g fill="none" stroke="#e8e4e0" stroke-width="2.5"><path d="M212 246 q10 -10 20 0"/><path d="M207 239 q15 -14 30 0"/></g>
+      <circle cx="222" cy="252" r="2.5" fill="#e8e4e0"/>`),
+    habit: svg(290, '#efe9e1', `
+      <g>${range(35, (i) => `<rect class="a-cell" style="--i:${i}" x="${30 + (i % 7) * 35}" y="${36 + Math.floor(i / 7) * 35}" width="28" height="28" rx="7" fill="${[3, 9, 16, 25].includes(i) ? '#dcd3c8' : i > 30 ? '#dcd3c8' : ['#e9b79c', '#d98256', '#a4552c'][(i * 5) % 3]}"/>`)}</g>
+      <text x="30" y="246" font-size="17" font-weight="600" fill="#1a1818">Keep the streak</text>`),
+    canvas: svg(260, '#f3f0ea', `
+      <g fill="#cfc6bb">${range(80, (i) => `<circle cx="${15 + (i % 10) * 30}" cy="${17 + Math.floor(i / 10) * 32}" r="1.4"/>`)}</g>
+      <rect x="44" y="52" width="104" height="66" rx="10" fill="#7a8670"/><rect x="168" y="138" width="92" height="66" rx="10" fill="#fff" stroke="#1a1818" stroke-width="1.5"/>
+      <path class="a-flow" d="M148 85 C200 85 160 171 168 171" stroke="#1a1818" stroke-width="2" fill="none"/>
+      <rect x="38" y="46" width="116" height="78" fill="none" stroke="#3f72e0" stroke-width="1.5"/>
+      <g fill="#fff" stroke="#3f72e0" stroke-width="1.5"><rect x="34" y="42" width="8" height="8"/><rect x="150" y="42" width="8" height="8"/><rect x="34" y="120" width="8" height="8"/><rect x="150" y="120" width="8" height="8"/></g>
+      <g class="a-cursor"><path d="M196 92 l0 24 l7 -6 l6 12 l5 -3 l-6 -11 l9 -1z" fill="#f2672a"/><rect x="214" y="116" width="50" height="20" rx="10" fill="#f2672a"/><text x="239" y="130" font-size="11" font-weight="600" text-anchor="middle" fill="#1a1818">Ayush</text></g>`),
+    system: svg(390, '#66705d', `
+      <text x="28" y="122" font-size="104" font-weight="700" fill="#efeee6" letter-spacing="-5">Aa</text>
+      <g>${['#efeee6', '#c3cbb5', '#93a084', '#f2672a', '#1a1818'].map((c, i) => `<circle cx="${46 + i * 51}" cy="176" r="19" fill="${c}"/>`).join('')}</g>
+      <g transform="translate(28 224)"><rect width="122" height="46" rx="23" fill="#1a1818"/><text x="61" y="28" fill="#efeee6" font-size="14" font-weight="600" text-anchor="middle">Button</text>
+      <rect x="146" width="98" height="46" rx="23" fill="#efeee6"/><circle class="a-switch" cx="169" cy="23" r="17" fill="#66705d"/></g>
+      <g transform="translate(28 302)"><rect width="244" height="8" rx="4" fill="#4b5444"/><rect width="150" height="8" rx="4" fill="#efeee6"/><circle cx="150" cy="4" r="11" fill="#f2672a"/>
+      <rect y="32" width="70" height="26" rx="13" fill="none" stroke="#efeee6"/><rect x="80" y="32" width="94" height="26" rx="13" fill="none" stroke="#efeee6"/><rect x="184" y="32" width="60" height="26" rx="13" fill="#efeee6"/></g>`),
+    sprint: svg(300, '#e4dccf', `
+      ${[['#f4c95d', 30, 36, -5, 'Problem'], ['#f0997b', 152, 28, 4, 'Sketch'], ['#a9bf9a', 36, 158, 3, 'Build'], ['#a7b9da', 158, 152, -4, 'Demo']].map(([c, x, y, r, t], i) => `
+      <g class="a-bob" style="--i:${i}"><g transform="rotate(${r} ${x + 55} ${y + 55})"><rect x="${x}" y="${y}" width="112" height="112" fill="${c}"/><text x="${x + 14}" y="${y + 94}" font-size="17" font-weight="600" fill="#1a1818">${t}</text><text x="${x + 14}" y="${y + 34}" font-size="13" fill="#1a1818" font-family="var(--mono)">${i + 1}</text></g></g>`).join('')}`),
+    ide: svg(420, '#1a1818', `
+      <g class="a-spin" style="transform-origin:150px 158px"><path d="${range(24, (i) => {
+        const a = (i / 24) * Math.PI * 2, r = i % 2 ? 78 : 104;
+        return `${i ? 'L' : 'M'}${(150 + Math.cos(a) * r).toFixed(1)} ${(158 + Math.sin(a) * r).toFixed(1)}`;
+      })}z" fill="#f2672a"/></g>
+      <text x="150" y="190" font-size="92" font-weight="800" text-anchor="middle" fill="#1a1818">1</text>
+      <text x="26" y="342" font-size="36" font-weight="700" fill="#e8e4e0" letter-spacing="-1">Bootcamp</text><text x="26" y="380" font-size="36" font-weight="700" fill="#f2672a" letter-spacing="-1">winner.</text>`),
+    sih: svg(300, '#efe9df', `
+      <rect y="0" width="300" height="12" fill="#f2672a"/><rect y="288" width="300" height="12" fill="#5a6b5c"/>
+      <text x="22" y="136" font-size="108" font-weight="800" letter-spacing="-6" fill="#22304a">SIH</text>
+      <text x="22" y="238" font-size="108" font-weight="800" letter-spacing="-6" fill="none" stroke="#22304a" stroke-width="2">2025</text>`),
+    carousel: svg(370, '#c4b0b0', `
+      ${['#22304a', '#5a6b5c', '#f2672a'].map((c, i) => `<g class="a-fan" style="--i:${i}"><rect x="${36 + i * 22}" y="${44 + i * 22}" width="184" height="234" rx="12" fill="${c}"/></g>`).join('')}
+      <text font-size="30" font-weight="700" fill="#1a1818" letter-spacing="-1"><tspan x="98" y="150">Agents,</tspan><tspan x="98" y="184">without</tspan><tspan x="98" y="218">the hype</tspan></text>
+      <g fill="#1a1818"><rect x="98" y="290" width="22" height="6" rx="3"/><circle cx="131" cy="293" r="3" opacity=".4"/><circle cx="143" cy="293" r="3" opacity=".4"/></g>`),
+    manifesto: svg(440, '#312e81', `
+      <circle cx="222" cy="104" r="136" fill="#f2672a"/>
+      <text font-size="66" font-weight="800" letter-spacing="-3" fill="#f3eeec"><tspan x="22" y="250">Build</tspan><tspan x="22" y="312">it in</tspan><tspan x="22" y="374">public</tspan></text>
+      <path d="M22 404H278" stroke="#f3eeec" stroke-width="2"/>`),
+    marks: svg(300, '#2b2626', `
+      <g stroke="#463e3e"><path d="M150 0V300M0 150H300"/></g>
+      <g fill="#e8e4e0"><path d="M75 38 L112 112 H92 L75 76 L58 112 H38z"/><path d="M225 34 l36 20 v42 l-36 20 l-36 -20 v-42z M225 56 l-17 10 v20 l17 10 l17 -10 v-20z" fill-rule="evenodd" fill="#f2672a"/>
+      <path d="M34 228h20l12 -34l18 62l12 -28h20" fill="none" stroke="#e8e4e0" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M182 262 l30 -56 l17 28 l12 -16 l28 44z"/></g>`),
+    me: `<div class="pin-me"><span lang="hi">आयुष</span><img src="images/portrait-cutout.png" alt="" loading="lazy" /></div>`,
+    you: `<div class="pin-you"><b>+</b><strong>Your project could be pinned here</strong></div>`
+  };
+
+  /* id, room, index inside that room, height ÷ width, artwork */
+  const PINS = [
+    { id: 'agent', room: 'web', i: 0, r: 1.27 },
+    { id: 'me', r: 1.36, name: 'The person behind the pins', label: 'Ayush', action: 'card' },
+    { id: 'canvas', room: 'uiux', i: 0, r: 0.87 },
+    { id: 'ide', room: 'graphic', i: 0, r: 1.4 },
+    { id: 'chain', room: 'web', i: 1, r: 0.83 },
+    { id: 'civic', room: 'app', i: 0, r: 1.43 },
+    { id: 'cli', room: 'web', i: 3, r: 0.9 },
+    { id: 'echo', room: 'app', i: 1, r: 1.13 },
+    { id: 'manifesto', room: 'graphic', i: 3, r: 1.47 },
+    { id: 'system', room: 'uiux', i: 1, r: 1.3 },
+    { id: 'sih', room: 'graphic', i: 1, r: 1 },
+    { id: 'ops', room: 'web', i: 2, r: 0.77 },
+    { id: 'vault', room: 'app', i: 2, r: 1.07 },
+    { id: 'carousel', room: 'graphic', i: 2, r: 1.23 },
+    { id: 'sprint', room: 'uiux', i: 2, r: 1 },
+    { id: 'habit', room: 'app', i: 3, r: 0.97 },
+    { id: 'marks', room: 'graphic', i: 4, r: 1 },
+    { id: 'you', r: 0.72, name: 'Start a project with me', label: 'Open slot', action: 'hire' }
+  ].map((p) => {
+    if (!p.room) return p;
+    const room = rooms[p.room];
+    if (room.worlds) {
+      const w = room.worlds[p.i];
+      return { ...p, name: w.name, label: room.title, desc: `${w.prints.length} pieces on this line: ${w.prints.map((x) => x.title).join(', ')}.`, tags: w.cat.split(' · ') };
+    }
+    const w = room.projects[p.i];
+    return { ...p, name: w.name, label: room.title, desc: w.desc, tags: w.tags };
+  });
+  const byId = Object.fromEntries(PINS.map((p) => [p.id, p]));
+  const artOf = (p) => (p.img ? `<img src="${p.img}" alt="" loading="lazy" />` : ART[p.id]);
+
+  /* ------------------------------------------------------------------------
+     PINBOARD: masonry, filters, saving, spotlight tilt, expanding detail
+     ------------------------------------------------------------------------ */
+  function initBoard() {
+    const wall = $('#boardWall');
+    const chips = $('#boardChips');
+    const empty = $('#boardEmpty');
+    const modal = $('#pinModal');
+    const KEY = 'portfolio-saved-pins';
+    let filter = 'all';
+    let saved = new Set();
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+      if (Array.isArray(raw)) saved = new Set(raw.filter((id) => byId[id]));
+    } catch (e) {}
+
+    const els = {};
+    PINS.forEach((p) => {
+      const el = document.createElement('article');
+      el.className = 'pin';
+      el.dataset.id = p.id;
+      el.innerHTML = `
+        <button class="pin__open" type="button" aria-label="Open pin: ${p.name}"${p.action ? '' : ' aria-haspopup="dialog"'}>
+          <span class="pin__art" style="aspect-ratio:1/${p.r}">${artOf(p)}</span>
+          <span class="pin__name">${p.name}</span>
+          <span class="pin__label">${p.label}</span>
+        </button>
+        ${p.action ? '' : '<button class="pin__save" type="button"></button>'}`;
+      els[p.id] = el;
+    });
+
+    const visible = () => PINS.filter((p) => filter === 'all' || (filter === 'saved' ? saved.has(p.id) : p.room === filter));
+    const colCount = () => (innerWidth > 1240 ? 5 : innerWidth > 900 ? 4 : innerWidth > 620 ? 3 : 2);
+    let cols = [];
+
+    function layout(animate) {
+      const from = {};
+      if (animate && !still) $$('.pin', wall).forEach((el) => { from[el.dataset.id] = el.getBoundingClientRect(); });
+      const list = visible();
+      const n = colCount();
+      const heights = Array(n).fill(0);
+      cols = heights.map((_, i) => {
+        const c = document.createElement('div');
+        c.className = 'board__col';
+        c.dataset.speed = [0, 1, 0.35, 1.2, 0.15][i];
+        return c;
+      });
+      list.forEach((p) => {
+        const k = heights.indexOf(Math.min(...heights));
+        heights[k] += p.r + 0.3;
+        cols[k].appendChild(els[p.id]);
+      });
+      wall.replaceChildren(...cols);
+      empty.hidden = list.length > 0;
+      requestTick();
+      if (!animate || still) return;
+      drift();
+      list.forEach((p, i) => {
+        const el = els[p.id];
+        const a = from[p.id];
+        const b = el.getBoundingClientRect();
+        const opts = { duration: 560, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'backwards' };
+        if (a) el.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px)` }, { transform: 'none' }], opts);
+        else el.animate([{ opacity: 0, transform: 'scale(0.9)' }, { opacity: 1, transform: 'none' }], { ...opts, delay: i * 25 });
+      });
+    }
+
+    function paintSaved() {
+      PINS.forEach((p) => {
+        const b = $('.pin__save', els[p.id]);
+        if (!b) return;
+        const on = saved.has(p.id);
+        b.textContent = on ? 'Saved' : 'Save';
+        b.setAttribute('aria-pressed', String(on));
+        b.setAttribute('aria-label', `${on ? 'Unsave' : 'Save'} ${p.name}`);
+      });
+      $('#savedCount').textContent = saved.size;
+    }
+
+    function toggleSave(id, btn) {
+      if (saved.has(id)) saved.delete(id);
+      else saved.add(id);
+      try { localStorage.setItem(KEY, JSON.stringify([...saved])); } catch (e) {}
+      paintSaved();
+      if (!still) btn.animate([{ transform: 'scale(0.82)' }, { transform: 'scale(1.12)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' });
+      if (filter === 'saved') layout(true);
+    }
+
+    chips.addEventListener('click', (e) => {
+      const chip = e.target.closest('button');
+      if (!chip || chip.dataset.filter === filter) return;
+      filter = chip.dataset.filter;
+      $$('button', chips).forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      layout(true);
+    });
+
+    wall.addEventListener('click', (e) => {
+      const pin = e.target.closest('.pin');
+      if (!pin) return;
+      const save = e.target.closest('.pin__save');
+      const p = byId[pin.dataset.id];
+      if (save) toggleSave(p.id, save);
+      else if (p.action === 'card') $('#openAbilityCard').click();
+      else if (p.action === 'hire') $('.hero [data-open-hire]').click();
+      else if (e.target.closest('.pin__open')) openPin(p);
+    });
+
+    /* Pointer tilt + spotlight */
+    if (fine && !still) {
+      wall.addEventListener('pointermove', (e) => {
+        const art = e.target.closest('.pin')?.querySelector('.pin__art');
+        if (!art) return;
+        const r = art.getBoundingClientRect();
+        const x = clamp((e.clientX - r.left) / r.width, 0, 1);
+        const y = clamp((e.clientY - r.top) / r.height, 0, 1);
+        art.style.setProperty('--mx', `${x * 100}%`);
+        art.style.setProperty('--my', `${y * 100}%`);
+        art.style.setProperty('--ry', `${(x - 0.5) * 9}deg`);
+        art.style.setProperty('--rx', `${(0.5 - y) * 9}deg`);
+      });
+      wall.addEventListener('pointerout', (e) => {
+        const pin = e.target.closest('.pin');
+        if (!pin || pin.contains(e.relatedTarget)) return;
+        const art = $('.pin__art', pin);
+        art.style.setProperty('--rx', '0deg');
+        art.style.setProperty('--ry', '0deg');
+      });
+    }
+
+    /* Detail view: the pin's artwork grows into the dialog */
+    const card = $('.pinm__card', modal);
+    let current = null;
+    let opener = null;
+    let closing = false;
+
+    function fill(p) {
+      current = p;
+      $('#pinmArt').innerHTML = artOf(p);
+      $('#pinmArt').style.setProperty('--r', p.r);
+      $('#pinmLabel').textContent = p.label;
+      $('#pinmTitle').textContent = p.name;
+      $('#pinmDesc').textContent = p.desc;
+      $('#pinmTags').innerHTML = p.tags.map((t) => `<li>${t}</li>`).join('');
+      $('#pinmRoom').textContent = `Open the ${p.label} room`;
+      paintModalSave();
+      const more = PINS.filter((x) => x.room === p.room && x.id !== p.id).slice(0, 4);
+      $('#pinmMore').innerHTML = more.map((x) => `<button type="button" data-more="${x.id}" aria-label="Open pin: ${x.name}">${artOf(x)}</button>`).join('');
+      card.scrollTop = 0;
+    }
+    function paintModalSave() {
+      const on = saved.has(current.id);
+      $('#pinmSave').textContent = on ? 'Saved' : 'Save';
+      $('#pinmSave').setAttribute('aria-pressed', String(on));
+    }
+    function growFrom(rect) {
+      const art = $('#pinmArt');
+      const b = art.getBoundingClientRect();
+      return `translate(${rect.left - b.left}px,${rect.top - b.top}px) scale(${rect.width / b.width},${rect.height / b.height})`;
+    }
+
+    function openPin(p) {
+      opener = $('.pin__open', els[p.id]);
+      const rect = $('.pin__art', els[p.id]).getBoundingClientRect();
+      fill(p);
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      $('#pinmClose').focus({ preventScroll: true });
+      if (still) return;
+      const ease = 'cubic-bezier(0.22,1,0.36,1)';
+      card.classList.add('is-moving');
+      $('#pinmArt').animate([{ transform: growFrom(rect) }, { transform: 'none' }], { duration: 560, easing: ease })
+        .finished.then(() => card.classList.remove('is-moving'), () => {});
+      $('.pinm__backdrop').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+      $('.pinm__plate').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380 });
+      $$('.pinm__info > *').forEach((el, i) =>
+        el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 140 + i * 45, easing: ease, fill: 'backwards' }));
+    }
+
+    function closePin(after) {
+      if (modal.hidden || closing) return;
+      const done = () => {
+        closing = false;
+        modal.hidden = true;
+        document.body.style.overflow = '';
+        if (after) after();
+        else if (opener) opener.focus({ preventScroll: true });
+      };
+      if (still) return done();
+      closing = true;
+      const a = modal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
+      a.finished.then(done, done);
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target.closest('[data-close-pin]')) return closePin();
+      const more = e.target.closest('[data-more]');
+      if (more) {
+        fill(byId[more.dataset.more]);
+        opener = $('.pin__open', els[current.id]);
+        $('#pinmClose').focus({ preventScroll: true });
+        if (!still) $('.pinm__plate').parentElement.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 320 });
+      }
+    });
+    $('#pinmSave').addEventListener('click', (e) => { toggleSave(current.id, e.currentTarget); paintModalSave(); });
+    $('#pinmRoom').addEventListener('click', () => { const room = current.room; closePin(() => openRoom(room)); });
+    document.addEventListener('keydown', (e) => {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') return closePin();
+      if (e.key !== 'Tab') return;
+      const f = $$('button', card);
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    /* Columns drift at different speeds while scrolling */
+    function drift() {
+      if (still) return;
+      const r = wall.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      const p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
+      cols.forEach((c) => { c.style.transform = `translate3d(0,${((1 - p) * 110 * c.dataset.speed).toFixed(1)}px,0)`; });
+    }
+    onFrame.push(drift);
+
+    let n = colCount();
+    window.addEventListener('resize', () => { if (colCount() !== n) { n = colCount(); layout(false); } });
+    paintSaved();
+    layout(false);
+  }
+
+  /* ------------------------------------------------------------------------
+     SCROLL FRAME: one rAF per scroll event, shared by every effect
+     ------------------------------------------------------------------------ */
+  const onFrame = [];
+  let queued = false;
+  function requestTick() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; onFrame.forEach((fn) => fn()); });
+  }
+
+  /* Runs fn(dt) every frame, only while el is on screen */
+  function whileVisible(el, fn) {
+    let raf = 0;
+    let last = 0;
+    const loop = (t) => { fn(Math.min(50, t - last)); last = t; raf = requestAnimationFrame(loop); };
+    new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf);
+      if (e.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(loop); }
+    }).observe(el);
+  }
+
+  /* ------------------------------------------------------------------------
+     HERO DEPTH: pointer parallax, scroll parallax, draggable stickers
+     ------------------------------------------------------------------------ */
+  function initHero() {
+    const hero = $('#home');
+    if (still) return;
+    if (fine) {
+      let tx = 0, ty = 0, x = 0, y = 0;
+      hero.addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; });
+      hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+      whileVisible(hero, () => {
+        if (Math.abs(tx - x) + Math.abs(ty - y) < 0.0005) return;
+        x += (tx - x) * 0.07;
+        y += (ty - y) * 0.07;
+        hero.style.setProperty('--px', x.toFixed(4));
+        hero.style.setProperty('--py', y.toFixed(4));
+      });
+    }
+    onFrame.push(() => { if (scrollY < innerHeight) hero.style.setProperty('--sy', (scrollY / innerHeight).toFixed(4)); });
+
+    $$('.sticker').forEach((s) => {
+      let sx, sy, on = false;
+      s.addEventListener('pointerdown', (e) => { on = true; sx = e.clientX; sy = e.clientY; s.setPointerCapture(e.pointerId); s.classList.add('held'); });
+      s.addEventListener('pointermove', (e) => { if (on) s.style.translate = `${e.clientX - sx}px ${e.clientY - sy}px`; });
+      const drop = () => {
+        if (!on) return;
+        on = false;
+        s.classList.remove('held');
+        const from = s.style.translate || '0px 0px';
+        s.style.translate = '';
+        s.animate([{ translate: from }, { translate: '0px 0px' }], { duration: 900, easing: 'linear(0,0.35 8%,1.14 22%,0.93 36%,1.04 52%,0.98 68%,1)' });
+      };
+      s.addEventListener('pointerup', drop);
+      s.addEventListener('pointercancel', drop);
+    });
+  }
+
+  /* Tape speeds up with scroll velocity and follows its direction */
+  function initTape() {
+    const tape = $('.tape');
+    const run = $('.tape__run', tape);
+    run.append(...[1, 2, 3].map(() => { const c = run.firstElementChild.cloneNode(true); c.setAttribute('aria-hidden', 'true'); return c; }));
+    if (still) return;
+    let x = 0, lastY = scrollY, v = 0;
+    whileVisible(tape, (dt) => {
+      const dy = scrollY - lastY;
+      lastY = scrollY;
+      v += (clamp(dy, -60, 60) - v) * 0.12;
+      const w = run.firstElementChild.offsetWidth;
+      x = (((x + dt * 0.045 + v * 0.55) % w) + w) % w;
+      run.style.transform = `translate3d(${-x.toFixed(1)}px,0,0)`;
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     BENTO: spotlight, word reveal, skill orbit, Haldwani sky
+     ------------------------------------------------------------------------ */
+  function initBento() {
+    const grid = $('.bento');
+    if (fine) {
+      grid.addEventListener('pointermove', (e) => {
+        $$('.tile', grid).forEach((t) => {
+          const r = t.getBoundingClientRect();
+          t.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          t.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      });
+    }
+
+    const say = $('#sayText');
+    const words = say.textContent.trim().split(/\s+/);
+    if (!still) {
+      say.innerHTML = words.map((w) => `<span>${w}</span>`).join(' ');
+      const spans = $$('span', say);
+      onFrame.push(() => {
+        const r = say.getBoundingClientRect();
+        const p = clamp((innerHeight * 0.9 - r.top) / (innerHeight * 0.5), 0, 1);
+        spans.forEach((s, i) => s.classList.toggle('lit', p * spans.length > i));
+      });
+    }
+
+    const orbit = $('#orbit');
+    /* Rings turn together, half a step apart, so labels never collide */
+    const rings = [
+      { rad: 0.2, start: Math.PI / 4, items: ['React', 'Node'] },
+      { rad: 0.305, start: 0, items: ['GenAI', 'React Native', 'Agents', 'Next.js'] },
+      { rad: 0.41, start: Math.PI / 4, items: ['Solidity', 'GraphQL', 'Figma', 'CI/CD'] }
+    ];
+    const nodes = [];
+    rings.forEach((ring) => {
+      const c = document.createElement('i');
+      c.className = 'orbit__ring';
+      c.style.inset = `${(0.5 - ring.rad) * 100}%`;
+      orbit.appendChild(c);
+      ring.items.forEach((t, i) => {
+        const el = document.createElement('span');
+        el.className = 'orbit__node';
+        el.textContent = t;
+        orbit.appendChild(el);
+        nodes.push({ el, ring, a: (i / ring.items.length) * Math.PI * 2 + ring.start });
+      });
+    });
+    let size = orbit.offsetWidth;
+    let turn = 0, pace = 1, hover = false;
+    const place = (dt) => {
+      pace += ((hover ? 0.08 : 1) - pace) * 0.06;
+      turn += 0.00013 * dt * pace;
+      nodes.forEach((n) => {
+        const a = n.a + turn;
+        n.el.style.transform = `translate(-50%,-50%) translate(${(Math.cos(a) * n.ring.rad * size).toFixed(1)}px,${(Math.sin(a) * n.ring.rad * size).toFixed(1)}px)`;
+      });
+    };
+    new ResizeObserver(() => { size = orbit.offsetWidth; place(0); }).observe(orbit);
+    orbit.addEventListener('pointerenter', () => { hover = true; });
+    orbit.addEventListener('pointerleave', () => { hover = false; });
+    place(0);
+    if (!still) whileVisible(orbit, place);
+
+    /* Sun and moon follow the real time in Haldwani */
+    const place$ = $('#skyTile');
+    const sky = () => {
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
+      const [h, m] = parts.split(':').map(Number);
+      const t = h + m / 60;
+      const day = t >= 6 && t < 18;
+      const p = day ? (t - 6) / 12 : ((t + 6) % 24) / 12;
+      place$.classList.toggle('is-day', day);
+      const orb = $('#skyOrb');
+      orb.setAttribute('cx', (40 + p * 320).toFixed(1));
+      orb.setAttribute('cy', (120 - Math.sin(p * Math.PI) * 78).toFixed(1));
+      $('#skyTime').textContent = `${parts} IST`;
+    };
+    sky();
+    setInterval(sky, 30000);
+  }
+
+  /* Footer wordmark: letters lift and light up near the pointer */
+  function initWordmark() {
+    const mark = $('.wordmark');
+    const letters = $$('span', mark);
+    if (still) return;
+    new IntersectionObserver(([e]) => mark.classList.toggle('in', e.isIntersecting), { threshold: 0.2 }).observe(mark);
+    if (!fine) return;
+    mark.addEventListener('pointermove', (e) => {
+      letters.forEach((l) => {
+        const r = l.getBoundingClientRect();
+        const k = clamp(1 - Math.abs(e.clientX - (r.left + r.width / 2)) / (r.width * 1.5), 0, 1);
+        l.style.setProperty('--k', k.toFixed(3));
+      });
+    });
+    mark.addEventListener('pointerleave', () => letters.forEach((l) => l.style.setProperty('--k', 0)));
+  }
+
+  /* Sections rise in as they arrive */
+  function initReveals() {
+    if (still) return;
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.remove('pre');
+      io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    $$('.board__head, .board__chips, .tile').forEach((el) => { el.classList.add('pre'); io.observe(el); });
+  }
+
+  initHero();
+  initTape();
+  initBoard();
+  initBento();
+  initWordmark();
+  initReveals();
+  window.addEventListener('scroll', requestTick, { passive: true });
+  window.addEventListener('resize', requestTick);
+  requestTick();
+})();
