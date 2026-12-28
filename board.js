@@ -178,12 +178,19 @@
     const visible = () => PINS.filter((p) => filter === 'all' || (filter === 'saved' ? saved.has(p.id) : p.room === filter));
     const colCount = () => (innerWidth > 1240 ? 5 : innerWidth > 900 ? 4 : innerWidth > 620 ? 3 : 2);
     let cols = [];
+    const more = $('#boardMore');               // phones start with a short wall
+    const FIRST = 11;
+    let whole = false;
 
     function layout(animate) {
       const from = {};
       if (animate && !still) $$('.pin', wall).forEach((el) => { from[el.dataset.id] = el.getBoundingClientRect(); });
-      const list = visible();
       const n = colCount();
+      const all = visible();
+      const cut = n === 2 && !whole && all.length > FIRST + 2;
+      const list = cut ? all.slice(0, FIRST) : all;
+      more.hidden = !cut;
+      more.textContent = `Show all ${all.length} pins`;
       const heights = Array(n).fill(0);
       cols = heights.map((_, i) => {
         const c = document.createElement('div');
@@ -238,6 +245,13 @@
       filter = chip.dataset.filter;
       $$('button', chips).forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
       layout(true);
+      if (wall.getBoundingClientRect().top < 0) $('#board').scrollIntoView({ behavior: 'instant' });
+    });
+    more.addEventListener('click', () => {
+      const next = visible()[FIRST];
+      whole = true;
+      layout(true);
+      $('.pin__open', els[next.id]).focus({ preventScroll: true });
     });
 
     wall.addEventListener('click', (e) => {
@@ -282,6 +296,9 @@
     function fill(p) {
       current = p;
       $('#pinmArt').innerHTML = artOf(p);
+      const drawn = $('#pinmArt > svg');
+      $('#pinmArt').style.background = drawn ? drawn.firstElementChild.getAttribute('fill') : '';
+      if (drawn && colCount() === 2) drawn.setAttribute('preserveAspectRatio', 'xMidYMid meet'); // show the whole drawing on phones
       $('#pinmArt').classList.toggle('is-photo', !!p.img);
       $('#pinmLabel').textContent = p.label;
       $('#pinmTitle').textContent = p.name;
@@ -363,6 +380,52 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
 
+    /* Phones: pull the sheet down to close it, swipe the artwork for the next pin */
+    let t0 = null, way = '', dx = 0, dy = 0;
+    const artBox = $('#pinmArt');
+    artBox.addEventListener('touchstart', (e) => {
+      t0 = e.touches.length === 1 && !closing ? e.touches[0] : null;
+      way = ''; dx = dy = 0;
+    }, { passive: true });
+    artBox.addEventListener('touchmove', (e) => {
+      if (!t0 || colCount() !== 2) return;
+      dx = e.touches[0].clientX - t0.clientX;
+      dy = e.touches[0].clientY - t0.clientY;
+      if (!way && Math.hypot(dx, dy) > 8) way = Math.abs(dx) > Math.abs(dy) ? 'x' : dy > 0 && card.scrollTop <= 0 ? 'y' : 'scroll';
+      if (way !== 'x' && way !== 'y') return;
+      if (e.cancelable) e.preventDefault();
+      if (way === 'y') card.style.transform = `translateY(${Math.max(0, dy)}px)`;
+      else artBox.firstElementChild.style.transform = `translateX(${dx}px) rotate(${dx * 0.02}deg)`;
+    }, { passive: false });
+    const letGo = (e) => {
+      if (!t0) return;
+      t0 = null;
+      if (way === 'y') {
+        const from = card.style.transform;
+        card.style.transform = '';
+        if (dy > 110 && e.type === 'touchend') {
+          if (!still) card.animate([{ transform: from }, { transform: 'translateY(100%)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' }).finished.then((a) => setTimeout(() => a.cancel(), 260));
+          closePin();
+        } else if (!still) card.animate([{ transform: from }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.22,1,0.36,1)' });
+      } else if (way === 'x') {
+        const pic = artBox.firstElementChild;
+        const from = pic.style.transform;
+        pic.style.transform = '';
+        if (Math.abs(dx) < 60 || e.type !== 'touchend') {
+          if (!still) pic.animate([{ transform: from }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.22,1,0.36,1)' });
+          return;
+        }
+        const list = visible().filter((p) => !p.action);
+        const step = dx < 0 ? 1 : -1;
+        const at = list.indexOf(current);
+        fill(list[(at + step + list.length) % list.length]);
+        opener = $('.pin__open', els[current.id]);
+        if (!still) artBox.firstElementChild.animate([{ transform: `translateX(${step * 60}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 360, easing: 'cubic-bezier(0.22,1,0.36,1)' });
+      }
+    };
+    artBox.addEventListener('touchend', letGo);
+    artBox.addEventListener('touchcancel', letGo);
+
     /* Columns drift at different speeds while scrolling */
     function drift() {
       if (still) return;
@@ -419,6 +482,12 @@
         hero.style.setProperty('--py', y.toFixed(4));
       });
     }
+    /* Phones that report their tilt move the hero the way a mouse does (event from mobile.js) */
+    window.addEventListener('tilt', (e) => {
+      if (scrollY > innerHeight) return;
+      hero.style.setProperty('--px', e.detail.x.toFixed(4));
+      hero.style.setProperty('--py', e.detail.y.toFixed(4));
+    });
     onFrame.push(() => { if (scrollY < innerHeight) hero.style.setProperty('--sy', (scrollY / innerHeight).toFixed(4)); });
 
     $$('.sticker').forEach((s) => {

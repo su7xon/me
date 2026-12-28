@@ -334,7 +334,7 @@
     photo: {
       kicker: 'ROOM 05 · PHOTOGRAPHY',
       title: 'Photography',
-      subtitle: 'Frames from Haldwani, Uttarakhand & late-night builds. Drag anywhere or press arrow keys + Enter.',
+      subtitle: 'Frames from Haldwani, Uttarakhand & late-night builds. Drag anywhere to look around.',
       type: 'spatial',
       frames: [
         { label: '01 · Haldwani Dawn', x: 60, y: 40, z: 1.04, fx: '10px', fy: '-12px', fr: '1.8deg', fdl: '0s', b: '0.05s', bg: 'linear-gradient(155deg,#5a4b3f,#1f1a16)' },
@@ -873,15 +873,48 @@
     }
     section.addEventListener('left', clearDoors);
 
+    // Phones: the doors are a swipe row. The one in the middle stands ajar.
+    const phone = window.matchMedia('(max-width: 720px)');
+    const row = document.getElementById('doorRow');
+    const middleDoor = () => {
+      const mid = window.innerWidth / 2;
+      const off = (d) => { const r = d.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - mid); };
+      return Array.from(doors).reduce((a, b) => (off(b) < off(a) ? b : a));
+    };
+    function settleRow() {
+      if (entering) return;
+      if (!phone.matches) {
+        doors.forEach((d) => d.classList.remove('near'));
+        return;
+      }
+      const door = middleDoor();
+      if (door.classList.contains('near') && info.classList.contains('show')) return;
+      doors.forEach((d) => d.classList.toggle('near', d === door));
+      focusDoor(door);
+    }
+    let rowTick = 0;
+    row.addEventListener('scroll', () => {
+      if (!rowTick) rowTick = requestAnimationFrame(() => { rowTick = 0; settleRow(); });
+    }, { passive: true });
+    section.addEventListener('left', settleRow);
+    phone.addEventListener('change', () => { clearDoors(); settleRow(); });
+    settleRow();
+
     doors.forEach((door) => {
-      door.addEventListener('mouseenter', () => focusDoor(door));
-      door.addEventListener('focus', () => focusDoor(door));
-      door.addEventListener('click', () => enterDoor(door));
+      door.addEventListener('mouseenter', () => { if (!phone.matches) focusDoor(door); });
+      door.addEventListener('focus', () => { if (!phone.matches) focusDoor(door); });
+      door.addEventListener('click', () => {
+        if (phone.matches && door !== middleDoor()) {
+          door.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
+          return;
+        }
+        enterDoor(door);
+      });
     });
 
     const stage = document.getElementById('doorsStage');
     if (stage) {
-      stage.addEventListener('mouseleave', clearDoors);
+      stage.addEventListener('mouseleave', () => { if (!phone.matches) clearDoors(); });
     }
 
     // Magnetic "Click to enter" pill cursor (pointer devices only)
@@ -1090,7 +1123,7 @@
             <canvas class="photo-sky" id="photoSky" aria-hidden="true"></canvas>
             <span class="photo-wall__badge mono">Photography &middot; Haldwani</span>
             <div class="photo-space" id="photoSpace">${tiles}</div>
-            <span class="photo-wall__hint mono" id="photoHint">DRAG IN ANY DIRECTION &middot; ARROW KEYS + ENTER</span>
+            <span class="photo-wall__hint mono" id="photoHint"><span class="for-mouse">DRAG IN ANY DIRECTION &middot; ARROW KEYS + ENTER</span><span class="for-touch">Drag in any direction</span></span>
           </div>
         `;
       }
@@ -1144,7 +1177,7 @@
                   <p class="world__cat mono">${w.num} &middot; ${w.cat}</p>
                   <h3 class="world__title">${w.name}</h3>
                 </div>
-                <span class="mono" style="font-size:0.72rem;opacity:0.75;">CLICK ANY PRINT TO INSPECT</span>
+                <span class="mono" style="font-size:0.72rem;opacity:0.75;"><span class="for-mouse">CLICK ANY PRINT TO INSPECT</span><span class="for-touch">Tap a print to open it</span></span>
               </div>
               <div class="world__viewport">
                 <div class="world__track">

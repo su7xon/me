@@ -2,7 +2,8 @@
 <html lang="en" data-mode="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#e8e4e0" />
   <title>Ayush — Full Stack, GenAI &amp; Agentic Developer</title>
   <meta name="description" content="Ayush — Intern at @L&amp;T, 5x Hackathon Winner, SIH 2025 Finalist, IDE Bootcamp 2026 Winner, Ex-SDE at @Infotech. Full Stack, Agentic AI, Blockchain, GenAI &amp; Automation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,6 +22,7 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="board.css" />
   <link rel="stylesheet" href="lab.css" />
+  <link rel="stylesheet" href="mobile.css" />
 </head>
 <body>
   <a class="skip-link" href="#home">Skip to content</a>
@@ -83,6 +85,7 @@
       <a href="#ui-ux-designer" data-room="uiux">UI/UX Design</a>
       <a href="#graphic-designer" data-room="graphic">Graphic Design</a>
       <a href="#board" data-section="board">Pinboard</a>
+      <a href="#wins">Hall of wins</a>
       <a href="#about" data-section="about">My story</a>
       <a href="#contact-footer" data-open-hire>Contact</a>
     </nav>
@@ -249,7 +252,7 @@
             <p class="door-info__tag mono" id="doorInfoTag"></p>
             <h3 class="door-info__title" id="doorInfoTitle"></h3>
             <ul class="door-info__list" id="doorInfoList"></ul>
-            <span class="door-info__cta mono">CLICK DOOR TO ENTER &rarr;</span>
+            <span class="door-info__cta mono"><span class="for-mouse">CLICK DOOR TO ENTER &rarr;</span><span class="for-touch">Tap the door to go in<span class="for-phone">, swipe for the next one</span></span></span>
           </aside>
         </div>
       </div>
@@ -289,6 +292,7 @@
         </div>
       </div>
       <div class="board__wall" id="boardWall"></div>
+      <button class="board__more" id="boardMore" type="button" hidden></button>
       <p class="board__empty" id="boardEmpty" hidden>Nothing saved yet. Press Save on any pin and it shows up here.</p>
     </section>
 
@@ -522,6 +526,15 @@
     <span class="to-top__arrow" aria-hidden="true">&uarr;</span>
   </button>
 
+  <!-- ===== PHONE DOCK (shown by mobile.css, wired in mobile.js) ===== -->
+  <nav class="dock" id="dock" aria-label="Quick navigation">
+    <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/></svg><span>Home</span></a>
+    <a href="#works"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V10a6 6 0 0 1 12 0v11M3 21h18M14.5 13.5v1.5"/></svg><span>Work</span></a>
+    <a href="#board"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="10" rx="1.6"/><rect x="13" y="4" width="7" height="6" rx="1.6"/><rect x="4" y="16" width="7" height="4" rx="1.4"/><rect x="13" y="12" width="7" height="8" rx="1.6"/></svg><span>Pins</span></a>
+    <a href="#wins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5.500H4.500c0 3 1.400 4.500 3.600 4.700M16 5.500h3.500c0 3-1.400 4.500-3.600 4.700M12 13v4M8.500 20h7M10 17h4v3h-4z"/></svg><span>Wins</span></a>
+    <button type="button" data-open-hire>Hire me</button>
+  </nav>
+
   <!-- ===== TORCH ===== -->
   <div id="torchDark" aria-hidden="true"></div>
   <p class="torch-note" id="torchNote" role="status" hidden></p>
@@ -651,7 +664,7 @@
       </div>
     </div>
 
-    <p class="ability-modal__hint mono">HOVER TO TILT &middot; DRAG TO ROTATE &middot; DOUBLE-CLICK TO FLIP</p>
+    <p class="ability-modal__hint mono"><span class="for-mouse">HOVER TO TILT &middot; DRAG TO ROTATE &middot; DOUBLE-CLICK TO FLIP</span><span class="for-touch">Drag to rotate, double-tap to flip</span></p>
   </div>
 
   <!-- ===== OVERLAY 3: 5-STEP HIRE ME MODAL ===== -->
@@ -750,5 +763,6 @@
   <script src="script.js"></script>
   <script src="board.js"></script>
   <script src="lab.js"></script>
+  <script src="mobile.js"></script>
 </body>
 </html>

@@ -44,6 +44,7 @@
   }
   window.addEventListener('pointermove', aim, { passive: true });
   window.addEventListener('pointerdown', aim, { passive: true });
+  window.addEventListener('touchmove', (e) => aim(e.touches[0]), { passive: true }); // keeps following while the page scrolls
 
   function paintPill() {
     const isDark = root.dataset.mode === 'dark';
@@ -252,6 +253,7 @@
       stage.addEventListener('pointermove', (e) => { tx = e.clientX / W - 0.5; ty = e.clientY / H - 0.5; });
       stage.addEventListener('pointerleave', () => { tx = ty = 0; });
     }
+    window.addEventListener('tilt', (e) => { tx = e.detail.x; ty = e.detail.y; });
     const topOf = (i) => section.getBoundingClientRect().top + scrollY + ((section.offsetHeight - H) * (i + 1)) / STOPS;
     dots.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: topOf(i), behavior: 'smooth' })));
     size();
