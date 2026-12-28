@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Lights-out torch, hidden notes, terminal and hall of wins
+   ========================================================================== */
+/* ---------- Torch ---------- */
+#torchDark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 415;
+  width: 200vw;
+  height: 200vh;
+  display: none;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(255, 190, 110, 0.1) 0, rgba(255, 170, 90, 0.05) 110px, rgba(9, 7, 7, 0.55) 210px, rgba(9, 7, 7, 0.955) 330px);
+}
+html.torch #torchDark { display: block; }
+body:has(#roomOverlay:not([hidden])) :is(#torchDark, .torch-pill, .torch-note) { display: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  html.torch #torchDark { animation: torchOn 0.7s steps(1); }
+}
+@keyframes torchOn { 0% { opacity: 0.4; } 15% { opacity: 1; } 30% { opacity: 0.55; } 45% { opacity: 1; } 60% { opacity: 0.8; } 75% { opacity: 1; } }
+
+.torch-pill {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 416;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: max(13px, 0.95rem);
+  color: #f4f0eb;
+}
+.torch-pill button { min-height: 44px; padding: 0 1.2rem; border-radius: 999px; background: #f4f0eb; color: #1a1818; font-weight: 600; }
+.torch-note {
+  position: fixed;
+  left: 50%;
+  bottom: 6.5rem;
+  z-index: 417;
+  width: min(92vw, 30rem);
+  margin-left: calc(min(92vw, 30rem) / -2);
+  padding: 1.1rem 1.3rem;
+  border-radius: 16px;
+  background: #fbf8f3;
+  color: #1a1818;
+  font-size: max(15px, 1.1rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.glow { position: absolute; z-index: 6; display: none; width: 76px; height: 76px; padding: 6px; }
+html.torch .glow { display: block; }
+.glow svg { width: 100%; height: 100%; fill: none; stroke: #ffc46b; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 7px rgba(255, 170, 70, 0.75)); transition: scale 0.3s var(--e-spring); }
+.glow:hover svg { scale: 1.14; }
+.glow.found { z-index: 416; }
+.glow.found svg { stroke: #8fd3a5; filter: drop-shadow(0 0 7px rgba(110, 220, 150, 0.6)); }
+.glow:focus-visible, .torch-pill button:focus-visible, .term :focus-visible, .hdr__term:focus-visible, .hall__nav button:focus-visible { outline: 3px solid var(--tee); outline-offset: 2px; }
+.glow--home { left: 44%; top: 13%; rotate: -8deg; }
+.glow--doors { left: 4%; top: 46%; rotate: 6deg; }
+.glow--board { right: 16%; top: 16rem; rotate: 8deg; }
+.glow--bento { right: 24%; top: clamp(4.4rem, 10vh, 7.4rem); rotate: -6deg; }
+.glow--story { right: 34%; top: 2.2rem; rotate: 7deg; }
+.bit { position: fixed; left: 50%; top: 50%; z-index: 1500; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; }
+
+/* ---------- Walking through a door ---------- */
+.room-overlay.via-door { transition: none; opacity: 1; backdrop-filter: none; background: var(--room-wall, #1a1818); }
+.room-overlay.via-door .room-overlay__frame { transition: none; transform: none; }
+.via-door .room-glow { display: none; }
+.door.unlatch .door__panel { transform: rotateY(-22deg); }
+.tape { transition: opacity 0.3s ease; }
+.walking :is(.tape, .to-top, .torch-pill, .door-info) { opacity: 0; }
+.portal { position: fixed; z-index: 395; pointer-events: none; perspective: 1200px; }
+.portal .door__panel { position: absolute; inset: 0; transition: none; }
+.portal__light { position: absolute; inset: 0; border-radius: 999px 999px 0 0; background: radial-gradient(90% 80% at 50% 55%, #fff4dc 0%, #ffd9a0 45%, var(--glow) 100%); }
+
+/* ---------- Hall of wins ---------- */
+.hall { position: relative; z-index: 2; background: #1a1818; color: #f4eee6; }
+.hall__stage { padding: clamp(4rem, 9vh, 6rem) var(--gut); }
+.hall h2 { font-size: clamp(3.4rem, 10vw, 9.5rem); font-weight: 700; letter-spacing: -0.045em; line-height: 0.92; }
+.hall__intro p { margin-top: 1.4rem; font-size: max(16px, 1.35rem); }
+.hall__list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 3rem 2rem; margin-top: 3rem; }
+.hall__photos img { display: block; width: 100%; height: auto; margin-bottom: 0.8rem; }
+.hall__result { font-size: clamp(3rem, 6.6vw, 7rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; color: #ffb27d; text-wrap: balance; }
+.hall__text h3 { margin-top: 1.1rem; font-size: max(20px, 1.9rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.hall__text h3 + p { margin-top: 0.5rem; font-size: max(15px, 1.15rem); line-height: 1.45; }
+.hall__nav, .hall__rooms { display: none; }
+
+.hall.is-live { height: calc(100svh + 7 * 85svh); }
+.is-live .hall__stage { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; }
+.is-live .hall__rooms { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.is-live .hall__intro { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 0 1.25rem; background: radial-gradient(ellipse 60% 34% at 50% 50%, rgba(12, 10, 10, 0.9) 30%, transparent 100%); }
+.is-live .hall__list { display: block; margin: 0; }
+.is-live :is(.hall__photos, .hall__text) { position: absolute; left: 50%; top: 50%; will-change: transform, opacity; }
+.is-live .hall__photos img { width: auto; max-width: min(40vw, 46rem); max-height: 62svh; margin: 0; border: clamp(6px, 0.8vw, 12px) solid #fbf6ee; border-radius: 4px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45); }
+.is-live .hall__photos img + img { position: absolute; right: -9%; bottom: -22%; max-width: 46%; rotate: 5deg; }
+.is-live .hall__text { width: min(33vw, 40rem); }
+.is-live .hall__nav { position: absolute; left: 50%; bottom: 1.2rem; translate: -50% 0; display: flex; }
+.hall__nav button { display: grid; place-items: end center; width: 34px; height: 44px; padding-bottom: 8px; }
+.hall__nav button::before { content: ''; width: 16px; height: 24px; border: 2px solid #f4eee6; border-radius: 8px 8px 0 0; opacity: 0.55; transition: height 0.35s var(--e-spring), background-color 0.3s ease; }
+.hall__nav button[data-on]::before { height: 32px; opacity: 1; background: #ffb27d; border-color: #ffb27d; }
+@media (max-width: 759px) {
+  .is-live .hall__photos img { max-width: 84vw; max-height: 48svh; }
+  .is-live .hall__photos img + img { right: -3%; bottom: -16%; max-width: 40%; }
+  .is-live .hall__text { width: 86vw; text-align: center; }
+  .is-live .hall__nav { left: calc(50% - 30px); }
+  .hall__result { font-size: clamp(2.8rem, 15vw, 4.4rem); }
+}
+
+/* ---------- Photos and screenshots inside pins ---------- */
+.pinm__art.is-photo { background: #1a1818; }
+.pinm__art.is-photo img { object-fit: contain; }
+#pinmMore img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#pinmVisit { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--btn-bg); color: var(--btn-fg); font-size: 14px; font-weight: 600; }
+
+/* ---------- Terminal ---------- */
+.hdr__term { min-width: 40px; height: 40px; padding: 0 0.7rem; border-radius: 999px; background: #1a1818; color: #f2672a; border: 1px solid rgba(255, 255, 255, 0.14); font: 500 14px/1 var(--mono); transition: scale 0.25s var(--e-spring); }
+.hdr__term:hover { scale: 1.08; }
+.term { position: fixed; inset: 0; z-index: 1300; display: grid; place-items: center; padding: 1.25rem; }
+.term__back { position: absolute; inset: 0; background: rgba(10, 8, 8, 0.7); }
+.term__box { position: relative; display: flex; flex-direction: column; width: min(100%, 760px); height: min(82svh, 560px); border-radius: 20px; background: #121111; color: #e8e4e0; border: 1px solid #3a3434; overflow: hidden; }
+.term__top { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 10px 20px; border-bottom: 1px solid #2c2828; font-size: 14px; font-weight: 600; }
+.term__top button { min-height: 40px; padding: 0 16px; border-radius: 999px; background: #2a2626; font-size: 13px; font-weight: 600; }
+#termLog { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px; font: 400 14px/1.7 var(--mono); }
+#termLog p { white-space: pre-wrap; overflow-wrap: anywhere; }
+#termLog .cmd { margin-top: 12px; color: var(--tee); }
+#termLog .cmd::before { content: '> '; }
+#termLog .dim { color: #a69b98; }
+#termLog a { text-decoration: underline; text-decoration-color: #6e6563; text-underline-offset: 4px; }
+#termLog a:hover { text-decoration-color: var(--tee); }
+#termChips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 20px 12px; scrollbar-width: none; }
+#termChips button { flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; background: #2a2626; font: 500 13px/1 var(--mono); }
+#termChips button:hover { background: #3a3434; }
+#termForm { display: flex; align-items: center; gap: 10px; padding: 0 20px; border-top: 1px solid #2c2828; font: 400 16px/1 var(--mono); color: var(--tee); }
+#termInput { flex: 1; min-width: 0; height: 54px; border: 0; background: none; color: #e8e4e0; font: inherit; caret-color: var(--tee); }
+.term #termInput:focus-visible { outline: none; }
+
+@media (max-width: 1024px) {
+  .glow--home { left: 62%; top: 9%; }
+  .glow--doors { left: 6%; top: 3.4rem; }
+  .glow--board { right: 6%; top: 5.5rem; }
+  .glow--bento { right: 6%; top: 2rem; }
+  .glow--story { right: 8%; top: 5rem; }
+}
+@media (max-width: 720px) {
+  .glow { width: 62px; height: 62px; }
+  .glow--home { left: 60%; top: 45%; }
+  .torch-pill { left: 1rem; bottom: 1rem; gap: 0.7rem; max-width: calc(100vw - 6.5rem); line-height: 1.25; }
+  .torch-pill button { flex: none; }
+  .torch-note { bottom: 5.5rem; }
+}
+
+/* ---------- Real projects in the rooms, contact links ---------- */
+.mon__shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.mon__shot svg { display: block; width: 100%; height: 100%; }
+.proj-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--tee); color: #1a1818; font-size: max(14px, 1rem); font-weight: 700; }
+.proj-link:hover { text-decoration: underline; }
+.sf__reach { margin-bottom: 2rem; }
+.sf__reach a { overflow-wrap: anywhere; }
+#hireWhatsApp { margin-top: 1rem; }

@@ -20,6 +20,7 @@
   </script>
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="board.css" />
+  <link rel="stylesheet" href="lab.css" />
 </head>
 <body>
   <a class="skip-link" href="#home">Skip to content</a>
@@ -65,6 +66,7 @@
           <span class="sep" aria-hidden="true">&bull;</span>
           <span id="date">--</span>
         </div>
+        <button class="hdr__term" type="button" data-open-term aria-label="Open the terminal" title="Terminal (press /)">&gt;_</button>
         <button class="hdr__burger" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span>
         </button>
@@ -282,6 +284,7 @@
         <button type="button" data-filter="app" aria-pressed="false">Apps</button>
         <button type="button" data-filter="uiux" aria-pressed="false">UI/UX</button>
         <button type="button" data-filter="graphic" aria-pressed="false">Graphics</button>
+        <button type="button" data-filter="wins" aria-pressed="false">Wins</button>
         <button type="button" data-filter="saved" aria-pressed="false">Saved <span id="savedCount">0</span></button>
         </div>
       </div>
@@ -321,6 +324,27 @@
             </svg>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== HALL OF WINS (motion in lab.js) ===== -->
+    <section id="wins" class="hall" aria-labelledby="winsTitle">
+      <div class="hall__stage">
+        <canvas class="hall__rooms" aria-hidden="true"></canvas>
+        <div class="hall__intro">
+          <h2 id="winsTitle">Hall of wins</h2>
+          <p>Seven doors, seven results. Keep scrolling to walk through.</p>
+        </div>
+        <ol class="hall__list">
+          <li><div class="hall__photos"><img src="images/wins/startup-genesis.webp" width="608" height="840" alt="Receiving the Startup Genesis cheque for 3,000 rupees" loading="lazy" /></div><div class="hall__text"><p class="hall__result">2nd runner-up</p><h3>Startup Genesis 2025</h3><p>Amrapali University, May 2025</p></div></li>
+          <li><div class="hall__photos"><img src="images/wins/sih-2025.webp" width="1200" height="700" alt="Group on stage at the Smart India Hackathon 2025 finals" loading="lazy" /></div><div class="hall__text"><p class="hall__result">Finalist</p><h3>Smart India Hackathon 2025</h3><p>National finals in Chennai, at Sri Sai Ram Engineering College</p></div></li>
+          <li><div class="hall__photos"><img src="images/wins/sandhaan.webp" width="1200" height="900" alt="Receiving the third prize at Sandhaan Tech Fest" loading="lazy" /></div><div class="hall__text"><p class="hall__result">3rd prize</p><h3>Sandhaan Tech Fest</h3><p>Web development competition, Amrapali University</p></div></li>
+          <li><div class="hall__photos"><img src="images/wins/ide-stage.webp" width="1200" height="802" alt="The team with certificates and trophy on the IDE Bootcamp stage" loading="lazy" /><img src="images/wins/ide-bootcamp.webp" width="960" height="1280" alt="Two teammates with the IDE Bootcamp trophy and flowers" loading="lazy" /></div><div class="hall__text"><p class="hall__result">Winner</p><h3>IDE Bootcamp, Edition 3</h3><p>SGT University, 20 to 24 April 2026</p></div></li>
+          <li><div class="hall__photos"><img src="images/wins/sgu-stage.webp" width="1200" height="900" alt="Team Buzz Bizz on stage with an 11,000 rupee cheque" loading="lazy" /><img src="images/wins/sgu-team.webp" width="1139" height="868" alt="Team Buzz Bizz holding their cheque, trophy and T-shirts" loading="lazy" /></div><div class="hall__text"><p class="hall__result">₹11,000</p><h3>SGU Hack X 1.0</h3><p>36 hours non-stop with Team Buzz Bizz, October 2026</p></div></li>
+          <li><div class="hall__photos"><img src="images/wins/revibe.webp" width="1200" height="1570" alt="Ayush holding the Revibe winner trophy and medal" loading="lazy" /></div><div class="hall__text"><p class="hall__result">Winner</p><h3>Revibe</h3><p>Thapar Institute</p></div></li>
+          <li><div class="hall__photos"><img src="images/wins/github-trophy.webp" width="1200" height="1542" alt="Ayush holding a large gold winner trophy with the GitHub logo" loading="lazy" /></div><div class="hall__text"><p class="hall__result">Winner</p><h3>The GitHub cup</h3><p>The heaviest one of the lot</p></div></li>
+        </ol>
+        <div class="hall__nav" role="group" aria-label="Jump to a win"><button type="button" aria-label="Startup Genesis 2025"></button><button type="button" aria-label="Smart India Hackathon 2025"></button><button type="button" aria-label="Sandhaan Tech Fest"></button><button type="button" aria-label="IDE Bootcamp, Edition 3"></button><button type="button" aria-label="SGU Hack X 1.0"></button><button type="button" aria-label="Revibe"></button><button type="button" aria-label="The GitHub cup"></button></div>
       </div>
     </section>
 
@@ -456,12 +480,19 @@
           <div class="sf__links">
             <a href="#home" data-section="home">Home</a>
             <a href="#board" data-section="board">Pinboard</a>
+            <a href="#wins">Hall of wins</a>
             <a href="#about" data-section="about">My story</a>
             <a href="#contact-footer" data-open-hire>Contact</a>
           </div>
         </div>
 
         <div class="sf__col">
+          <p class="sf__head mono">REACH ME</p>
+          <div class="sf__links sf__reach">
+            <a href="mailto:ayushsinghop08@gmail.com">ayushsinghop08@gmail.com</a>
+            <a href="https://wa.me/917302203921" target="_blank" rel="noopener">WhatsApp +91 73022 03921</a>
+            <a href="https://github.com/su7xon" target="_blank" rel="noopener">github.com/su7xon</a>
+          </div>
           <p class="sf__head mono">STATUS</p>
           <div class="sf__links sf__links--plain">
             <span>Available for work</span>
@@ -491,6 +522,22 @@
     <span class="to-top__arrow" aria-hidden="true">&uarr;</span>
   </button>
 
+  <!-- ===== TORCH ===== -->
+  <div id="torchDark" aria-hidden="true"></div>
+  <p class="torch-note" id="torchNote" role="status" hidden></p>
+  <div class="torch-pill" id="torchPill" hidden><button type="button" id="torchBtn">Use the torch</button><span id="torchCount"></span></div>
+
+  <!-- ===== TERMINAL ===== -->
+  <div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden>
+    <div class="term__back" data-close-term></div>
+    <div class="term__box">
+      <div class="term__top"><span>Ask Ayush</span><button type="button" data-close-term>Close</button></div>
+      <div id="termLog" role="log" aria-live="polite" tabindex="-1"></div>
+      <div id="termChips"><button type="button">help</button><button type="button">projects</button><button type="button">wins</button><button type="button">github</button><button type="button">torch</button><button type="button">hire</button></div>
+      <form id="termForm"><label for="termInput" aria-hidden="true">&gt;</label><input id="termInput" type="text" aria-label="Type a command or question" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" /></form>
+    </div>
+  </div>
+
   <!-- ===== PIN DETAIL ===== -->
   <div class="pinm" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinmTitle" hidden>
     <div class="pinm__backdrop" data-close-pin></div>
@@ -507,6 +554,7 @@
         <p id="pinmDesc"></p>
         <ul id="pinmTags"></ul>
         <button type="button" id="pinmRoom"></button>
+        <a id="pinmVisit" target="_blank" rel="noopener" hidden>Visit the live site</a>
         <div class="pinm__more"><h4>More like this</h4><div id="pinmMore"></div></div>
       </div>
     </div>
@@ -665,7 +713,8 @@
 
         <div class="hire-success" id="hireSuccess" hidden>
           <p class="hire-success__title">Thanks! Your brief is ready.</p>
-          <p class="hire-success__desc">Your mail client will open with your inquiry pre-filled, or you can write directly to <a href="mailto:you@example.com">you@example.com</a>.</p>
+          <p class="hire-success__desc">Your mail client will open with your inquiry pre-filled, or you can write directly to <a href="mailto:ayushsinghop08@gmail.com">ayushsinghop08@gmail.com</a>.</p>
+          <a class="btn btn--primary" id="hireWhatsApp" href="https://wa.me/917302203921" target="_blank" rel="noopener">Send it on WhatsApp instead</a>
         </div>
 
         <p class="hire-error" id="hireError" role="alert" hidden></p>
@@ -691,7 +740,7 @@
       </div>
       <h3 class="hire-modal__title" id="legalHeading">Privacy &amp; credits</h3>
       <div class="legal-body">
-        <p><strong>Local storage:</strong> This portfolio stores your light/dark preference (<code>portfolio-mode</code>) and the pins you save (<code>portfolio-saved-pins</code>) in browser localStorage, and nowhere else. No third-party tracking scripts run here.</p>
+        <p><strong>Local storage:</strong> This portfolio stores your light/dark preference (<code>portfolio-mode</code>) and the pins you save (<code>portfolio-saved-pins</code>) in browser localStorage, and nowhere else. The terminal’s <code>github</code> command asks GitHub for my public repos. No third-party tracking scripts run here.</p>
         <p><strong>Typography:</strong> Set in Onest, EB Garamond, JetBrains Mono, and Baloo 2.</p>
         <p><strong>Copyright:</strong> &copy; 2026 Ayush &middot; Haldwani, Uttarakhand, India.</p>
       </div>
@@ -700,5 +749,6 @@
 
   <script src="script.js"></script>
   <script src="board.js"></script>
+  <script src="lab.js"></script>
 </body>
 </html>

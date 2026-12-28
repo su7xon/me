@@ -20,39 +20,21 @@
   const range = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
 
   const ART = {
-    agent: svg(380, '#22304a', `
-      <g fill="none" stroke="#7f9bd0" stroke-width="2" class="a-flow">
-        <path d="M150 78 C150 130 70 120 70 172"/><path d="M150 78 C150 130 230 120 230 172"/>
-        <path d="M70 212 C70 262 150 250 150 292"/><path d="M230 212 C230 262 150 250 150 292"/>
-      </g>
-      <g font-size="13" font-weight="600" text-anchor="middle">
-        <rect x="95" y="42" width="110" height="38" rx="19" fill="#f2672a"/><text x="150" y="66" fill="#1a1818">Goal</text>
-        <rect x="20" y="173" width="100" height="40" rx="10" fill="#e8e4e0"/><text x="70" y="198" fill="#22304a">Research</text>
-        <rect x="180" y="173" width="100" height="40" rx="10" fill="#e8e4e0"/><text x="230" y="198" fill="#22304a">Tools</text>
-        <rect x="90" y="293" width="120" height="44" rx="10" fill="none" stroke="#e8e4e0" stroke-width="1.5"/><text x="150" y="320" fill="#e8e4e0">Result</text>
-      </g>`),
-    chain: svg(250, '#d9d2c8', `
-      <g stroke="#1a1818" stroke-width="1.6" stroke-linejoin="round">
-        ${[[30, 128], [114, 86], [198, 44]].map(([x, y], i) => `
-        <g class="a-bob" style="--i:${i}">
-          <path d="M${x} ${y + 21} l36 -21 l36 21 l-36 21z" fill="${i === 1 ? '#f2672a' : '#f6f2ec'}"/>
-          <path d="M${x} ${y + 21} v40 l36 21 v-40z" fill="${i === 1 ? '#c94c14' : '#b9afa2'}"/>
-          <path d="M${x + 72} ${y + 21} v40 l-36 21 v-40z" fill="${i === 1 ? '#a4552c' : '#8f8578'}"/>
-        </g>`).join('')}
-      </g>`),
-    ops: svg(230, '#16202f', `
-      <g stroke="#2b3a52">${range(5, (i) => `<path d="M0 ${40 + i * 38}H300"/>`)}</g>
-      <path class="a-draw" pathLength="1" d="M0 168 L34 160 L58 172 L86 120 L112 138 L140 92 L168 110 L196 62 L226 84 L256 44 L300 52" fill="none" stroke="#8fd3a5" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="256" cy="44" r="6" fill="#8fd3a5"/><circle class="a-ping" cx="256" cy="44" r="6" fill="none" stroke="#8fd3a5"/>`),
-    cli: svg(270, '#121111', `
-      <g fill="#5b5350"><circle cx="24" cy="24" r="5"/><circle cx="41" cy="24" r="5"/><circle cx="58" cy="24" r="5"/></g>
-      <g font-family="var(--mono)" font-size="14" class="a-lines">
-        <text x="22" y="78" fill="#e8e4e0"><tspan fill="#f2672a">$</tspan> devkit init</text>
-        <text x="22" y="108" fill="#8d837f">streaming</text><text x="150" y="108" fill="#8fd3a5">on</text>
-        <text x="22" y="134" fill="#8d837f">caching</text><text x="150" y="134" fill="#8fd3a5">on</text>
-        <text x="22" y="160" fill="#8d837f">rate limits</text><text x="150" y="160" fill="#8fd3a5">on</text>
-        <text x="22" y="206" fill="#e8e4e0"><tspan fill="#f2672a">$</tspan> ship it</text>
-      </g><rect class="a-caret" x="100" y="194" width="8" height="16" fill="#f2672a"/>`),
+    indra: svg(380, '#22304a', `
+      <g fill="none" stroke="#4a6293" stroke-width="1.5"><circle cx="150" cy="180" r="112"/><ellipse cx="150" cy="180" rx="50" ry="112"/><path d="M38 180H262M54 122H246M54 238H246"/></g>
+      <g class="a-flow" fill="none" stroke="#f2a27f" stroke-width="2"><path d="M96 112L186 146L226 226L130 254L82 196L186 146"/><path d="M96 112L82 196M130 254L186 146"/></g>
+      ${[[96, 112, 9], [186, 146, 15], [226, 226, 8], [130, 254, 11], [82, 196, 7]].map(([x, y, s], i) => `<g class="a-bob" style="--i:${i}"><circle cx="${x}" cy="${y}" r="${s}" fill="${i === 1 ? '#f2672a' : '#e8e4e0'}"/></g>`).join('')}
+      <text x="24" y="354" font-size="34" font-weight="700" letter-spacing="-1" fill="#e8e4e0">INDRA</text>`),
+    veda: svg(360, '#66705d', `
+      <rect x="66" y="48" width="184" height="250" rx="8" fill="#4b5444" transform="rotate(5 158 173)"/><rect x="58" y="42" width="184" height="250" rx="8" fill="#fbf8f3"/>
+      <text x="150" y="76" font-size="15" font-weight="700" text-anchor="middle" fill="#1a1818">Question paper</text><path d="M78 90H222" stroke="#1a1818"/>
+      ${range(4, (i) => `<g class="a-cell" style="--i:${i * 6}"><text x="78" y="${120 + i * 44}" font-size="13" font-weight="600" fill="#1a1818">${i + 1}</text><rect x="94" y="${110 + i * 44}" width="${[104, 92, 108, 80][i]}" height="6" rx="3" fill="#b9b1a5"/><rect x="94" y="${123 + i * 44}" width="${[70, 84, 52, 62][i]}" height="6" rx="3" fill="#ddd6cb"/><circle cx="216" cy="${117 + i * 44}" r="8" fill="${['#a9bf9a', '#a9bf9a', '#f4c95d', '#f0997b'][i]}"/></g>`)}
+      <text x="24" y="336" font-size="24" font-weight="700" letter-spacing="-.5" fill="#f3f1ea">VedaAI</text>`),
+    cattle: svg(300, '#e3b98f', `
+      <path d="M98 116C62 110 46 84 52 50C62 76 84 88 114 92H186C216 88 238 76 248 50C254 84 238 110 202 116L240 122C236 146 214 152 200 146C200 190 184 236 150 236S100 190 100 146C86 152 64 146 60 122z" fill="#5a3220"/>
+      <path d="M150 104l13 34-13 28-13-28z" fill="#fbf3e8"/><ellipse cx="150" cy="212" rx="30" ry="19" fill="#e0a58a"/><g fill="#1a1818"><circle cx="122" cy="146" r="6"/><circle cx="178" cy="146" r="6"/><circle cx="140" cy="212" r="3.5"/><circle cx="160" cy="212" r="3.5"/></g>
+      <g fill="none" stroke="#1a1818" stroke-width="4" stroke-linecap="round"><path d="M28 58V28H58M242 28H272V58M272 242V272H242M58 272H28V242"/></g>
+      <path class="a-draw" pathLength="1" d="M40 256H260" stroke="#f2672a" stroke-width="5"/>`),
     civic: svg(430, '#4a3540', `
       <g transform="translate(62 46)">
         <rect width="176" height="350" rx="28" fill="#120e10"/><rect x="8" y="8" width="160" height="334" rx="21" fill="#dfe3d4"/>
@@ -123,34 +105,42 @@
 
   /* id, room, index inside that room, height ÷ width, artwork */
   const PINS = [
-    { id: 'agent', room: 'web', i: 0, r: 1.27 },
+    { id: 'indra', room: 'web', i: 3, r: 1.27 },
     { id: 'me', r: 1.36, name: 'The person behind the pins', label: 'Ayush', action: 'card' },
+    { id: 'pizza', room: 'web', i: 1, r: 0.78 },
     { id: 'canvas', room: 'uiux', i: 0, r: 0.87 },
     { id: 'ide', room: 'graphic', i: 0, r: 1.4 },
-    { id: 'chain', room: 'web', i: 1, r: 0.83 },
+    { id: 'github-trophy', room: 'wins', r: 1.285, img: 'images/wins/github-trophy.webp', name: 'The GitHub cup', label: 'Winner', desc: 'A very large trophy, a pair of sunglasses and one happy winner.', tags: ['Hackathon'] },
+    { id: 'veda', room: 'web', i: 4, r: 1.2 },
     { id: 'civic', room: 'app', i: 0, r: 1.43 },
-    { id: 'cli', room: 'web', i: 3, r: 0.9 },
+    { id: 'mauli', room: 'web', i: 0, r: 0.78 },
+    { id: 'cattle', room: 'web', i: 5, r: 1 },
+    { id: 'sgu-team', room: 'wins', r: 0.76, img: 'images/wins/sgu-team.webp', name: 'SGU Hack X 1.0', label: '₹11,000 prize', desc: 'A 36-hour hackathon at SDGI Global University in October 2026. Team Buzz Bizz took home ₹11,000.', tags: ['36 hours','Team Buzz Bizz'] },
     { id: 'echo', room: 'app', i: 1, r: 1.13 },
     { id: 'manifesto', room: 'graphic', i: 3, r: 1.47 },
+    { id: 'ide-bootcamp', room: 'wins', r: 1.33, img: 'images/wins/ide-bootcamp.webp', name: 'IDE Bootcamp 2026', label: 'Winner', desc: 'Innovation, Design and Entrepreneurship Bootcamp, Edition 3, at SGT University from 20 to 24 April 2026.', tags: ['AICTE','Ministry of Education'] },
     { id: 'system', room: 'uiux', i: 1, r: 1.3 },
     { id: 'sih', room: 'graphic', i: 1, r: 1 },
-    { id: 'ops', room: 'web', i: 2, r: 0.77 },
+    { id: 'shunyethra', room: 'web', i: 2, r: 0.78 },
     { id: 'vault', room: 'app', i: 2, r: 1.07 },
+    { id: 'revibe', room: 'wins', r: 1.31, img: 'images/wins/revibe.webp', name: 'Revibe', label: 'Winner', desc: 'Winner at Revibe, Thapar Institute. Trophy, medal and blazer.', tags: ['Thapar Institute'] },
     { id: 'carousel', room: 'graphic', i: 2, r: 1.23 },
+    { id: 'sih-2025', room: 'wins', r: 0.6, img: 'images/wins/sih-2025.webp', name: 'Smart India Hackathon 2025', label: 'National finalist', desc: 'The national finals at Sri Sai Ram Engineering College in Chennai.', tags: ['Chennai'] },
     { id: 'sprint', room: 'uiux', i: 2, r: 1 },
     { id: 'habit', room: 'app', i: 3, r: 0.97 },
     { id: 'marks', room: 'graphic', i: 4, r: 1 },
     { id: 'you', r: 0.72, name: 'Start a project with me', label: 'Open slot', action: 'hire' }
   ].map((p) => {
-    if (!p.room) return p;
+    if (!p.room || p.img) return p;
     const room = rooms[p.room];
     if (room.worlds) {
       const w = room.worlds[p.i];
       return { ...p, name: w.name, label: room.title, desc: `${w.prints.length} pieces on this line: ${w.prints.map((x) => x.title).join(', ')}.`, tags: w.cat.split(' · ') };
     }
     const w = room.projects[p.i];
-    return { ...p, name: w.name, label: room.title, desc: w.desc, tags: w.tags };
+    return { ...p, name: w.name, label: w.img ? 'Live site' : w.url ? 'Code on GitHub' : room.title, desc: w.desc, tags: w.tags, img: w.img, url: w.url };
   });
+  window.PORTFOLIO.art = ART; // room screens reuse the pin artwork
   const byId = Object.fromEntries(PINS.map((p) => [p.id, p]));
   const artOf = (p) => (p.img ? `<img src="${p.img}" alt="" loading="lazy" />` : ART[p.id]);
 
@@ -292,12 +282,16 @@
     function fill(p) {
       current = p;
       $('#pinmArt').innerHTML = artOf(p);
-      $('#pinmArt').style.setProperty('--r', p.r);
+      $('#pinmArt').classList.toggle('is-photo', !!p.img);
       $('#pinmLabel').textContent = p.label;
       $('#pinmTitle').textContent = p.name;
       $('#pinmDesc').textContent = p.desc;
       $('#pinmTags').innerHTML = p.tags.map((t) => `<li>${t}</li>`).join('');
-      $('#pinmRoom').textContent = `Open the ${p.label} room`;
+      $('#pinmRoom').hidden = !!p.url;
+      $('#pinmRoom').textContent = p.room === 'wins' ? 'Walk the hall of wins' : `Open the ${p.label} room`;
+      $('#pinmVisit').hidden = !p.url;
+      if (p.url) $('#pinmVisit').href = p.url;
+      $('#pinmVisit').textContent = p.img ? 'Visit the live site' : 'See the code';
       paintModalSave();
       const more = PINS.filter((x) => x.room === p.room && x.id !== p.id).slice(0, 4);
       $('#pinmMore').innerHTML = more.map((x) => `<button type="button" data-more="${x.id}" aria-label="Open pin: ${x.name}">${artOf(x)}</button>`).join('');
@@ -358,12 +352,12 @@
       }
     });
     $('#pinmSave').addEventListener('click', (e) => { toggleSave(current.id, e.currentTarget); paintModalSave(); });
-    $('#pinmRoom').addEventListener('click', () => { const room = current.room; closePin(() => openRoom(room)); });
+    $('#pinmRoom').addEventListener('click', () => { const room = current.room; closePin(() => (room === 'wins' ? $('#wins').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }) : openRoom(room))); });
     document.addEventListener('keydown', (e) => {
       if (modal.hidden) return;
       if (e.key === 'Escape') return closePin();
       if (e.key !== 'Tab') return;
-      const f = $$('button', card);
+      const f = $$('button, a', card).filter((el) => !el.hidden);
       const first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }

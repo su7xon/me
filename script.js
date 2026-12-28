@@ -72,57 +72,75 @@
     web: {
       kicker: 'ROOM 01 · WEB & FULL STACK',
       title: 'Web Development',
-      subtitle: 'Full-stack platforms, GenAI agentic dashboards, and blockchain interfaces built from Haldwani to production.',
+      subtitle: 'Three live stores and three AI tools. Open any of them.',
       type: 'stack-mon',
       cue: 'SCROLL TO EXPLORE',
       projects: [
         {
-          icon: 'AI',
+          icon: 'MM',
+          iconBg: '#5c1119',
+          cat: 'LIVE SITE',
+          name: 'Mauli Mobile',
+          short: 'Phone and electronics store',
+          desc: 'A phone and electronics store with search, product launches, a cart and a wishlist.',
+          tags: ['E-commerce', 'TypeScript'],
+          img: 'images/sites/mauli.webp',
+          url: 'https://maulii.vercel.app'
+        },
+        {
+          icon: '7C',
+          iconBg: '#a3161a',
+          cat: 'LIVE SITE',
+          name: '7 Cheese Pizza',
+          short: 'Online ordering for a pizza shop',
+          desc: 'Online ordering for a pizza shop, with a veg and non-veg menu, delivery location and an installable app.',
+          tags: ['E-commerce', 'TypeScript', 'Installable'],
+          img: 'images/sites/pizza.webp',
+          url: 'https://7cheespizzaaaaa.vercel.app'
+        },
+        {
+          icon: 'SH',
+          iconBg: '#7a4a12',
+          cat: 'LIVE SITE',
+          name: 'Shunyethra',
+          short: 'Crystal shop with tarot bookings',
+          desc: 'A crystal shop and tarot practice in one site: a store, a blog, services and bookings.',
+          tags: ['E-commerce', 'TypeScript', 'Bookings'],
+          img: 'images/sites/shunyethra.webp',
+          url: 'https://healingcrystalsutracom.vercel.app'
+        },
+        {
+          icon: 'IN',
           iconBg: '#22304a',
-          cat: 'AGENTIC AI · FULL STACK',
-          name: 'Autonomous Agent Orchestrator',
-          desc: 'Multi-agent GenAI workspace automating research, tool execution, and real-time workflow monitoring.',
-          tags: ['GenAI', 'Agentic Works', 'TypeScript', 'WebSockets'],
-          accent: '#22304a',
-          screenTitle: 'AgentFlow Studio',
-          screenSub: 'Multi-agent pipeline · 12 active nodes',
-          tiles: ['99.4% Uptime', '42ms Latency', 'Auto-Retry', 'Tool Graph']
+          cat: 'AI · KNOWLEDGE GRAPH',
+          name: 'INDRA',
+          short: 'Knowledge graph built from live news feeds',
+          desc: 'Reads live news feeds and links countries, technologies and conflicts into one graph. Ask a question and the related nodes light up.',
+          tags: ['React', 'Express', 'D3', 'Gemini', 'RAG'],
+          art: 'indra',
+          url: 'https://github.com/su7xon/engine'
         },
         {
-          icon: 'BC',
-          iconBg: '#2c3d59',
-          cat: 'BLOCKCHAIN · WEB3',
-          name: 'Zero-Trust Credential Vault',
-          desc: 'Decentralized verification portal using smart contracts and cryptographic proofs for instant tamper-proof audits.',
-          tags: ['Solidity', 'Web3', 'Next.js', 'Smart Contracts'],
-          accent: '#2c3d59',
-          screenTitle: 'ChainVerify Portal',
-          screenSub: 'On-chain attestation & instant hash lookup',
-          tiles: ['Gas Optimized', 'EVM Ready', 'IPFS Pinning', 'Audit Log']
+          icon: 'VA',
+          iconBg: '#66705d',
+          cat: 'AI · EDUCATION',
+          name: 'VedaAI',
+          short: 'Generates question papers for teachers',
+          desc: 'Teachers describe an assignment and get a structured question paper with sections, difficulty levels, marks and an answer key, ready as a PDF.',
+          tags: ['React', 'Node.js', 'MongoDB', 'Redis', 'WebSockets'],
+          art: 'veda',
+          url: 'https://github.com/su7xon/VEDA-AI-'
         },
         {
-          icon: 'LT',
-          iconBg: '#394b6e',
-          cat: 'ENTERPRISE · L&T / INFOTECH',
-          name: 'Automated Release & Telemetry Hub',
-          desc: 'Internal engineering portal streamlining CI pipelines, test coverage reports, and automated incident alerts.',
-          tags: ['Full Stack', 'Automation', 'Node.js', 'CI/CD'],
-          accent: '#394b6e',
-          screenTitle: 'OpsPulse Console',
-          screenSub: 'Automated QA gates & deployment velocity',
-          tiles: ['3.4x Faster', 'Zero-Touch CI', 'Live Logs', 'Role Auth']
-        },
-        {
-          icon: 'OS',
-          iconBg: '#1c2840',
-          cat: 'OPEN SOURCE · DEVELOPER TOOL',
-          name: 'CLI & SDK Starter Kit',
-          desc: 'Open-source boilerplate for shipping AI-powered web tools with built-in streaming, caching, and rate limits.',
-          tags: ['Open Source', 'CLI', 'REST API', 'Docs'],
-          accent: '#1c2840',
-          screenTitle: 'DevKit OSS',
-          screenSub: '1.2k+ installs · MIT Licensed',
-          tiles: ['Edge Ready', 'Typed SDK', 'CLI Wizard', 'MIT License']
+          icon: 'CB',
+          iconBg: '#a4552c',
+          cat: 'AI · COMPUTER VISION',
+          name: 'Cattle Breed Predictor',
+          short: 'Identifies Indian cattle breeds from a photo',
+          desc: 'Upload a photo of a cow or buffalo and get the three most likely breeds with confidence scores, plus a chat assistant for questions.',
+          tags: ['React', 'TypeScript', 'Gemini'],
+          art: 'cattle',
+          url: 'https://github.com/su7xon/cattle-detecter-sih'
         }
       ]
     },
@@ -482,6 +500,7 @@
 
     const apply = () => {
       html.setAttribute('data-mode', next);
+      window.dispatchEvent(new CustomEvent('lights', { detail: next })); // lab.js: torch
       try {
         localStorage.setItem('portfolio-mode', next);
       } catch (e) {}
@@ -701,6 +720,61 @@
   /* ------------------------------------------------------------------------
      6. DOORS GALLERY + TYPEWRITER + STAGGERED BREAKDOWN + 3-STAGE ZOOM
      ------------------------------------------------------------------------ */
+  /* The room is shown through the doorway, then the doorway grows past the screen.
+     Clip, wall and door all scale from the door's centre, so their edges stay together. */
+  function walkThrough(door, goingIn) {
+    const overlay = document.getElementById('roomOverlay');
+    const frame = document.getElementById('roomFrame');
+    const camera = document.getElementById('doorsCamera');
+    const panel = door.querySelector('.door__panel');
+    const r = door.getBoundingClientRect();
+    const cr = camera.getBoundingClientRect();
+    const W = window.innerWidth, H = window.innerHeight;
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const arch = r.height / 2 - r.width / 2;
+    const S = 1.1 * Math.max(cx / (r.width / 2), (W - cx) / (r.width / 2), cy / arch, (H - cy) / (r.height / 2), 3);
+    const style = getComputedStyle(door);
+    overlay.style.setProperty('--room-wall', style.getPropertyValue('--door-dk'));
+
+    const layer = document.createElement('div');
+    layer.className = 'portal';
+    layer.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;--door:${style.getPropertyValue('--door')};--door-dk:${style.getPropertyValue('--door-dk')};--glow:${style.getPropertyValue('--glow')}`;
+    const light = document.createElement('i');
+    light.className = 'portal__light';
+    const ajar = getComputedStyle(panel).transform; // carry on from however far it is open
+    const leaf = panel.cloneNode(true);
+    layer.append(light, leaf);
+    document.body.appendChild(layer);
+    panel.style.visibility = 'hidden';
+    document.body.classList.add('walking');
+
+    const hole = (s) => {
+      const hw = r.width / 2 * s, hh = r.height / 2 * s;
+      return `inset(${cy - hh}px ${W - cx - hw}px ${H - cy - hh}px ${cx - hw}px round ${hw}px ${hw}px 0px 0px)`;
+    };
+    camera.style.transformOrigin = `${cx - cr.left}px ${cy - cr.top}px`;
+    const zoomIn = 'cubic-bezier(0.6, 0, 0.25, 1)';
+    const run = (el, a, b, duration, delay, easing) => el.animate(goingIn ? [a, b] : [b, a], { duration, delay, easing, fill: 'both' });
+    const zoom = goingIn ? [1050, 420, zoomIn] : [850, 0, zoomIn];
+    const swing = goingIn ? [820, 0, 'cubic-bezier(0.45, 0, 0.2, 1)'] : [620, 620, 'cubic-bezier(0.5, 0, 0.3, 1.25)'];
+    const far = r.height / H;
+    const anims = [
+      run(overlay, { clipPath: hole(1) }, { clipPath: hole(S) }, ...zoom),
+      run(frame, { transform: `translate(${cx - W / 2}px, ${cy - H / 2}px) scale(${far})` }, { transform: 'none' }, ...zoom),
+      run(camera, { transform: 'scale(1)' }, { transform: `scale(${S})` }, ...zoom),
+      run(layer, { transform: 'scale(1)' }, { transform: `scale(${S})` }, ...zoom),
+      run(leaf, { transform: goingIn ? ajar : 'rotateY(0deg)' }, { transform: 'rotateY(-104deg)' }, ...swing),
+      run(light, { opacity: 1 }, { opacity: 0 }, goingIn ? 900 : 500, goingIn ? 250 : 500, 'ease-in-out')
+    ];
+    return Promise.all(anims.map((a) => a.finished)).catch(() => {}).then(() => {
+      anims.forEach((a) => a.cancel());
+      layer.remove();
+      document.body.classList.remove('walking');
+      panel.style.visibility = '';
+      camera.style.transformOrigin = '';
+    });
+  }
+
   function initDoors(openRoomFn) {
     const section = document.getElementById('works');
     const camera = document.getElementById('doorsCamera');
@@ -785,33 +859,19 @@
       info.classList.remove('show');
       doors.forEach((d) => d.classList.remove('active'));
 
-      // Compute zoom focal point to center of clicked door
-      const camRect = camera.getBoundingClientRect();
-      const dRect = door.getBoundingClientRect();
-      const zx = (((dRect.left + dRect.width * 0.5) - camRect.left) / camRect.width) * 100;
-      const zy = (((dRect.top + dRect.height * 0.55) - camRect.top) / camRect.height) * 100;
-      camera.style.setProperty('--zoom-x', zx.toFixed(2) + '%');
-      camera.style.setProperty('--zoom-y', zy.toFixed(2) + '%');
-
-      // Step 2: unlatch brass handle
+      const overlay = document.getElementById('roomOverlay');
       door.classList.add('unlatch');
       setTimeout(() => {
-        // Step 3: swing door wide open into black interior
-        door.classList.add('entering');
-        setTimeout(() => {
-          // Step 4: zoom camera straight into the open doorway
-          section.classList.add('zooming');
-          setTimeout(() => {
-            openRoomFn(roomKey);
-            setTimeout(() => {
-              section.classList.remove('zooming');
-              door.classList.remove('entering', 'unlatch');
-              entering = false;
-            }, 350);
-          }, 680);
-        }, 200);
-      }, 90);
+        overlay.classList.add('via-door');
+        overlay.dataset.door = roomKey;
+        openRoomFn(roomKey);
+        walkThrough(door, true).then(() => {
+          door.classList.remove('unlatch');
+          entering = false;
+        });
+      }, 130);
     }
+    section.addEventListener('left', clearDoors);
 
     doors.forEach((door) => {
       door.addEventListener('mouseenter', () => focusDoor(door));
@@ -958,7 +1018,7 @@
           <div class="mon__body">
             <div class="mon__side" aria-hidden="true"></div>
             <div class="mon__screen">
-              <div class="mon__page">
+              ${p.img ? `<img class="mon__shot" src="${p.img}" alt="Screenshot of ${p.name}" />` : p.art ? `<div class="mon__shot">${window.PORTFOLIO.art[p.art]}</div>` : `<div class="mon__page">
                 <div class="ui-bar"><span class="mono">${p.screenTitle}</span><span class="mono">LIVE</span></div>
                 <div class="ui-hero-box" style="--ui-c:${p.accent}">
                   <strong>${p.name}</strong>
@@ -971,7 +1031,7 @@
                   <strong>Architecture &amp; Telemetry</strong>
                   <span>Automated checks, streaming logs, and production deployment ready.</span>
                 </div>
-              </div>
+              </div>`}
             </div>
           </div>
           <div class="mon__neck" aria-hidden="true"></div>
@@ -1063,7 +1123,8 @@
                 ${p.tags.map((t) => `<span class="proj-tag mono">${t}</span>`).join('')}
               </div>
               <div class="stack-card__foot">
-                <span class="rec-pill mono"><i></i>${isPhone ? 'Interactive preview on iPhone' : 'Auto-scrolling desktop preview'}</span>
+                ${p.url ? `<a class="proj-link" href="${p.url}" target="_blank" rel="noopener">${p.img ? 'Visit the live site' : 'See the code'}</a>` : ''}
+                <span class="rec-pill mono"${p.url ? ' hidden' : ''}><i></i>${isPhone ? 'Interactive preview on iPhone' : 'Auto-scrolling desktop preview'}</span>
               </div>
             </div>
             <div class="stage ${isPhone ? 'stage--phone' : 'stage--mon'}">
@@ -1382,8 +1443,24 @@
       }
     }
 
+    let leaving = false;
     function closeRoom() {
-      if (overlay.hidden) return;
+      if (overlay.hidden || leaving) return;
+      const door = overlay.classList.contains('via-door') && document.querySelector(`.door[data-room="${overlay.dataset.door}"]`);
+      if (door) {
+        leaving = true;
+        walkThrough(door, false).then(() => {
+          leaving = false;
+          runCleanups();
+          overlay.classList.remove('open', 'via-door');
+          overlay.hidden = true;
+          document.body.style.overflow = '';
+          navLinks.forEach((l) => { if (l.dataset.room) l.classList.remove('active'); });
+          door.focus({ preventScroll: true });
+          door.dispatchEvent(new CustomEvent('left', { bubbles: true }));
+        });
+        return;
+      }
       runCleanups();
       overlay.classList.remove('open');
       document.body.style.overflow = '';
@@ -1396,7 +1473,8 @@
     }
 
     if (backBtn) backBtn.addEventListener('click', closeRoom);
-    document.querySelectorAll('[data-room]').forEach((el) => {
+    // Doors have their own entrance (initDoors); opening here too would cover it
+    document.querySelectorAll('[data-room]:not(.door)').forEach((el) => {
       el.addEventListener('click', (e) => {
         e.preventDefault();
         openRoom(el.dataset.room);
@@ -1750,7 +1828,9 @@
           nextBtn.hidden = true;
           if (errorEl) errorEl.hidden = true;
           if (successEl) successEl.hidden = false;
-          window.location.href = `mailto:you@example.com?subject=${subject}&body=${bodyText}`;
+          const wa = document.getElementById('hireWhatsApp');
+          if (wa) wa.href = `https://wa.me/917302203921?text=${subject}%0A%0A${bodyText}`;
+          window.location.href = `mailto:ayushsinghop08@gmail.com?subject=${subject}&body=${bodyText}`;
         });
       }
 
@@ -1858,7 +1938,7 @@
   initRoleCalendar();
   const openRoomFn = initRooms();
   initDoors(openRoomFn);
-  window.PORTFOLIO = { rooms: ROOM_CONTENT, openRoom: openRoomFn }; // used by board.js
+  window.PORTFOLIO = { rooms: ROOM_CONTENT, openRoom: openRoomFn, toggleTheme: toggleThemeMode }; // used by board.js and lab.js
   initStory();
   initAbilityModal();
   initModals();
