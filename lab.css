@@ -14,7 +14,7 @@
   background: radial-gradient(circle at center, rgba(255, 190, 110, 0.1) 0, rgba(255, 170, 90, 0.05) 110px, rgba(9, 7, 7, 0.55) 210px, rgba(9, 7, 7, 0.955) 330px);
 }
 html.torch #torchDark { display: block; }
-body:has(#roomOverlay:not([hidden])) :is(#torchDark, .torch-pill, .torch-note) { display: none !important; }
+body.in-room :is(#torchDark, .torch-pill, .torch-note) { display: none !important; }
 @media (prefers-reduced-motion: no-preference) {
   html.torch #torchDark { animation: torchOn 0.7s steps(1); }
 }
@@ -62,12 +62,17 @@ html.torch .glow { display: block; }
 .bit { position: fixed; left: 50%; top: 50%; z-index: 1500; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; }
 
 /* ---------- Walking through a door ---------- */
-.room-overlay.via-door { transition: none; opacity: 1; backdrop-filter: none; background: var(--room-wall, #1a1818); }
+.room-overlay.staged[hidden] { display: block !important; visibility: hidden; pointer-events: none; }
+.staged * { animation-play-state: paused !important; }
+.room-overlay.via-door { transition: none; opacity: 1; background: none; }
+.via-door .room-hole { background: var(--room-wall, #1a1818); }
 .room-overlay.via-door .room-overlay__frame { transition: none; transform: none; }
 .via-door .room-glow { display: none; }
 .door.unlatch .door__panel { transform: rotateY(-22deg); }
 .tape { transition: opacity 0.3s ease; }
-.walking :is(.tape, .to-top, .torch-pill, .door-info) { opacity: 0; }
+.walking :is(.tape, .to-top, .torch-pill, .door-info, .room-back-pill) { opacity: 0; }
+.walking :is(.room-hole, .room-view, .portal, .portal__light, .portal .door__panel) { will-change: transform, opacity; }
+.room-back-pill { transition: opacity 0.3s ease, transform 0.25s var(--e-spring), background 0.2s ease; }
 .portal { position: fixed; z-index: 395; pointer-events: none; perspective: 1200px; }
 .portal .door__panel { position: absolute; inset: 0; transition: none; }
 .portal__light { position: absolute; inset: 0; border-radius: 999px 999px 0 0; background: radial-gradient(90% 80% at 50% 55%, #fff4dc 0%, #ffd9a0 45%, var(--glow) 100%); }
@@ -87,7 +92,7 @@ html.torch .glow { display: block; }
 .hall.is-live { height: calc(100svh + 7 * 85svh); }
 .is-live .hall__stage { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; }
 .is-live .hall__rooms { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-.is-live .hall__intro { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 0 1.25rem; background: radial-gradient(ellipse 60% 34% at 50% 50%, rgba(12, 10, 10, 0.9) 30%, transparent 100%); }
+.is-live .hall__intro { will-change: transform, opacity; position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 0 1.25rem; background: radial-gradient(ellipse 60% 34% at 50% 50%, rgba(12, 10, 10, 0.9) 30%, transparent 100%); }
 .is-live .hall__list { display: block; margin: 0; }
 .is-live :is(.hall__photos, .hall__text) { position: absolute; left: 50%; top: 50%; will-change: transform, opacity; }
 .is-live .hall__photos img { width: auto; max-width: min(40vw, 46rem); max-height: 62svh; margin: 0; border: clamp(6px, 0.8vw, 12px) solid #fbf6ee; border-radius: 4px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45); }

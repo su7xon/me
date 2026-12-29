@@ -35,6 +35,20 @@
       <path d="M150 104l13 34-13 28-13-28z" fill="#fbf3e8"/><ellipse cx="150" cy="212" rx="30" ry="19" fill="#e0a58a"/><g fill="#1a1818"><circle cx="122" cy="146" r="6"/><circle cx="178" cy="146" r="6"/><circle cx="140" cy="212" r="3.5"/><circle cx="160" cy="212" r="3.5"/></g>
       <g fill="none" stroke="#1a1818" stroke-width="4" stroke-linecap="round"><path d="M28 58V28H58M242 28H272V58M272 242V272H242M58 272H28V242"/></g>
       <path class="a-draw" pathLength="1" d="M40 256H260" stroke="#f2672a" stroke-width="5"/>`),
+    doorway: svg(600, '#f2c230', `
+      <g fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="15"><path d="M-10 190 L310 130"/><path d="M-10 372 L310 412"/><path d="M52 90 L92 520"/><path d="M236 90 L210 520"/></g>
+      <path class="a-flow" d="M66 236 L80 370 L222 390 L230 222" fill="none" stroke="#1a1818" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/>
+      ${[[66, 236, '#22304a'], [230, 222, '#a4552c']].map(([x, y, c]) => `<g transform="translate(${x - 24} ${y - 72})"><path d="M-6 74 V24 a30 30 0 0 1 60 0 V74z" fill="#fff"/><path d="M0 74 V24 a24 24 0 0 1 48 0 V74z" fill="${c}"/><circle cx="38" cy="44" r="3.500" fill="#f2c230"/></g>`).join('')}
+      <g class="a-bob" style="--i:0"><g transform="translate(104 340)"><path d="M4 42 q0 -14 14 -15 l11 -17 q3 -5 10 -5 h30 q7 0 11 5 l12 17 q12 2 12 15 v10 H4z" fill="#1a1818"/><path d="M34 26 l8 -13 h11 v13z M58 26 V13 h11 l9 13z" fill="#bfe0e6"/><rect x="44" y="-5" width="22" height="9" rx="3" fill="#fff"/><circle cx="26" cy="53" r="10" fill="#1a1818"/><circle cx="26" cy="53" r="4" fill="#fff"/><circle cx="82" cy="53" r="10" fill="#1a1818"/><circle cx="82" cy="53" r="4" fill="#fff"/></g></g>
+      <text x="150" y="124" text-anchor="middle" font-size="44" font-weight="800" letter-spacing="-2" fill="#1a1818">DoorWay</text>
+      <rect x="40" y="444" width="220" height="58" rx="29" fill="#1a1818"/><text x="150" y="480" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Door to door taxi</text>`),
+    scale: svg(330, '#dcecf1', `
+      <g fill="none" stroke="#2f6f7d" stroke-opacity="0.35" stroke-width="1.500"><circle cx="150" cy="330" r="290"/><circle cx="150" cy="330" r="200"/><circle cx="150" cy="330" r="118"/><circle cx="150" cy="330" r="52"/></g>
+      <path d="M58 96 q50 -44 124 -22 q24 8 40 -4 q6 -18 20 -20 q-2 14 -8 22 q8 4 14 14 q-16 2 -26 -4 q-34 34 -92 32 q-50 0 -72 -18z" fill="#2f6f7d"/><circle cx="84" cy="93" r="3" fill="#fff"/>
+      <g fill="#1a1818"><ellipse cx="131" cy="172" rx="10" ry="8"/><ellipse cx="149" cy="173" rx="8" ry="6"/><ellipse cx="171" cy="172" rx="14" ry="10"/></g><path d="M146 178 l-8 13 M150 178 v14 M154 178 l9 13 M126 165 l-9 -9 M131 164 l-3 -11" stroke="#1a1818" stroke-width="2.500" stroke-linecap="round"/>
+      <circle cx="150" cy="246" r="21" fill="#f2672a"/><circle cx="156" cy="241" r="8" fill="#a4360d"/>
+      <g class="a-bob" style="--i:1"><rect x="133" y="296" width="34" height="14" rx="7" fill="#7a8670"/></g>
+      <text x="18" y="30" font-size="16" font-weight="700" fill="#1a1818">How small is small?</text>`),
     civic: svg(430, '#4a3540', `
       <g transform="translate(62 46)">
         <rect width="176" height="350" rx="28" fill="#120e10"/><rect x="8" y="8" width="160" height="334" rx="21" fill="#dfe3d4"/>
@@ -75,17 +89,6 @@
     sprint: svg(300, '#e4dccf', `
       ${[['#f4c95d', 30, 36, -5, 'Problem'], ['#f0997b', 152, 28, 4, 'Sketch'], ['#a9bf9a', 36, 158, 3, 'Build'], ['#a7b9da', 158, 152, -4, 'Demo']].map(([c, x, y, r, t], i) => `
       <g class="a-bob" style="--i:${i}"><g transform="rotate(${r} ${x + 55} ${y + 55})"><rect x="${x}" y="${y}" width="112" height="112" fill="${c}"/><text x="${x + 14}" y="${y + 94}" font-size="17" font-weight="600" fill="#1a1818">${t}</text><text x="${x + 14}" y="${y + 34}" font-size="13" fill="#1a1818" font-family="var(--mono)">${i + 1}</text></g></g>`).join('')}`),
-    ide: svg(420, '#1a1818', `
-      <g class="a-spin" style="transform-origin:150px 158px"><path d="${range(24, (i) => {
-        const a = (i / 24) * Math.PI * 2, r = i % 2 ? 78 : 104;
-        return `${i ? 'L' : 'M'}${(150 + Math.cos(a) * r).toFixed(1)} ${(158 + Math.sin(a) * r).toFixed(1)}`;
-      })}z" fill="#f2672a"/></g>
-      <text x="150" y="190" font-size="92" font-weight="800" text-anchor="middle" fill="#1a1818">1</text>
-      <text x="26" y="342" font-size="36" font-weight="700" fill="#e8e4e0" letter-spacing="-1">Bootcamp</text><text x="26" y="380" font-size="36" font-weight="700" fill="#f2672a" letter-spacing="-1">winner.</text>`),
-    sih: svg(300, '#efe9df', `
-      <rect y="0" width="300" height="12" fill="#f2672a"/><rect y="288" width="300" height="12" fill="#5a6b5c"/>
-      <text x="22" y="136" font-size="108" font-weight="800" letter-spacing="-6" fill="#22304a">SIH</text>
-      <text x="22" y="238" font-size="108" font-weight="800" letter-spacing="-6" fill="none" stroke="#22304a" stroke-width="2">2025</text>`),
     carousel: svg(370, '#c4b0b0', `
       ${['#22304a', '#5a6b5c', '#f2672a'].map((c, i) => `<g class="a-fan" style="--i:${i}"><rect x="${36 + i * 22}" y="${44 + i * 22}" width="184" height="234" rx="12" fill="${c}"/></g>`).join('')}
       <text font-size="30" font-weight="700" fill="#1a1818" letter-spacing="-1"><tspan x="98" y="150">Agents,</tspan><tspan x="98" y="184">without</tspan><tspan x="98" y="218">the hype</tspan></text>
@@ -105,29 +108,39 @@
 
   /* id, room, index inside that room, height ÷ width, artwork */
   const PINS = [
-    { id: 'indra', room: 'web', i: 3, r: 1.27 },
+    { id: 'indra', room: 'web', i: 8, r: 1.27 },
     { id: 'me', r: 1.36, name: 'The person behind the pins', label: 'Ayush', action: 'card' },
     { id: 'pizza', room: 'web', i: 1, r: 0.78 },
+    { id: 'doorway', room: 'app', i: 0, r: 1.43 },
+    { id: 'roven', room: 'web', i: 3, r: 0.7 },
     { id: 'canvas', room: 'uiux', i: 0, r: 0.87 },
-    { id: 'ide', room: 'graphic', i: 0, r: 1.4 },
+    { id: 'p-connect', room: 'graphic', r: 1.227, img: 'images/posters/open-to-connect.webp', name: 'Open to Connect', label: 'Graphic Design', desc: 'A clipboard on a picnic cloth, a lot of pasta and one very hungry cat.', tags: ['Poster', 'LinkedIn'] },
     { id: 'github-trophy', room: 'wins', r: 1.285, img: 'images/wins/github-trophy.webp', name: 'The GitHub cup', label: 'Winner', desc: 'A very large trophy, a pair of sunglasses and one happy winner.', tags: ['Hackathon'] },
-    { id: 'veda', room: 'web', i: 4, r: 1.2 },
-    { id: 'civic', room: 'app', i: 0, r: 1.43 },
+    { id: 'monks', room: 'web', i: 4, r: 0.7 },
+    { id: 'veda', room: 'web', i: 9, r: 1.2 },
+    { id: 'civic', room: 'app', i: 1, r: 1.43 },
+    { id: 'p-blue', room: 'graphic', r: 1.247, img: 'images/posters/blue-locker.webp', name: 'The blue locker', label: 'Graphic Design', desc: 'A locker door full of stickers, doodles and real hackathon photos.', tags: ['Collage', 'Photos'] },
     { id: 'mauli', room: 'web', i: 0, r: 0.78 },
-    { id: 'cattle', room: 'web', i: 5, r: 1 },
-    { id: 'sgu-team', room: 'wins', r: 0.76, img: 'images/wins/sgu-team.webp', name: 'SGU Hack X 1.0', label: '₹11,000 prize', desc: 'A 36-hour hackathon at SDGI Global University in October 2026. Team Buzz Bizz took home ₹11,000.', tags: ['36 hours','Team Buzz Bizz'] },
-    { id: 'echo', room: 'app', i: 1, r: 1.13 },
+    { id: 'cattle', room: 'web', i: 10, r: 1 },
+    { id: 'sgu-team', room: 'wins', r: 0.76, img: 'images/wins/sgu-team.webp', name: 'SGU Hack X 1.0', label: 'Won', desc: 'A 36-hour national hackathon at SDGI Global University in October 2026. Team Buzz Bizz took home ₹11,000.', tags: ['36 hours','Team Buzz Bizz'] },
+    { id: 'scale', room: 'web', i: 7, r: 1.1 },
+    { id: 'designer', room: 'web', i: 5, r: 0.7 },
+    { id: 'p-pasta', room: 'graphic', r: 1.247, img: 'images/posters/code-bhi-creamy.webp', name: 'Code bhi creamy, pasta bhi creamy', label: 'Graphic Design', desc: 'Pasta khate-khate code bhi likhte hain.', tags: ['Poster', 'LinkedIn'] },
+    { id: 'echo', room: 'app', i: 2, r: 1.13 },
     { id: 'manifesto', room: 'graphic', i: 3, r: 1.47 },
     { id: 'ide-bootcamp', room: 'wins', r: 1.33, img: 'images/wins/ide-bootcamp.webp', name: 'IDE Bootcamp 2026', label: 'Winner', desc: 'Innovation, Design and Entrepreneurship Bootcamp, Edition 3, at SGT University from 20 to 24 April 2026.', tags: ['AICTE','Ministry of Education'] },
+    { id: 'hidden', room: 'web', i: 6, r: 0.7 },
     { id: 'system', room: 'uiux', i: 1, r: 1.3 },
-    { id: 'sih', room: 'graphic', i: 1, r: 1 },
+    { id: 'p-toast', room: 'graphic', r: 1.247, img: 'images/posters/ai-engineer.webp', name: 'AI Engineer', label: 'Graphic Design', desc: 'Full stack, crispy on both sides. Toast and avocado do the talking.', tags: ['Poster', 'LinkedIn'] },
+    { id: 'p-pink', room: 'graphic', r: 1.772, img: 'images/posters/pink-locker.webp', name: 'Where’d all the time go?', label: 'Graphic Design', desc: 'The inside of a pink locker: win photos, a hackathon kit and a very thick GenAI book.', tags: ['Collage', 'Photos'] },
     { id: 'shunyethra', room: 'web', i: 2, r: 0.78 },
-    { id: 'vault', room: 'app', i: 2, r: 1.07 },
+    { id: 'vault', room: 'app', i: 3, r: 1.07 },
     { id: 'revibe', room: 'wins', r: 1.31, img: 'images/wins/revibe.webp', name: 'Revibe', label: 'Winner', desc: 'Winner at Revibe, Thapar Institute. Trophy, medal and blazer.', tags: ['Thapar Institute'] },
     { id: 'carousel', room: 'graphic', i: 2, r: 1.23 },
     { id: 'sih-2025', room: 'wins', r: 0.6, img: 'images/wins/sih-2025.webp', name: 'Smart India Hackathon 2025', label: 'National finalist', desc: 'The national finals at Sri Sai Ram Engineering College in Chennai.', tags: ['Chennai'] },
     { id: 'sprint', room: 'uiux', i: 2, r: 1 },
-    { id: 'habit', room: 'app', i: 3, r: 0.97 },
+    { id: 'p-matcha', room: 'graphic', r: 1.247, img: 'images/posters/eligibility.webp', name: 'Eligibility', label: 'Graphic Design', desc: 'A job post turned around: three iced matchas and an honest list.', tags: ['Poster', 'LinkedIn'] },
+    { id: 'habit', room: 'app', i: 4, r: 0.97 },
     { id: 'marks', room: 'graphic', i: 4, r: 1 },
     { id: 'you', r: 0.72, name: 'Start a project with me', label: 'Open slot', action: 'hire' }
   ].map((p) => {
@@ -138,7 +151,7 @@
       return { ...p, name: w.name, label: room.title, desc: `${w.prints.length} pieces on this line: ${w.prints.map((x) => x.title).join(', ')}.`, tags: w.cat.split(' · ') };
     }
     const w = room.projects[p.i];
-    return { ...p, name: w.name, label: w.img ? 'Live site' : w.url ? 'Code on GitHub' : room.title, desc: w.desc, tags: w.tags, img: w.img, url: w.url };
+    return { ...p, name: w.name, live: w.live, label: w.live ? 'Live site' : w.url ? 'Code on GitHub' : room.title, desc: w.desc, tags: w.tags, img: w.img, url: w.url };
   });
   window.PORTFOLIO.art = ART; // room screens reuse the pin artwork
   const byId = Object.fromEntries(PINS.map((p) => [p.id, p]));
@@ -308,7 +321,7 @@
       $('#pinmRoom').textContent = p.room === 'wins' ? 'Walk the hall of wins' : `Open the ${p.label} room`;
       $('#pinmVisit').hidden = !p.url;
       if (p.url) $('#pinmVisit').href = p.url;
-      $('#pinmVisit').textContent = p.img ? 'Visit the live site' : 'See the code';
+      $('#pinmVisit').textContent = p.live ? 'Visit the live site' : 'See the code';
       paintModalSave();
       const more = PINS.filter((x) => x.room === p.room && x.id !== p.id).slice(0, 4);
       $('#pinmMore').innerHTML = more.map((x) => `<button type="button" data-more="${x.id}" aria-label="Open pin: ${x.name}">${artOf(x)}</button>`).join('');
@@ -457,7 +470,7 @@
   function whileVisible(el, fn) {
     let raf = 0;
     let last = 0;
-    const loop = (t) => { fn(Math.min(50, t - last)); last = t; raf = requestAnimationFrame(loop); };
+    const loop = (t) => { if (document.body.style.overflow !== 'hidden') fn(Math.min(50, t - last)); last = t; raf = requestAnimationFrame(loop); };
     new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf);
       if (e.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(loop); }
@@ -470,6 +483,9 @@
   function initHero() {
     const hero = $('#home');
     if (still) return;
+    const movers = $$('.hero__figure, .hero__deva, .sticker', hero);
+    const deva = $('.hero__deva', hero);
+    const lean = (x, y) => movers.forEach((m) => { m.style.setProperty('--px', x.toFixed(4)); m.style.setProperty('--py', y.toFixed(4)); });
     if (fine) {
       let tx = 0, ty = 0, x = 0, y = 0;
       hero.addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; });
@@ -478,17 +494,15 @@
         if (Math.abs(tx - x) + Math.abs(ty - y) < 0.0005) return;
         x += (tx - x) * 0.07;
         y += (ty - y) * 0.07;
-        hero.style.setProperty('--px', x.toFixed(4));
-        hero.style.setProperty('--py', y.toFixed(4));
+        lean(x, y);
       });
     }
     /* Phones that report their tilt move the hero the way a mouse does (event from mobile.js) */
     window.addEventListener('tilt', (e) => {
       if (scrollY > innerHeight) return;
-      hero.style.setProperty('--px', e.detail.x.toFixed(4));
-      hero.style.setProperty('--py', e.detail.y.toFixed(4));
+      lean(e.detail.x, e.detail.y);
     });
-    onFrame.push(() => { if (scrollY < innerHeight) hero.style.setProperty('--sy', (scrollY / innerHeight).toFixed(4)); });
+    onFrame.push(() => { if (scrollY < innerHeight) deva.style.setProperty('--sy', (scrollY / innerHeight).toFixed(4)); });
 
     $$('.sticker').forEach((s) => {
       let sx, sy, on = false;
@@ -513,12 +527,12 @@
     const run = $('.tape__run', tape);
     run.append(...[1, 2, 3].map(() => { const c = run.firstElementChild.cloneNode(true); c.setAttribute('aria-hidden', 'true'); return c; }));
     if (still) return;
-    let x = 0, lastY = scrollY, v = 0;
+    let x = 0, lastY = scrollY, v = 0, w = run.firstElementChild.offsetWidth;
+    new ResizeObserver(() => { w = run.firstElementChild.offsetWidth; }).observe(run.firstElementChild);
     whileVisible(tape, (dt) => {
       const dy = scrollY - lastY;
       lastY = scrollY;
       v += (clamp(dy, -60, 60) - v) * 0.12;
-      const w = run.firstElementChild.offsetWidth;
       x = (((x + dt * 0.045 + v * 0.55) % w) + w) % w;
       run.style.transform = `translate3d(${-x.toFixed(1)}px,0,0)`;
     });

@@ -19,7 +19,7 @@
     { at: '#works', key: 'doors', label: 'quote', text: 'From my GitHub bio: "AI can\'t replace thinking, it can only replace typing."', art: '<path d="M10 14h44v28H30L18 54V42h-8zM20 24h24M20 32h15"/>' },
     { at: '#board', key: 'board', label: 'bulb', text: 'Smart India Hackathon 2025: the finals were in Chennai, at Sri Sai Ram Engineering College.', art: '<path d="M24 42c0-6-8-9-8-19a16 16 0 0 1 32 0c0 10-8 13-8 19zM25 49h14M28 55h8M32 42V28M26 24l6 5 6-5"/>' },
     { at: '.about-bento', key: 'bento', label: 'date', text: 'I opened my GitHub account on 16 April 2025.', art: '<path d="M10 14h44v40H10zM10 25h44M21 8v11M43 8v11M24 40l6 6 11-13"/>' },
-    { at: '#about', key: 'story', label: 'rupee', text: 'Startup Genesis, May 2025: second runner-up, with a very large cheque for ₹3,000.', art: '<circle cx="32" cy="32" r="23"/><path d="M23 21h18M23 29h18M28 21c12 0 12 15 0 15h-4l14 12"/>' }
+    { at: '#about', key: 'story', label: 'rupee', text: 'Startup Genesis, May 2025: runner-up, with a very large cheque for ₹3,000.', art: '<circle cx="32" cy="32" r="23"/><path d="M23 21h18M23 29h18M28 21c12 0 12 15 0 15h-4l14 12"/>' }
   ];
   const found = new Set();
   const dark = $('#torchDark');
@@ -127,11 +127,14 @@
     const D = 1700;      // distance between rooms
     const P = 1000;      // perspective
     const STOPS = items.length;
+    let span = 1, stale = true, last = 0;
     let W = 0, H = 0, small = false, cam = 0, px = 0, py = 0, tx = 0, ty = 0;
 
     function size() {
       W = stage.clientWidth;
       H = stage.clientHeight;
+      span = section.offsetHeight - H;
+      stale = true;
       small = W < 760;
       const dpr = Math.min(1.5, devicePixelRatio || 1);
       canvas.width = Math.round(W * dpr);
@@ -142,7 +145,6 @@
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     /* Linger in each room, stride between them */
     function target() {
-      const span = section.offsetHeight - H;
       const p = clamp(-section.getBoundingClientRect().top / span, 0, 1) * STOPS;
       const i = Math.min(STOPS - 1, Math.floor(p));
       const f = p - i;
@@ -233,15 +235,21 @@
     }
 
     let raf = 0, seenOnce = false;
-    function frame() {
+    function frame(now) {
       const t = target();
-      if (!seenOnce) { cam = t; seenOnce = true; }
-      cam += (t - cam) * 0.14;
-      if (Math.abs(t - cam) < 0.0004) cam = t;
-      px += (tx - px) * 0.06;
-      py += (ty - py) * 0.06;
-      draw();
-      place();
+      const dt = Math.min(50, now - last);
+      last = now;
+      if (!seenOnce) { cam = t; seenOnce = stale = true; }
+      const lean = Math.abs(tx - px) + Math.abs(ty - py) > 0.0005;
+      if (stale || lean || t !== cam) {            // nothing moved: keep the last picture
+        stale = false;
+        cam += (t - cam) * (1 - Math.exp(-dt / 90));
+        if (Math.abs(t - cam) < 0.0004) cam = t;
+        px += (tx - px) * (1 - Math.exp(-dt / 260));
+        py += (ty - py) * (1 - Math.exp(-dt / 260));
+        draw();
+        place();
+      }
       raf = requestAnimationFrame(frame);
     }
     new IntersectionObserver(([e]) => {
@@ -249,6 +257,13 @@
       if (e.isIntersecting) { seenOnce = false; raf = requestAnimationFrame(frame); }
     }).observe(section);
     new ResizeObserver(size).observe(stage);
+    /* Decode the photos shortly before the hall arrives, so none of them lands mid-walk */
+    const early = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      early.disconnect();
+      $$('img', section).forEach((img) => { img.decoding = 'async'; img.decode().catch(() => {}); });
+    }, { rootMargin: '100% 0px' });
+    early.observe(section);
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       stage.addEventListener('pointermove', (e) => { tx = e.clientX / W - 0.5; ty = e.clientY / H - 0.5; });
       stage.addEventListener('pointerleave', () => { tx = ty = 0; });
@@ -265,12 +280,13 @@
   const GH = 'https://github.com/su7xon';
   const PROJECTS = window.PORTFOLIO.rooms.web.projects.map((p) => [p.name, p.short, p.url]);
   const WINS = [
-    'IDE Bootcamp, SGT University, April 2026: winner',
-    'SGU Hack X, October 2026: ₹11,000 with Team Buzz Bizz',
-    'Revibe, Thapar Institute: winner',
     'Smart India Hackathon 2025: national finalist',
-    'Startup Genesis 2025: second runner-up',
-    'Sandhaan Tech Fest, web development: third prize'
+    'IDE Bootcamp, SGT University, April 2026: winner',
+    'SGU Hack X, 36-hour national hackathon: won ₹11,000 with Team Buzz Bizz',
+    'The GitHub cup: winner',
+    'Startup Genesis 2025: runner-up',
+    'Sandhaan Tech Fest: won the Web3 development event',
+    'Revibe, Thapar Institute: winner'
   ];
 
   const term = $('#term');

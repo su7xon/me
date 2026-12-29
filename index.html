@@ -340,15 +340,15 @@
           <p>Seven doors, seven results. Keep scrolling to walk through.</p>
         </div>
         <ol class="hall__list">
-          <li><div class="hall__photos"><img src="images/wins/startup-genesis.webp" width="608" height="840" alt="Receiving the Startup Genesis cheque for 3,000 rupees" loading="lazy" /></div><div class="hall__text"><p class="hall__result">2nd runner-up</p><h3>Startup Genesis 2025</h3><p>Amrapali University, May 2025</p></div></li>
           <li><div class="hall__photos"><img src="images/wins/sih-2025.webp" width="1200" height="700" alt="Group on stage at the Smart India Hackathon 2025 finals" loading="lazy" /></div><div class="hall__text"><p class="hall__result">Finalist</p><h3>Smart India Hackathon 2025</h3><p>National finals in Chennai, at Sri Sai Ram Engineering College</p></div></li>
-          <li><div class="hall__photos"><img src="images/wins/sandhaan.webp" width="1200" height="900" alt="Receiving the third prize at Sandhaan Tech Fest" loading="lazy" /></div><div class="hall__text"><p class="hall__result">3rd prize</p><h3>Sandhaan Tech Fest</h3><p>Web development competition, Amrapali University</p></div></li>
           <li><div class="hall__photos"><img src="images/wins/ide-stage.webp" width="1200" height="802" alt="The team with certificates and trophy on the IDE Bootcamp stage" loading="lazy" /><img src="images/wins/ide-bootcamp.webp" width="960" height="1280" alt="Two teammates with the IDE Bootcamp trophy and flowers" loading="lazy" /></div><div class="hall__text"><p class="hall__result">Winner</p><h3>IDE Bootcamp, Edition 3</h3><p>SGT University, 20 to 24 April 2026</p></div></li>
-          <li><div class="hall__photos"><img src="images/wins/sgu-stage.webp" width="1200" height="900" alt="Team Buzz Bizz on stage with an 11,000 rupee cheque" loading="lazy" /><img src="images/wins/sgu-team.webp" width="1139" height="868" alt="Team Buzz Bizz holding their cheque, trophy and T-shirts" loading="lazy" /></div><div class="hall__text"><p class="hall__result">₹11,000</p><h3>SGU Hack X 1.0</h3><p>36 hours non-stop with Team Buzz Bizz, October 2026</p></div></li>
-          <li><div class="hall__photos"><img src="images/wins/revibe.webp" width="1200" height="1570" alt="Ayush holding the Revibe winner trophy and medal" loading="lazy" /></div><div class="hall__text"><p class="hall__result">Winner</p><h3>Revibe</h3><p>Thapar Institute</p></div></li>
+          <li><div class="hall__photos"><img src="images/wins/sgu-stage.webp" width="1200" height="900" alt="Team Buzz Bizz on stage with an 11,000 rupee cheque" loading="lazy" /><img src="images/wins/sgu-team.webp" width="1139" height="868" alt="Team Buzz Bizz holding their cheque, trophy and T-shirts" loading="lazy" /></div><div class="hall__text"><p class="hall__result">Won</p><h3>SGU Hack X 1.0</h3><p>36-hour national hackathon, ₹11,000 with Team Buzz Bizz</p></div></li>
           <li><div class="hall__photos"><img src="images/wins/github-trophy.webp" width="1200" height="1542" alt="Ayush holding a large gold winner trophy with the GitHub logo" loading="lazy" /></div><div class="hall__text"><p class="hall__result">Winner</p><h3>The GitHub cup</h3><p>The heaviest one of the lot</p></div></li>
+          <li><div class="hall__photos"><img src="images/wins/startup-genesis.webp" width="608" height="840" alt="Receiving the Startup Genesis cheque for 3,000 rupees" loading="lazy" /></div><div class="hall__text"><p class="hall__result">Runner-up</p><h3>Startup Genesis 2025</h3><p>Amrapali University, May 2025</p></div></li>
+          <li><div class="hall__photos"><img src="images/wins/sandhaan.webp" width="1200" height="900" alt="Receiving the award at Sandhaan Tech Fest" loading="lazy" /></div><div class="hall__text"><p class="hall__result">Tech Fest</p><h3>Sandhaan</h3><p>Won the Web3 development event at Amrapali University</p></div></li>
+          <li><div class="hall__photos"><img src="images/wins/revibe.webp" width="1200" height="1570" alt="Ayush holding the Revibe winner trophy and medal" loading="lazy" /></div><div class="hall__text"><p class="hall__result">Winner</p><h3>Revibe</h3><p>Thapar Institute</p></div></li>
         </ol>
-        <div class="hall__nav" role="group" aria-label="Jump to a win"><button type="button" aria-label="Startup Genesis 2025"></button><button type="button" aria-label="Smart India Hackathon 2025"></button><button type="button" aria-label="Sandhaan Tech Fest"></button><button type="button" aria-label="IDE Bootcamp, Edition 3"></button><button type="button" aria-label="SGU Hack X 1.0"></button><button type="button" aria-label="Revibe"></button><button type="button" aria-label="The GitHub cup"></button></div>
+        <div class="hall__nav" role="group" aria-label="Jump to a win"><button type="button" aria-label="Smart India Hackathon 2025"></button><button type="button" aria-label="IDE Bootcamp, Edition 3"></button><button type="button" aria-label="SGU Hack X 1.0"></button><button type="button" aria-label="The GitHub cup"></button><button type="button" aria-label="Startup Genesis 2025"></button><button type="button" aria-label="Sandhaan Tech Fest"></button><button type="button" aria-label="Revibe"></button></div>
       </div>
     </section>
 
@@ -575,8 +575,12 @@
 
   <!-- ===== OVERLAY 1: EMBEDDED ROOM VIEW (Web / App / UI-UX / Graphic / Photography) ===== -->
   <div class="room-overlay" id="roomOverlay" role="dialog" aria-modal="true" aria-labelledby="roomTitle" hidden>
-    <div class="room-overlay__frame" id="roomFrame">
-      <div class="room-overlay__body" id="roomBody"></div>
+    <div class="room-hole" id="roomHole">
+      <div class="room-view" id="roomView">
+        <div class="room-overlay__frame" id="roomFrame">
+          <div class="room-overlay__body" id="roomBody"></div>
+        </div>
+      </div>
     </div>
     <button class="room-back-pill" id="roomBackBtn" type="button">
       <span aria-hidden="true">&larr;</span> Back to the doors
@@ -762,6 +766,7 @@
 
   <script src="script.js"></script>
   <script src="board.js"></script>
+  <script src="screens.js"></script>
   <script src="lab.js"></script>
   <script src="mobile.js"></script>
 </body>

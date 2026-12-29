@@ -14,6 +14,12 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Scroll events can fire several times per frame; the work only needs doing once */
+  function oncePerFrame(fn) {
+    let queued = 0;
+    return () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; fn(); }); };
+  }
+
   /* ------------------------------------------------------------------------
      EDITABLE PORTFOLIO DATA (Customize with your own projects & details)
      ------------------------------------------------------------------------ */
@@ -72,42 +78,105 @@
     web: {
       kicker: 'ROOM 01 · WEB & FULL STACK',
       title: 'Web Development',
-      subtitle: 'Three live stores and three AI tools. Open any of them.',
+      subtitle: 'Eight live sites and three AI tools. Open any of them.',
       type: 'stack-mon',
       cue: 'SCROLL TO EXPLORE',
       projects: [
         {
           icon: 'MM',
           iconBg: '#5c1119',
-          cat: 'LIVE SITE',
+          cat: 'LIVE SITE · maulimobile.in',
           name: 'Mauli Mobile',
           short: 'Phone and electronics store',
           desc: 'A phone and electronics store with search, product launches, a cart and a wishlist.',
           tags: ['E-commerce', 'TypeScript'],
           img: 'images/sites/mauli.webp',
-          url: 'https://maulii.vercel.app'
+          live: true,
+          url: 'https://www.maulimobile.in/'
         },
         {
           icon: '7C',
           iconBg: '#a3161a',
-          cat: 'LIVE SITE',
+          cat: 'LIVE SITE · order.7cheesepizza.com',
           name: '7 Cheese Pizza',
           short: 'Online ordering for a pizza shop',
           desc: 'Online ordering for a pizza shop, with a veg and non-veg menu, delivery location and an installable app.',
           tags: ['E-commerce', 'TypeScript', 'Installable'],
           img: 'images/sites/pizza.webp',
-          url: 'https://7cheespizzaaaaa.vercel.app'
+          live: true,
+          url: 'https://order.7cheesepizza.com/'
         },
         {
           icon: 'SH',
           iconBg: '#7a4a12',
-          cat: 'LIVE SITE',
+          cat: 'LIVE SITE · divineguidancestudio.in',
           name: 'Shunyethra',
           short: 'Crystal shop with tarot bookings',
           desc: 'A crystal shop and tarot practice in one site: a store, a blog, services and bookings.',
           tags: ['E-commerce', 'TypeScript', 'Bookings'],
           img: 'images/sites/shunyethra.webp',
-          url: 'https://healingcrystalsutracom.vercel.app'
+          live: true,
+          url: 'https://divineguidancestudio.in/'
+        },
+        {
+          icon: 'RS',
+          iconBg: '#7a1f1f',
+          cat: 'LIVE SITE · rovenstraps.in',
+          name: 'Roven Straps',
+          short: 'Leather belt store from Navi Mumbai',
+          desc: 'A leather belt brand selling straight from the factory, with men\'s and women\'s collections, gifting and bulk orders.',
+          tags: ['E-commerce', 'Bulk orders'],
+          img: 'images/sites/roven.webp',
+          live: true,
+          url: 'https://rovenstraps.in/'
+        },
+        {
+          icon: '3M',
+          iconBg: '#1a1818',
+          cat: 'LIVE SITE · the3monks.in',
+          name: 'The III Monks',
+          short: 'Streetwear label',
+          desc: 'A streetwear label with hoodies, lowers and jackets, a season edit up front and cash on delivery.',
+          tags: ['E-commerce', 'Fashion'],
+          img: 'images/sites/monks.webp',
+          live: true,
+          url: 'https://the3monkssssss.netlify.app/'
+        },
+        {
+          icon: 'DS',
+          iconBg: '#6b2a24',
+          cat: 'LIVE SITE · shona-emporium',
+          name: 'Designer Studio',
+          short: 'Sarees and bridal wear',
+          desc: 'A saree and bridal wear boutique where you shop by fabric: silk, organza, jamdani, tussar and more.',
+          tags: ['E-commerce', 'Next.js', 'Fashion'],
+          img: 'images/sites/designer.webp',
+          live: true,
+          url: 'https://shona-emporium.netlify.app/'
+        },
+        {
+          icon: 'HG',
+          iconBg: '#a3161a',
+          cat: 'LIVE SITE · HALDWANI',
+          name: 'Hidden Gems',
+          short: 'Men\'s clothing store in Haldwani',
+          desc: 'A men\'s clothing store in Haldwani, with WhatsApp ordering and an AI style advisor that picks outfits.',
+          tags: ['E-commerce', 'AI stylist', 'WhatsApp'],
+          img: 'images/sites/hidden.webp',
+          live: true,
+          url: 'https://hidden-gems-mens-store-2026.netlify.app/'
+        },
+        {
+          icon: 'SE',
+          iconBg: '#2f6f7d',
+          cat: 'LIVE SITE · SCIENCE',
+          name: 'Scale Explorer',
+          short: 'Zoom from a blue whale down to bacteria',
+          desc: 'Zoom from a blue whale down to bacteria and see how big living things really are, metre to picometre.',
+          tags: ['Interactive', 'Education'],
+          art: 'scale',
+          live: true,
+          url: 'https://scaleoflife.netlify.app/'
         },
         {
           icon: 'IN',
@@ -152,52 +221,54 @@
       cue: 'SCROLL TO EXPLORE',
       projects: [
         {
+          icon: 'DW',
+          iconBg: '#b98a1f',
+          cat: 'TRAVEL · LOCAL TAXI',
+          name: 'DoorWay',
+          desc: 'A local taxi app for door to door trips. It picks you up at your door and drops you at the door you are going to.',
+          tags: ['Travel', 'Taxi booking', 'Door to door'],
+          art: 'doorway',
+          wall: '#22304a'
+        },
+        {
           icon: 'SI',
-          iconBg: '#4a3540',
+          iconBg: '#1f8f5a',
           cat: 'SIH 2025 FINALIST · MOBILE',
           name: 'Smart Civic & Field Companion',
           desc: 'Real-time mobile app built for Smart India Hackathon 2025 with offline sync, geo-tagging, and AI triage.',
           tags: ['SIH 2025', 'React Native', 'Offline Sync', 'GenAI'],
-          accent: '#4a3540',
-          screenTitle: 'CivicSync Mobile',
-          screenSub: 'Live field dispatch · Offline queue ready',
-          tiles: ['GPS Lock', 'AI Triage', 'Push Alerts', '98% Sync']
+          art: 'screen-civic',
+          wall: '#14553a'
         },
         {
           icon: 'ID',
-          iconBg: '#5d4250',
+          iconBg: '#f2672a',
           cat: 'IDE BOOTCAMP 2026 WINNER',
           name: 'Voice-First Agentic Assistant',
           desc: 'Winning prototype from IDE Bootcamp 2026 turning natural voice commands into automated multi-step actions.',
           tags: ['IDE 2026', 'Voice AI', 'Agents', 'Automation'],
-          accent: '#5d4250',
-          screenTitle: 'EchoAgent App',
-          screenSub: 'Speak once · 5 tasks automated',
-          tiles: ['<300ms', 'Tool Calls', 'Calendar', 'Reminders']
+          art: 'screen-echo',
+          wall: '#4d1a40'
         },
         {
           icon: 'W3',
-          iconBg: '#3f2d37',
+          iconBg: '#3d5bff',
           cat: 'MOBILE · BLOCKCHAIN',
           name: 'Gasless Pay & Split Wallet',
           desc: 'Clean peer-to-peer Web3 wallet with QR splits, biometric sign-off, and human-readable transaction previews.',
           tags: ['Blockchain', 'Biometrics', 'Mobile UI', 'Account Abstraction'],
-          accent: '#3f2d37',
-          screenTitle: 'PocketVault',
-          screenSub: 'Instant split · Zero seed phrase UX',
-          tiles: ['FaceID', 'QR Scan', 'Multi-Chain', '0% Friction']
+          art: 'screen-vault',
+          wall: '#ffc2de'
         },
         {
           icon: 'AU',
-          iconBg: '#6a4b5b',
+          iconBg: '#e5195f',
           cat: 'UTILITY · AUTOMATION',
           name: 'Habit & Focus Automator',
           desc: 'Minimalist mobile tracker that triggers webhooks, focus timers, and daily summaries automatically.',
           tags: ['Automation', 'iOS / Android', 'Widgets', 'Webhooks'],
-          accent: '#6a4b5b',
-          screenTitle: 'PulseTrack',
-          screenSub: '14-day streak · Automated digest',
-          tiles: ['Deep Work', 'Webhooks', 'Widgets', 'Dark Mode']
+          art: 'screen-pulse',
+          wall: '#a3124a'
         }
       ]
     },
@@ -210,79 +281,76 @@
       projects: [
         {
           icon: 'UX',
-          iconBg: '#7a8670',
+          iconBg: '#5b3df5',
           cat: 'PRODUCT DESIGN · GENAI',
           name: 'Agentic Workflow Canvas UX',
           desc: 'Replaced dense JSON configs with a clean visual node editor and live step-by-step execution inspector.',
           tags: ['UX Research', 'Node UI', 'Figma', 'Prototyping'],
-          accent: '#7a8670',
-          screenTitle: 'FlowCanvas UI',
-          screenSub: '40% faster onboarding for non-tech teams',
-          tiles: ['Drag Nodes', 'Live Trace', 'Keyboard First', 'Tokens']
+          art: 'screen-flow',
+          wall: '#4527c9'
         },
         {
           icon: 'DS',
-          iconBg: '#66705d',
+          iconBg: '#0f8f7e',
           cat: 'DESIGN SYSTEM · FULL STACK',
           name: 'Unified Engineering Design System',
           desc: 'Accessible token library with light/dark parity, keyboard navigation, and 45+ production components.',
           tags: ['Design System', 'Accessibility', 'CSS Tokens', 'Storybook'],
-          accent: '#66705d',
-          screenTitle: 'Foundry UI Kit',
-          screenSub: 'WCAG AA · Zero layout shift',
-          tiles: ['45+ Blocks', 'Dark Mode', 'RTL Safe', 'Motion Spec']
+          art: 'screen-kit',
+          wall: '#ff8f6b'
         },
         {
           icon: 'HK',
-          iconBg: '#8b9880',
+          iconBg: '#d63f1a',
           cat: 'HACKATHON SPRINT · 5X WINNER',
           name: '48-Hour Product Design Playbook',
           desc: 'Rapid wireframe-to-interactive-prototype workflow used across 5 winning national hackathon submissions.',
           tags: ['Rapid UX', 'Pitch Flows', 'Micro-UI', 'User Testing'],
-          accent: '#8b9880',
-          screenTitle: 'SprintKit Flows',
-          screenSub: 'From problem statement to clickable demo',
-          tiles: ['0 -> 1 UX', 'Judge Clarity', 'Live States', 'Edge Cases']
+          art: 'screen-sprint',
+          wall: '#d63f1a'
         }
       ]
     },
     graphic: {
       kicker: 'ROOM 04 · GRAPHIC DESIGN & DECKS',
       title: 'Graphic Design',
-      subtitle: 'Hackathon winning decks, product launch kits, and posters pinned across 5 themed clotheslines. Scroll to walk the line.',
+      subtitle: 'Posters, winning moments and launch kits, pinned across 5 clotheslines. Scroll to walk the line.',
       type: 'worlds',
       cue: 'SCROLL TO WALK THE LINE',
       worlds: [
         {
           num: '01',
-          name: 'IDE Bootcamp 2026',
-          cat: 'PITCH DECK & LAUNCH · WINNER',
-          wbg: '#1A1818',
-          wfg: '#E8E4E0',
-          wacc: '#C4B0B0',
+          name: 'Posters',
+          cat: 'POSTERS · COLLAGES',
+          wbg: '#f2672a',
+          wfg: '#1a1818',
+          wacc: '#1a1818',
           prints: [
-            { title: 'Winning Problem Slide', cap: '01 / 06 · Opening Hook', bg: '#2a2424', dark: true, tilt: '-1.8deg' },
-            { title: 'Agentic Architecture', cap: '02 / 06 · System Diagram', bg: '#22304a', dark: true, tilt: '1.5deg' },
-            { title: 'Live Demo Walkthrough', cap: '03 / 06 · Product Flow', bg: '#3b2938', dark: true, tilt: '-1.2deg' },
-            { title: 'Market & Impact', cap: '04 / 06 · Metrics Grid', bg: '#5a6b5c', dark: true, tilt: '2.1deg' },
-            { title: 'Go-To-Market Roadmap', cap: '05 / 06 · Execution', bg: '#a4552c', dark: true, tilt: '-1.5deg' },
-            { title: 'Finale Trophy Card', cap: '06 / 06 · Winner Badge', bg: '#1e1b1b', dark: true, tilt: '1.2deg' }
+            { title: 'Open to Connect', cap: 'LinkedIn poster', img: 'images/posters/open-to-connect.webp', w: 1080, h: 1325, tilt: '-1.8deg' },
+            { title: 'Code bhi creamy, pasta bhi creamy', cap: 'LinkedIn poster', img: 'images/posters/code-bhi-creamy.webp', w: 1080, h: 1347, tilt: '1.5deg' },
+            { title: 'The blue locker', cap: 'Photo collage', img: 'images/posters/blue-locker.webp', w: 1080, h: 1347, tilt: '-1.2deg' },
+            { title: 'AI Engineer, crispy on both sides', cap: 'LinkedIn poster', img: 'images/posters/ai-engineer.webp', w: 1080, h: 1347, tilt: '1.8deg' },
+            { title: 'Where’d all the time go?', cap: 'Photo collage', img: 'images/posters/pink-locker.webp', w: 903, h: 1600, tilt: '-1.4deg' },
+            { title: 'Eligibility', cap: 'LinkedIn poster', img: 'images/posters/eligibility.webp', w: 1080, h: 1347, tilt: '1.3deg' }
           ]
         },
         {
           num: '02',
-          name: 'SIH 2025 Nationals',
-          cat: 'SYSTEM VISUALS · FINALIST',
-          wbg: '#E8E4E0',
-          wfg: '#1A1818',
-          wacc: '#6B4F4F',
+          name: 'Winning moments',
+          cat: 'PHOTOS · HACKATHONS',
+          wbg: '#22304a',
+          wfg: '#f4f0eb',
+          wacc: '#f4c95d',
           prints: [
-            { title: 'SIH Problem Brief', cap: '01 / 06 · Research Insights', bg: '#22304a', dark: false, tilt: '1.6deg' },
-            { title: 'Field Data Pipeline', cap: '02 / 06 · Architecture', bg: '#4a3540', dark: false, tilt: '-2.0deg' },
-            { title: 'Mobile Triage Mock', cap: '03 / 06 · Offline Sync', bg: '#7a8670', dark: false, tilt: '1.3deg' },
-            { title: 'Admin Command View', cap: '04 / 06 · Real-time Map', bg: '#a4552c', dark: false, tilt: '-1.4deg' },
-            { title: 'Scalability Matrix', cap: '05 / 06 · Cloud Infra', bg: '#323a46', dark: false, tilt: '1.9deg' },
-            { title: 'Jury Defense Deck', cap: '06 / 06 · Grand Finale', bg: '#1a1818', dark: false, tilt: '-1.1deg' }
+            { title: 'Smart India Hackathon 2025', cap: 'Finalist', img: 'images/wins/sih-2025.webp', w: 1200, h: 700, tilt: '-1.4deg' },
+            { title: 'IDE Bootcamp, on stage', cap: 'Winner', img: 'images/wins/ide-stage.webp', w: 1200, h: 802, tilt: '1.2deg' },
+            { title: 'IDE Bootcamp 2026', cap: 'Winner', img: 'images/wins/ide-bootcamp.webp', w: 960, h: 1280, tilt: '-1deg' },
+            { title: 'SGU Hack X 1.0, on stage', cap: 'Won', img: 'images/wins/sgu-stage.webp', w: 1200, h: 900, tilt: '1.6deg' },
+            { title: 'Team Buzz Bizz', cap: 'Won', img: 'images/wins/sgu-team.webp', w: 1139, h: 868, tilt: '-1.4deg' },
+            { title: 'The GitHub cup', cap: 'Winner', img: 'images/wins/github-trophy.webp', w: 1200, h: 1542, tilt: '1.2deg' },
+            { title: 'Startup Genesis 2025', cap: 'Runner-up', img: 'images/wins/startup-genesis.webp', w: 608, h: 840, tilt: '-1deg' },
+            { title: 'Sandhaan', cap: 'Tech Fest', img: 'images/wins/sandhaan.webp', w: 1200, h: 900, tilt: '1.6deg' },
+            { title: 'Revibe', cap: 'Winner', img: 'images/wins/revibe.webp', w: 1200, h: 1570, tilt: '-1.4deg' }
           ]
         },
         {
@@ -422,6 +490,13 @@
     const drawer = document.getElementById('mobileDrawer');
     const navLinks = document.querySelectorAll('.hdr__link[data-section]');
     let lastY = window.scrollY;
+    let lastSection = '';
+    let toTopShown = false;
+    const away = (on) => {
+      if (hdr.classList.contains('away') === on) return;
+      hdr.classList.toggle('away', on);
+      document.body.classList.toggle('reading', on); // mobile.css: dock, sticky rows
+    };
 
     function onScroll() {
       const y = window.scrollY;
@@ -430,9 +505,9 @@
         const roomOpen = !document.getElementById('roomOverlay').hidden;
         const drawerOpen = drawer && drawer.classList.contains('open');
         if (!roomOpen && !drawerOpen && y > 160 && y > lastY + 4) {
-          hdr.classList.add('away');
+          away(true);
         } else if (y < lastY - 4 || y <= 160) {
-          hdr.classList.remove('away');
+          away(false);
         }
       }
       const footerEl = document.getElementById('contact-footer');
@@ -440,9 +515,11 @@
       const scrollPct = Math.max(0, Math.min(1, y / maxScroll));
 
       if (toTop) {
-        toTop.style.setProperty('--scroll-p', scrollPct.toFixed(3));
         const nearFooter = footerEl && footerEl.getBoundingClientRect().top < window.innerHeight - 60;
-        toTop.classList.toggle('show', y > window.innerHeight * 0.65 && !nearFooter);
+        const show = y > window.innerHeight * 0.65 && !nearFooter;
+        if (show !== toTopShown) toTop.classList.toggle('show', show);
+        toTopShown = show;
+        if (show) toTop.style.setProperty('--scroll-p', scrollPct.toFixed(3));
       }
 
       // Active nav highlight by scroll section
@@ -457,7 +534,8 @@
       } else if (worksEl && y + window.innerHeight * 0.4 >= worksEl.offsetTop) {
         current = 'works';
       }
-      if (document.getElementById('roomOverlay').hidden) {
+      if (current !== lastSection && document.getElementById('roomOverlay').hidden) {
+        lastSection = current;
         navLinks.forEach((link) => {
           link.classList.toggle('active', link.dataset.section === current);
         });
@@ -466,7 +544,7 @@
       lastY = y;
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', oncePerFrame(onScroll), { passive: true });
     onScroll();
 
     if (toTop) {
@@ -673,46 +751,52 @@
     let idx = 0;
     let animating = false;
 
+    /* Every role is laid out once, stacked in one spot. The card is as wide as the longest,
+       so a flip only shows and hides words and never resizes anything. */
+    const stack = (box) => {
+      box.innerHTML = roles.map((r) => `<span>${r.replace('&', '&amp;')}</span>`).join('');
+      return Array.from(box.children);
+    };
+    const under = stack(roleBase);
+    const over = stack(roleLeaf);
+    const show = (set, on) => set.forEach((el, i) => el.classList.toggle('on', i === on));
+    show(under, 0);
+    show(over, 0);
+
     function flipNext() {
       if (animating) return;
-      animating = true;
-      const prev = roles[idx];
       idx = (idx + 1) % roles.length;
-      const next = roles[idx];
-
-      roleLeaf.textContent = prev;
-      roleBase.textContent = next;
+      show(under, idx);                          // the top sheet still shows the old role
       if (count) count.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(roles.length).padStart(2, '0');
-
-      if (reducedMotion) {
+      if (reducedMotion) return;
+      animating = true;
+      const time = { duration: 780, easing: 'cubic-bezier(0.45, 0.05, 0.25, 1)' };
+      if (cast) cast.animate([{ opacity: 0 }, { opacity: 0.8, offset: 0.4 }, { opacity: 0 }], time);
+      leaf.animate([
+        { transform: 'rotateX(0deg)', opacity: 1 },
+        { opacity: 1, offset: 0.72 },
+        { transform: 'rotateX(176deg)', opacity: 0 }
+      ], time).finished.catch(() => {}).then(() => {
+        show(over, idx);                         // ready for the next flip while it is out of sight
         animating = false;
-        return;
-      }
-
-      leaf.classList.remove('flipping');
-      if (cast) cast.classList.remove('flipping');
-      void leaf.offsetWidth;
-      leaf.classList.add('flipping');
-      if (cast) cast.classList.add('flipping');
-      setTimeout(() => {
-        leaf.classList.remove('flipping');
-        if (cast) cast.classList.remove('flipping');
-        animating = false;
-      }, 480);
+      });
     }
 
-    let timer = setInterval(flipNext, 3000);
+    const autoFlip = () => {
+      if (window.scrollY < window.innerHeight && document.body.style.overflow !== 'hidden') flipNext();
+    };
+    let timer = setInterval(autoFlip, 3000);
     cal.addEventListener('click', () => {
       clearInterval(timer);
       flipNext();
-      timer = setInterval(flipNext, 3000);
+      timer = setInterval(autoFlip, 3000);
     });
     cal.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         clearInterval(timer);
         flipNext();
-        timer = setInterval(flipNext, 3000);
+        timer = setInterval(autoFlip, 3000);
       }
     });
   }
@@ -721,52 +805,83 @@
      6. DOORS GALLERY + TYPEWRITER + STAGGERED BREAKDOWN + 3-STAGE ZOOM
      ------------------------------------------------------------------------ */
   /* The room is shown through the doorway, then the doorway grows past the screen.
-     Clip, wall and door all scale from the door's centre, so their edges stay together. */
+     Everything here is transform and opacity only, so the GPU runs it even while the page is busy:
+     #roomHole is a door-shaped window that grows, #roomView undoes that growth for the room inside. */
   function walkThrough(door, goingIn) {
-    const overlay = document.getElementById('roomOverlay');
-    const frame = document.getElementById('roomFrame');
+    const hole = document.getElementById('roomHole');
+    const view = document.getElementById('roomView');
     const camera = document.getElementById('doorsCamera');
     const panel = door.querySelector('.door__panel');
     const r = door.getBoundingClientRect();
     const cr = camera.getBoundingClientRect();
-    const W = window.innerWidth, H = window.innerHeight;
+    const W = document.documentElement.clientWidth, H = window.innerHeight;
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     const arch = r.height / 2 - r.width / 2;
     const S = 1.1 * Math.max(cx / (r.width / 2), (W - cx) / (r.width / 2), cy / arch, (H - cy) / (r.height / 2), 3);
+    const far = r.height / H;
     const style = getComputedStyle(door);
-    overlay.style.setProperty('--room-wall', style.getPropertyValue('--door-dk'));
+    const ajar = getComputedStyle(panel).transform; // carry on from however far it is open
 
     const layer = document.createElement('div');
     layer.className = 'portal';
     layer.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;--door:${style.getPropertyValue('--door')};--door-dk:${style.getPropertyValue('--door-dk')};--glow:${style.getPropertyValue('--glow')}`;
     const light = document.createElement('i');
     light.className = 'portal__light';
-    const ajar = getComputedStyle(panel).transform; // carry on from however far it is open
     const leaf = panel.cloneNode(true);
     layer.append(light, leaf);
     document.body.appendChild(layer);
     panel.style.visibility = 'hidden';
     document.body.classList.add('walking');
 
-    const hole = (s) => {
-      const hw = r.width / 2 * s, hh = r.height / 2 * s;
-      return `inset(${cy - hh}px ${W - cx - hw}px ${H - cy - hh}px ${cx - hw}px round ${hw}px ${hw}px 0px 0px)`;
-    };
+    /* The window is laid out at its final size and starts scaled down to the door */
+    const left = cx - r.width * S / 2, top = cy - r.height * S / 2;
+    hole.style.cssText = `inset:auto;left:${left}px;top:${top}px;width:${r.width * S}px;height:${r.height * S}px;border-radius:${r.width * S / 2}px ${r.width * S / 2}px 0 0;overflow:hidden;--room-wall:${style.getPropertyValue('--door-dk')}`;
+    view.style.cssText = `inset:auto;left:${-left}px;top:${-top}px;width:${W}px;height:${H}px`;
     camera.style.transformOrigin = `${cx - cr.left}px ${cy - cr.top}px`;
-    const zoomIn = 'cubic-bezier(0.6, 0, 0.25, 1)';
-    const run = (el, a, b, duration, delay, easing) => el.animate(goingIn ? [a, b] : [b, a], { duration, delay, easing, fill: 'both' });
-    const zoom = goingIn ? [1050, 420, zoomIn] : [850, 0, zoomIn];
-    const swing = goingIn ? [820, 0, 'cubic-bezier(0.45, 0, 0.2, 1)'] : [620, 620, 'cubic-bezier(0.5, 0, 0.3, 1.25)'];
-    const far = r.height / H;
-    const anims = [
-      run(overlay, { clipPath: hole(1) }, { clipPath: hole(S) }, ...zoom),
-      run(frame, { transform: `translate(${cx - W / 2}px, ${cy - H / 2}px) scale(${far})` }, { transform: 'none' }, ...zoom),
-      run(camera, { transform: 'scale(1)' }, { transform: `scale(${S})` }, ...zoom),
-      run(layer, { transform: 'scale(1)' }, { transform: `scale(${S})` }, ...zoom),
-      run(leaf, { transform: goingIn ? ajar : 'rotateY(0deg)' }, { transform: 'rotateY(-104deg)' }, ...swing),
-      run(light, { opacity: 1 }, { opacity: 0 }, goingIn ? 900 : 500, goingIn ? 250 : 500, 'ease-in-out')
-    ];
-    return Promise.all(anims.map((a) => a.finished)).catch(() => {}).then(() => {
+
+    const STEPS = 48;
+    const glide = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2);
+    const path = (fn) => Array.from({ length: STEPS + 1 }, (_, i) => {
+      const e = glide(i / STEPS);
+      return { transform: fn(goingIn ? e : 1 - e) };
+    });
+    const grow = (e) => Math.pow(S, e);            // even walking pace all the way in
+    const zoom = goingIn ? [950, 300] : [850, 0];
+    const anims = [];
+    const run = (el, frames, duration, delay, easing = 'linear') => {
+      const a = el.animate(frames, { duration, delay, easing, fill: 'both' });
+      a.pause();
+      anims.push(a);
+    };
+    run(camera, path((e) => `scale(${grow(e)})`), ...zoom);
+    run(layer, path((e) => `scale(${grow(e)})`), ...zoom);
+    run(hole, path((e) => `scale(${grow(e) / S})`), ...zoom);
+    run(view, path((e) => {
+      const k = grow(e) / S, a = Math.pow(far, 1 - e);
+      const mx = cx + (W / 2 - cx) * e, my = cy + (H / 2 - cy) * e;
+      return `translate(${cx + (mx - cx) / k - W / 2}px, ${cy + (my - cy) / k - H / 2}px) scale(${a / k})`;
+    }), ...zoom);
+    const shut = { transform: goingIn ? ajar : 'rotateY(0deg)' }, open = { transform: 'rotateY(-104deg)' };
+    if (goingIn) run(leaf, [shut, open], 760, 60, 'cubic-bezier(0.45, 0, 0.2, 1)');
+    else run(leaf, [open, shut], 560, 560, 'cubic-bezier(0.4, 0, 0.2, 1)');
+    const glow = [{ opacity: 1 }, { opacity: 0 }];
+    if (goingIn) run(light, glow, 750, 250, 'ease-in-out');
+    else run(light, glow.reverse(), 450, 420, 'ease-in-out');
+
+    const handle = leaf.querySelector('.door__handle');
+    if (goingIn && handle) handle.animate([{ transform: 'none' }, { transform: 'rotate(-28deg)' }], { duration: 140, easing: 'ease-out', fill: 'forwards' });
+
+    /* Let the room lay out, paint and decode its pictures behind the closed door first */
+    const pics = Array.from(view.querySelectorAll('img')).slice(0, 2).map((i) => i.decode().catch(() => {}));
+    const ready = Promise.race([Promise.all(pics), new Promise((ok) => setTimeout(ok, 250))]);
+    const painted = new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(ok))));
+    return Promise.all([ready, painted]).then(() => {
+      const now = document.timeline.currentTime;
+      anims.forEach((a) => { a.startTime = now; });   // one shared clock keeps the edges together
+      return Promise.all(anims.map((a) => a.finished));
+    }).catch(() => {}).then(() => {
+      hole.style.cssText = goingIn ? `--room-wall:${style.getPropertyValue('--door-dk')}` : '';
+      view.style.cssText = '';
       anims.forEach((a) => a.cancel());
       layer.remove();
       document.body.classList.remove('walking');
@@ -789,6 +904,14 @@
     if (!section || !doors.length || !info) return;
 
     let entering = false;
+    let sectionSeen = false;                     // rooms are only built early once the doors are on screen
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      sectionSeen = true;
+      const near = section.querySelector('.door.near');
+      if (near) document.dispatchEvent(new CustomEvent('stage-room', { detail: near.dataset.room }));
+    }, { threshold: 0.4 }).observe(section);
 
     // Typewriter entrance when #works enters viewport
     if (titleEl && typeEl) {
@@ -827,6 +950,7 @@
 
       section.classList.add('focused');
       doors.forEach((d) => d.classList.toggle('active', d === door));
+      if (sectionSeen) document.dispatchEvent(new CustomEvent('stage-room', { detail: door.dataset.room }));
 
       infoTag.textContent = data.tag;
       infoTitle.textContent = data.title;
@@ -861,15 +985,13 @@
 
       const overlay = document.getElementById('roomOverlay');
       door.classList.add('unlatch');
-      setTimeout(() => {
-        overlay.classList.add('via-door');
-        overlay.dataset.door = roomKey;
-        openRoomFn(roomKey);
-        walkThrough(door, true).then(() => {
-          door.classList.remove('unlatch');
-          entering = false;
-        });
-      }, 130);
+      overlay.classList.add('via-door');
+      overlay.dataset.door = roomKey;
+      openRoomFn(roomKey);
+      walkThrough(door, true).then(() => {
+        door.classList.remove('unlatch');
+        entering = false;
+      });
     }
     section.addEventListener('left', clearDoors);
 
@@ -897,6 +1019,7 @@
       if (!rowTick) rowTick = requestAnimationFrame(() => { rowTick = 0; settleRow(); });
     }, { passive: true });
     section.addEventListener('left', settleRow);
+    document.addEventListener('left-room', () => { clearDoors(); settleRow(); });
     phone.addEventListener('change', () => { clearDoors(); settleRow(); });
     settleRow();
 
@@ -1012,6 +1135,14 @@
       function render() {
         const cur = items[idx];
         meta.textContent = `${heading} · ${idx + 1} / ${items.length}`;
+        card.classList.toggle('lb__card--img', !!cur.img);
+        if (cur.img) {
+          card.style.background = '';
+          card.innerHTML = `<img src="${cur.img}" width="${cur.w}" height="${cur.h}" alt="${cur.title}" />`;
+          meta.textContent += ` · ${cur.title}`;
+          paintDots();
+          return;
+        }
         card.style.background = cur.bg || '#22304a';
         card.style.color = '#f6f3ef';
         card.innerHTML = `
@@ -1021,6 +1152,9 @@
             <p class="mono" style="font-size:0.75rem;opacity:0.75;">${cur.cap || 'Ayush · Portfolio Selection'}</p>
           </div>
         `;
+        paintDots();
+      }
+      function paintDots() {
         dots.innerHTML = items.map((_, i) => `<button type="button" class="${i === idx ? 'on' : ''}" data-lb-dot="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
         dots.querySelectorAll('button').forEach((b) => {
           b.onclick = () => { idx = Number(b.dataset.lbDot); render(); };
@@ -1051,20 +1185,7 @@
           <div class="mon__body">
             <div class="mon__side" aria-hidden="true"></div>
             <div class="mon__screen">
-              ${p.img ? `<img class="mon__shot" src="${p.img}" alt="Screenshot of ${p.name}" />` : p.art ? `<div class="mon__shot">${window.PORTFOLIO.art[p.art]}</div>` : `<div class="mon__page">
-                <div class="ui-bar"><span class="mono">${p.screenTitle}</span><span class="mono">LIVE</span></div>
-                <div class="ui-hero-box" style="--ui-c:${p.accent}">
-                  <strong>${p.name}</strong>
-                  <span>${p.screenSub}</span>
-                </div>
-                <div class="ui-rows">
-                  ${p.tiles.map((t) => `<div class="ui-tile"><span class="mono">MODULE</span><b>${t}</b></div>`).join('')}
-                </div>
-                <div class="ui-hero-box" style="--ui-c:#1f1d1d">
-                  <strong>Architecture &amp; Telemetry</strong>
-                  <span>Automated checks, streaming logs, and production deployment ready.</span>
-                </div>
-              </div>`}
+              ${p.img ? `<img class="mon__shot" src="${p.img}" alt="Screenshot of ${p.name}" />` : `<div class="mon__shot">${window.PORTFOLIO.art[p.art]}</div>`}
             </div>
           </div>
           <div class="mon__neck" aria-hidden="true"></div>
@@ -1084,18 +1205,7 @@
             <div class="phone__bezel">
               <div class="phone__island" aria-hidden="true"></div>
               <div class="phone__status mono"><span>9:41</span><span>5G</span></div>
-              <div class="phone__screen">
-                <div class="phone__screen-anim">
-                  <div class="ui-bar"><span class="mono">${p.screenTitle}</span><span>●</span></div>
-                  <div class="ui-hero-box" style="--ui-c:${p.accent}">
-                    <strong>${p.name}</strong>
-                    <span>${p.screenSub}</span>
-                  </div>
-                  <div class="ui-rows">
-                    ${p.tiles.map((t) => `<div class="ui-tile"><span class="mono">STATE</span><b>${t}</b></div>`).join('')}
-                  </div>
-                </div>
-              </div>
+              <div class="phone__screen phone__screen--art">${p.img ? `<img class="mon__shot" src="${p.img}" alt="Screenshot of ${p.name}" />` : window.PORTFOLIO.art[p.art]}</div>
             </div>
           </div>
         </div>
@@ -1156,11 +1266,10 @@
                 ${p.tags.map((t) => `<span class="proj-tag mono">${t}</span>`).join('')}
               </div>
               <div class="stack-card__foot">
-                ${p.url ? `<a class="proj-link" href="${p.url}" target="_blank" rel="noopener">${p.img ? 'Visit the live site' : 'See the code'}</a>` : ''}
-                <span class="rec-pill mono"${p.url ? ' hidden' : ''}><i></i>${isPhone ? 'Interactive preview on iPhone' : 'Auto-scrolling desktop preview'}</span>
+                ${p.url ? `<a class="proj-link" href="${p.url}" target="_blank" rel="noopener">${p.live ? 'Visit the live site' : 'See the code'}</a>` : ''}
               </div>
             </div>
-            <div class="stage ${isPhone ? 'stage--phone' : 'stage--mon'}">
+            <div class="stage ${isPhone ? 'stage--phone' : 'stage--mon'}${p.wall ? ' stage--wall' : ''}"${p.wall ? ` style="--wall:${p.wall}"` : ''}>
               ${isPhone ? renderPhoneScreen(p) : renderMonScreen(p)}
             </div>
           </article>
@@ -1182,14 +1291,14 @@
               <div class="world__viewport">
                 <div class="world__track">
                   ${w.prints.map((p, pi) => `
-                    <figure class="print ${p.dark ? 'dark' : ''} ${p.deck ? 'deck' : ''}" data-world-idx="${wi}" data-print-idx="${pi}" style="--tilt:${p.tilt}">
+                    <figure class="print ${p.img ? 'print--img' : ''} ${p.dark ? 'dark' : ''} ${p.deck ? 'deck' : ''}" data-world-idx="${wi}" data-print-idx="${pi}" style="--tilt:${p.tilt}" tabindex="0" role="button" aria-label="Open ${p.title}">
                       <span class="peg" aria-hidden="true"></span>
                       <div class="paper">
-                        <div class="paper__art" style="background:${p.bg}">
+                        ${p.img ? `<img class="paper__img" src="${p.img}" width="${p.w}" height="${p.h}" alt="${p.title}" draggable="false" />` : `<div class="paper__art" style="background:${p.bg}">
                           ${p.deck ? `<span class="paper__badge mono">${p.deck}</span>` : `<span class="paper__badge mono">${w.num}</span>`}
                           <h4>${p.title}</h4>
-                        </div>
-                        <figcaption class="paper__cap mono">${p.cap}</figcaption>
+                        </div>`}
+                        <figcaption class="paper__cap mono">${p.img ? `${p.title} · ${p.cap}` : p.cap}</figcaption>
                       </div>
                     </figure>
                   `).join('')}
@@ -1226,14 +1335,17 @@
       function onFrameScroll() {
         cards.forEach((card, i) => {
           const next = cards[i + 1];
-          if (!next) { card.style.setProperty('--dim', '0'); return; }
-          const r = next.getBoundingClientRect();
           const fRect = frame.getBoundingClientRect();
+          const inView = card.getBoundingClientRect().top < fRect.bottom;
+          if (!next) { card.classList.toggle('live', inView); card.style.setProperty('--dim', '0'); return; }
+          const r = next.getBoundingClientRect();
+          card.classList.toggle('live', inView && r.top > fRect.top + 120); // only the card you can see plays
           const overlap = Math.max(0, Math.min(1, (fRect.bottom - r.top) / (fRect.height * 0.75)));
           card.style.setProperty('--dim', (overlap * 0.42).toFixed(3));
         });
       }
       frame.addEventListener('scroll', onFrameScroll, { passive: true });
+      requestAnimationFrame(onFrameScroll);
       cleanups.push(() => {
         obs.disconnect();
         frame.removeEventListener('scroll', onFrameScroll);
@@ -1251,7 +1363,10 @@
         worlds.forEach((w) => {
           const track = w.querySelector('.world__track');
           if (!track) return;
-          const overflow = Math.max(0, track.scrollWidth - viewW + 120);
+          const last = track.lastElementChild;
+          const pad = parseFloat(getComputedStyle(track.closest('.world__pin')).paddingLeft);
+          // measured to the last print: the wire itself runs on past it
+          const overflow = Math.max(0, last.offsetLeft + last.offsetWidth + pad * 2 + 24 - viewW);
           w.dataset.overflow = String(overflow);
           w.style.setProperty('--h', `${Math.round(viewH + overflow)}px`);
         });
@@ -1277,6 +1392,9 @@
           const pi = Number(fig.dataset.printIdx);
           const world = roomData.worlds[wi];
           if (world) openLightbox(world.prints, pi, world.name);
+        });
+        fig.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fig.click(); }
         });
       });
 
@@ -1451,17 +1569,40 @@
       });
     }
 
+    /* Build a room ahead of time, laid out but invisible, so opening its door has nothing left to wait for */
+    let staged = '';
+    function fillRoom(key) {
+      if (staged === key) return;
+      runCleanups();
+      frame.classList.toggle('is-photo', ROOM_CONTENT[key].type === 'spatial');
+      body.innerHTML = buildRoomHtml(key);
+      staged = key;
+    }
+    let stageTimer = 0;
+    document.addEventListener('stage-room', (e) => {
+      clearTimeout(stageTimer);
+      stageTimer = setTimeout(() => {
+        if (!overlay.hidden || !ROOM_CONTENT[e.detail]) return;
+        fillRoom(e.detail);
+        overlay.classList.add('staged');
+      }, 180);
+    });
+
     function openRoom(key) {
       const room = ROOM_CONTENT[key];
       if (!room) return;
-      runCleanups();
-      frame.classList.toggle('is-photo', room.type === 'spatial');
-      body.innerHTML = buildRoomHtml(key);
+      clearTimeout(stageTimer);
+      fillRoom(key);
+      staged = '';                               // wired and used from here on: build fresh next time
+      overlay.classList.remove('staged');
+      if (!overlay.hidden) overlay.dataset.door = key; // switched rooms from the menu: leave by that room's own door
       frame.scrollTop = 0;
       overlay.hidden = false;
       requestAnimationFrame(() => overlay.classList.add('open'));
       document.body.style.overflow = 'hidden';
       document.getElementById('siteHeader').classList.remove('away');
+      document.body.classList.remove('reading');
+      document.body.classList.add('in-room');
 
       navLinks.forEach((l) => l.classList.toggle('active', l.dataset.room === key));
 
@@ -1477,6 +1618,30 @@
     }
 
     let leaving = false;
+
+    /* Menu links that point at the page itself: drop the room and go there */
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link || link.dataset.room || 'openHire' in link.dataset || overlay.hidden || leaving) return;
+      const goal = document.querySelector(link.hash);
+      if (!goal) return;
+      e.preventDefault();
+      leaving = true;
+      document.body.style.overflow = '';
+      goal.scrollIntoView({ behavior: 'instant' });
+      const done = () => {
+        leaving = false;
+        runCleanups();
+        overlay.hidden = true;
+        overlay.classList.remove('open', 'via-door');
+        document.body.classList.remove('in-room');
+        navLinks.forEach((l) => l.classList.toggle('active', l === link));
+        document.dispatchEvent(new CustomEvent('left-room'));
+      };
+      if (reducedMotion) done();
+      else overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out' }).finished.then(done, done);
+    });
+
     function closeRoom() {
       if (overlay.hidden || leaving) return;
       const door = overlay.classList.contains('via-door') && document.querySelector(`.door[data-room="${overlay.dataset.door}"]`);
@@ -1487,6 +1652,7 @@
           runCleanups();
           overlay.classList.remove('open', 'via-door');
           overlay.hidden = true;
+          document.body.classList.remove('in-room');
           document.body.style.overflow = '';
           navLinks.forEach((l) => { if (l.dataset.room) l.classList.remove('active'); });
           door.focus({ preventScroll: true });
@@ -1502,6 +1668,9 @@
       });
       setTimeout(() => {
         overlay.hidden = true;
+        overlay.classList.remove('via-door');
+        document.body.classList.remove('in-room');
+        document.dispatchEvent(new CustomEvent('left-room'));
       }, 320);
     }
 
@@ -1538,6 +1707,9 @@
     if (!story || !list) return;
 
     const items = Array.from(list.querySelectorAll('.tl-item'));
+    const trackFill = document.getElementById('storyTrackFill');
+    const dial = document.getElementById('storyDial');
+    let shownItem = -1;
     if (stepTotal) stepTotal.textContent = String(items.length).padStart(2, '0');
 
     function setOdometerYear(yearStr) {
@@ -1558,9 +1730,9 @@
       }
 
       const rect = story.getBoundingClientRect();
-      const totalScrollable = Math.max(1, story.offsetHeight - window.innerHeight * 0.7);
+      if (shownItem >= 0 && (rect.top > window.innerHeight || rect.bottom < 0)) return;
+      const totalScrollable = Math.max(1, rect.height - window.innerHeight * 0.7);
       const progress = Math.max(0, Math.min(1, (-rect.top + window.innerHeight * 0.25) / totalScrollable));
-      story.style.setProperty('--p', progress.toFixed(4));
 
       const mid = window.innerHeight * 0.48;
       let active = 0;
@@ -1568,6 +1740,11 @@
         if (item.getBoundingClientRect().top < mid) active = idx;
       });
 
+      // set on the two moving parts, not the section, so the text is not restyled every frame
+      if (trackFill) trackFill.style.setProperty('--p', progress.toFixed(4));
+      if (dial) dial.style.setProperty('--p', progress.toFixed(4));
+      if (active === shownItem) return;
+      shownItem = active;
       items.forEach((item, idx) => item.classList.toggle('active', idx === active));
       const cur = items[active];
       if (cur) {
@@ -1579,7 +1756,7 @@
       }
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', oncePerFrame(onScroll), { passive: true });
     onScroll();
   }
 
@@ -1912,6 +2089,8 @@
     let currentY = window.scrollY;
     let rafId = null;
 
+    let lastStep = 0;
+
     function isModalLocked() {
       return document.body.style.overflow === 'hidden';
     }
@@ -1930,7 +2109,9 @@
         stopGlide();
         return;
       }
-      currentY += (targetY - currentY) * 0.11;
+      const now = performance.now();
+      currentY += (targetY - currentY) * (1 - Math.exp(-Math.min(50, now - lastStep) / 95)); // same feel at 60 and 144 Hz
+      lastStep = now;
       if (Math.abs(targetY - currentY) < 0.6) {
         window.scrollTo({ top: targetY, behavior: 'instant' });
         rafId = null;
@@ -1943,6 +2124,7 @@
     window.addEventListener('wheel', (e) => {
       if (isModalLocked() || e.ctrlKey) return;
       if (e.target.closest('.room-overlay__frame, .clothesline-wrap')) return;
+      if (!rafId && e.deltaMode === 0 && Math.abs(e.deltaY) < 50) return; // trackpads are already smooth
       e.preventDefault();
       if (!rafId) {
         currentY = window.scrollY;
@@ -1950,7 +2132,10 @@
       }
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       targetY = Math.max(0, Math.min(maxScroll, targetY + e.deltaY));
-      if (!rafId) rafId = requestAnimationFrame(step);
+      if (!rafId) {
+        lastStep = performance.now() - 16;
+        rafId = requestAnimationFrame(step);
+      }
     }, { passive: false });
 
     window.addEventListener('scroll', () => {
