@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Ayush का Nagar: the section on the page, and everything on screen in the town
+   ========================================================================== */
+.nagar { padding: clamp(3rem, 7vw, 6rem) var(--gut); }
+.nagar__gate {
+  position: relative; display: block; width: 100%; max-width: calc(88rem - 2 * var(--gut)); margin-inline: auto; height: min(84svh, 46rem);
+  overflow: hidden; border-radius: 32px; text-align: left; color: #fffaf0; background: #22304a; isolation: isolate; cursor: pointer;
+}
+.nagar__gate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transition: scale 1.2s var(--e-soft), opacity 0.8s ease; }
+.nagar__gate:hover img { scale: 1.035; }
+.nagar__night { opacity: 0; }
+html[data-mode="dark"] .nagar__night { opacity: 1; }
+.nagar__gate::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(34, 20, 36, 0.82), rgba(34, 20, 36, 0) 58%); }
+.nagar__text { position: absolute; z-index: 1; inset: auto clamp(1.3rem, 3.4vw, 3rem) clamp(1.3rem, 3.2vw, 2.8rem); display: flex; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; }
+.nagar__h { display: block; font-size: clamp(2.6rem, 7vw, 6.4rem); font-weight: 700; line-height: 0.94; letter-spacing: -0.04em; }
+.nagar__h [lang] { font-family: 'Baloo 2', var(--sans); font-weight: 800; line-height: 0.8; }
+.nagar__p { display: block; max-width: 44ch; margin-top: 0.9rem; font-size: max(15px, 1.1rem); line-height: 1.5; }
+.nagar__go { flex: none; padding: 1.05rem 1.9rem; border-radius: 999px; background: #f2672a; color: #1a1818; font-size: 1.1rem; font-weight: 700; transition: scale 0.4s var(--e-spring); }
+.nagar__gate:hover .nagar__go { scale: 1.06; }
+.nagar__gate:focus-visible { outline: 4px solid var(--tee); outline-offset: 5px; }
+
+/* ---------- In the town ---------- */
+html:has(.in-town) { scrollbar-gutter: auto; } /* the town uses the full width */
+.in-town #mainContent, .in-town .sf { visibility: hidden; }
+.town { position: fixed; inset: 0; z-index: 700; overflow: hidden; background: #f7dcc0; color: #2a1c2e; font-size: 16px; user-select: none; -webkit-user-select: none; touch-action: none; }
+.town [hidden] { display: none !important; }
+.town__view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; cursor: grab; touch-action: none; transition: opacity 0.2s ease; }
+.town__view:active { cursor: grabbing; }
+.town.is-moving .town__view { opacity: 0; }
+.town button, .town a { touch-action: manipulation; }
+.town :is(button, a):focus-visible { outline: 3px solid #f2672a; outline-offset: 3px; }
+
+.town__load { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #f2672a; color: #1a1818; text-align: center; padding: 2rem; transition: opacity 0.7s ease, visibility 0s 0.7s; }
+.town__load.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.town__load p { font: 800 clamp(2.4rem, 10vw, 7.5rem)/1.05 'Baloo 2', sans-serif; }
+.town__load span { max-width: 34ch; font-weight: 600; }
+.town__load i { width: 220px; height: 8px; border-radius: 8px; overflow: hidden; background: rgba(26, 24, 24, 0.22); }
+.town__load b { display: block; height: 100%; background: #1a1818; transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.5s ease; }
+.town__load.is-stuck i { display: none; }
+
+.town__hud { position: absolute; z-index: 6; inset: calc(1rem + env(safe-area-inset-top, 0px)) 1rem auto; display: flex; justify-content: space-between; align-items: start; gap: 0.75rem; pointer-events: none; }
+.town__hud > * { pointer-events: auto; }
+.town__cups { display: flex; align-items: center; gap: 0.35rem; min-height: 46px; padding: 0 1.1rem 0 0.9rem; border-radius: 999px; background: #22304a; color: #f4f0eb; font-weight: 600; white-space: nowrap; }
+.town__cups svg { width: 22px; height: 22px; margin-right: 0.2rem; fill: none; stroke: #ffd84d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.town__cups b { color: #ffd84d; font-weight: 700; }
+.town__bar { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #fffaf0; }
+.town__bar button { min-height: 38px; padding: 0 1rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem; color: #2a1c2e; transition: background-color 0.2s ease; }
+.town__bar button:hover { background: #f3e2cc; }
+.town__bar button[aria-pressed="true"] { background: #ffd84d; }
+.town__bar button[data-do="exit"] { background: #2a1c2e; color: #fffaf0; }
+
+.town kbd { display: inline-grid; place-items: center; min-width: 1.9em; height: 1.9em; margin-right: 0.2em; padding: 0 0.45em; border-radius: 7px; background: #2a1c2e; color: #fffaf0; font: 600 0.82em var(--sans); }
+.town__hello { position: absolute; z-index: 2; left: 1rem; bottom: 1rem; max-width: 27rem; padding: 1.3rem 1.4rem; border-radius: 22px; background: #fffaf0; line-height: 1.75; opacity: 0; translate: 0 16px; visibility: hidden; transition: opacity 0.5s ease, translate 0.5s var(--e-soft), visibility 0s 0.5s; pointer-events: none; }
+.town__hello.on { opacity: 1; translate: 0 0; visibility: visible; transition-delay: 0s; }
+.town__title { margin-bottom: 0.55rem; font-size: 1.35rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+
+.town__use { position: absolute; z-index: 2; left: 50%; bottom: 2.2rem; translate: -50% 0; display: flex; align-items: center; gap: 0.5rem; max-width: calc(100vw - 2rem); min-height: 54px; padding: 0 1.5rem 0 0.9rem; border-radius: 999px; background: #f2672a; color: #1a1818; font-size: 1.08rem; font-weight: 700; animation: townUp 0.35s var(--e-spring); }
+@keyframes townUp { from { opacity: 0; transform: translateY(14px); } }
+.town__toast { position: absolute; z-index: 3; top: calc(5rem + env(safe-area-inset-top, 0px)); left: 50%; translate: -50% -14px; display: flex; align-items: center; gap: 0.9rem; width: max-content; max-width: min(26rem, calc(100vw - 2rem)); padding: 0.7rem 1.3rem 0.7rem 0.7rem; border-radius: 20px; background: #22304a; color: #f4f0eb; opacity: 0; visibility: hidden; transition: opacity 0.35s ease, translate 0.45s var(--e-spring), visibility 0s 0.45s; pointer-events: none; }
+.town__toast.on { opacity: 1; translate: -50% 0; visibility: visible; transition-delay: 0s; }
+.town__toast img { width: 84px; height: 64px; object-fit: cover; border-radius: 13px; flex: none; }
+.town__toast div { padding-left: 0.4rem; }
+.town__toast b { display: block; font-size: 1.08rem; line-height: 1.25; color: #ffd84d; }
+.town__toast span { font-size: 0.95rem; line-height: 1.4; }
+
+.town__card { position: absolute; z-index: 7; right: 1rem; top: 50%; translate: 0 -50%; width: min(27rem, calc(100vw - 2rem)); max-height: calc(100svh - 2rem); overflow: auto; overscroll-behavior: contain; border-radius: 28px; background: #fffaf0; animation: townCard 0.45s var(--e-spring); touch-action: pan-y; user-select: text; -webkit-user-select: text; }
+@keyframes townCard { from { opacity: 0; transform: translateX(40px); } }
+.town__pic { aspect-ratio: 16 / 10; overflow: hidden; background: #22304a; }
+.town__pic.is-tall { aspect-ratio: 16 / 13; }
+.town__pic > * { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.town__info { padding: 1.5rem; line-height: 1.55; }
+.town__info h3 { margin: 0.15rem 0 0.6rem; font-size: 1.75rem; font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; }
+.town__kick { color: #a03d10; font-weight: 600; font-size: 0.95rem; }
+.town__points { margin-top: 0.8rem; padding-left: 1.1rem; list-style: disc; display: grid; gap: 0.5rem; }
+.town__info dl { margin-top: 0.4rem; }
+.town__info dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid #e9d7bf; }
+.town__info dd { font-weight: 700; white-space: nowrap; }
+.town__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; list-style: none; }
+.town__tags li { padding: 0.25rem 0.75rem; border-radius: 999px; background: #f3e2cc; font-size: 0.88rem; font-weight: 500; }
+.town__links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.4rem; }
+.town__btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.25rem; border-radius: 999px; background: #f2672a; color: #1a1818; font-weight: 700; }
+.town__btn.is-plain { background: #f3e2cc; font-weight: 600; }
+.town__btn:hover { background: #2a1c2e; color: #fffaf0; }
+
+.town__map { position: absolute; z-index: 8; inset: 0; display: grid; place-items: center; background: rgba(42, 28, 46, 0.72); animation: townFade 0.25s ease; }
+@keyframes townFade { from { opacity: 0; } }
+.town__sheet { position: relative; padding: 12px; border-radius: 30px; background: #fffaf0; }
+.town__paper { position: relative; width: min(calc(100svh - 7rem), calc(100vw - 2.5rem)); aspect-ratio: 1; border-radius: 20px; overflow: hidden; }
+.town__paper img { width: 100%; height: 100%; display: block; }
+.town__paper button { position: absolute; translate: -50% -50%; min-height: 34px; padding: 0 0.85rem; border-radius: 999px; background: #fffaf0; color: #2a1c2e; font-weight: 600; font-size: 0.92rem; white-space: nowrap; box-shadow: 0 2px 0 #2a1c2e; }
+.town__paper button:hover { background: #f2672a; }
+.town__close { position: absolute; z-index: 1; right: 24px; top: 24px; min-height: 42px; padding: 0 1.1rem; border-radius: 999px; background: #2a1c2e; color: #fffaf0; font-weight: 600; }
+.town__cup, .town__me { position: absolute; width: 16px; height: 16px; translate: -50% -50%; pointer-events: none; }
+.town__cup { border-radius: 50%; background: #ffd84d; border: 3px solid #2a1c2e; }
+.town__me { z-index: 1; width: 24px; height: 28px; background: #f2672a; clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%); filter: none; }
+
+.town__stick, .town__jump { display: none; }
+.town--touch .town__use kbd { display: none; }
+.town--touch .town__use { padding: 0 1.5rem; bottom: calc(10.5rem + env(safe-area-inset-bottom, 0px)); }
+.town--touch .town__stick { display: block; position: absolute; z-index: 1; left: 5.2rem; bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px)); width: 112px; height: 112px; margin: 0 0 0 -56px; border-radius: 50%; border: 3px solid rgba(255, 250, 240, 0.85); background: rgba(42, 28, 46, 0.22); pointer-events: none; }
+.town--touch .town__stick.on { margin-top: -56px; }
+.town__stick i { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px; border-radius: 50%; background: #fffaf0; }
+.town--touch .town__jump { display: grid; place-items: center; position: absolute; z-index: 1; right: 1.4rem; bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); width: 84px; height: 84px; border-radius: 50%; background: #ffd84d; color: #2a1c2e; font-weight: 700; }
+.town--touch .town__hello { left: 1rem; right: 1rem; bottom: calc(9.6rem + env(safe-area-inset-bottom, 0px)); max-width: 26rem; line-height: 1.5; }
+
+@media (max-width: 720px) {
+  .nagar { padding-inline: 0.75rem; }
+  .nagar__gate { height: min(78svh, 40rem); border-radius: 26px; }
+  .nagar__go { width: 100%; text-align: center; }
+  .town__hud { inset-inline: 0.7rem; flex-wrap: wrap; }
+  .town__bar button { padding: 0 0.78rem; font-size: 0.9rem; min-height: 40px; }
+  .town__cups { min-height: 48px; padding: 0 0.95rem 0 0.75rem; font-size: 0.95rem; }
+  .town__card { left: 0; right: 0; top: auto; bottom: 0; translate: none; width: 100%; max-height: 82svh; border-radius: 28px 28px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); animation-name: townSheet; }
+  .town__paper button { min-height: 30px; padding: 0 0.6rem; font-size: 0.78rem; }
+  .town__close { position: static; display: block; margin: 0 0 10px auto; }
+  .town__toast { top: calc(8rem + env(safe-area-inset-top, 0px)); }
+}
+@media (max-width: 400px) { .town__hud { justify-content: center; } }
+@keyframes townSheet { from { transform: translateY(60px); opacity: 0; } }
+@media (max-height: 480px) {
+  .town--touch .town__use { bottom: 1.6rem; }
+  .town--touch .town__hello { bottom: 1rem; left: 9.5rem; right: 9.5rem; }
+}
+
+/* The header has one more link now: on small laptops the clock makes room so the links stay on one line */
+@media (min-width: 1025px) and (max-width: 1149px) { .hdr__clock { display: none; } }
+@media (max-width: 720px) { .nagar__gate::after { background: linear-gradient(0deg, rgba(34, 20, 36, 0.92) 30%, rgba(34, 20, 36, 0) 72%); } }

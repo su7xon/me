@@ -102,7 +102,7 @@
       <g fill="#e8e4e0"><path d="M75 38 L112 112 H92 L75 76 L58 112 H38z"/><path d="M225 34 l36 20 v42 l-36 20 l-36 -20 v-42z M225 56 l-17 10 v20 l17 10 l17 -10 v-20z" fill-rule="evenodd" fill="#f2672a"/>
       <path d="M34 228h20l12 -34l18 62l12 -28h20" fill="none" stroke="#e8e4e0" stroke-width="9" stroke-linejoin="round"/>
       <path d="M182 262 l30 -56 l17 28 l12 -16 l28 44z"/></g>`),
-    me: `<div class="pin-me"><span lang="hi">आयुष</span><img src="images/portrait-cutout.png" alt="" loading="lazy" /></div>`,
+    me: `<div class="pin-me"><span lang="hi">आयुष</span><img src="images/portrait-cutout.webp" alt="" loading="lazy" /></div>`,
     you: `<div class="pin-you"><b>+</b><strong>Your project could be pinned here</strong></div>`
   };
 

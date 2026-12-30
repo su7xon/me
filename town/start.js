@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Ayush का Nagar, the way in: the button on the page, loading, buttons on screen,
+   cards, map, keyboard and touch. The town itself is in game.js.
+   Nothing heavy is fetched until somebody actually enters.
+   ========================================================================== */
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const door = $('#townEnter');
+  if (!door) return;
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const el = document.createElement('div');
+  el.id = 'town';
+  el.className = `town${touch ? ' town--touch' : ''}`;
+  el.hidden = true;
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.setAttribute('aria-label', 'Ayush का Nagar, a town you can walk around');
+  el.innerHTML = `
+    <canvas class="town__view" tabindex="0" aria-label="The town. Walk with W A S D or the arrow keys, jump with space, open things with E."></canvas>
+    <div class="town__load"><p>Ayush <span lang="hi">का</span> Nagar</p><span>Laying the roads</span><i><b></b></i></div>
+    <div class="town__hud">
+      <p class="town__cups" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3c0 4 2 5 4 5M17 5h4c0 4-2 5-4 5M12 15v4M8 21h8"/></svg><b id="townCount">0</b> of <span id="townTotal">7</span> cups</p>
+      <div class="town__bar">
+        <button type="button" data-do="map">Map</button>
+        <button type="button" data-do="night" aria-pressed="false">Night</button>
+        <button type="button" data-do="sound" aria-pressed="true">Sound</button>
+        <button type="button" data-do="exit" id="townExit">Exit</button>
+      </div>
+    </div>
+    <div class="town__hello" id="townHello">
+      <p class="town__title">Seven cups are lost in this town. Can you find them all?</p>
+      <p>${touch ? 'Drag on the left to walk, drag on the right to look around. The yellow taxi is yours to drive. Knock on a house door to step inside.' : '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk, <kbd>Shift</kbd> to run, <kbd>Space</kbd> to jump, drag to look around, <kbd>E</kbd> at a house door steps inside. The yellow taxi is yours to drive.'}</p>
+    </div>
+    <button type="button" class="town__use" id="townUse" hidden><kbd>E</kbd><span></span></button>
+    <div class="town__stick" aria-hidden="true"><i></i></div>
+    <button type="button" class="town__jump" aria-label="Jump">Jump</button>
+    <div class="town__toast" role="status"></div>
+    <div class="town__card" id="townCard" hidden></div>
+    <div class="town__map" id="townMap" hidden>
+      <div class="town__sheet">
+        <button type="button" class="town__close" id="townMapClose">Close map</button>
+        <div class="town__paper"></div>
+      </div>
+    </div>`;
+  document.body.append(el);
+  const canvas = $('.town__view', el), load = $('.town__load', el), card = $('#townCard'), map = $('#townMap'), useBtn = $('#townUse'), toastBox = $('.town__toast', el), hello = $('#townHello');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let game = null, loading = null, mapPic = '', dot = [0, 0, 0], toastOff = 0, helloOff = 0, cardGo = null, backTo = 0;
+
+  const script = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(new Error(src)); }; document.head.append(s); });
+  async function pictures() {
+    if (location.protocol !== 'file:') new Image().src = 'town/pics.webp'; // start early, game.js picks it up from the cache
+    await script('town/pics.js');
+    if (location.protocol === 'file:') await script('town/pics-local.js');
+  }
+  const breathe = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+  const progress = (n, t) => { $('b', load).style.transform = `scaleX(${n})`; if (t) $('p + span', load).textContent = t; };
+
+  async function build() {
+    await Promise.all([window.THREE || script('town/three.min.js'), window.TOWN_PICS || pictures(), document.fonts ? Promise.all([document.fonts.load('800 40px "Baloo 2"', 'Ayush का Nagar'), document.fonts.load('700 40px Onest')]).catch(() => {}) : 0]);
+    progress(0.55, 'Putting up the shops');
+    if (!window.TOWN_GAME) await script('town/game.js');
+    await breathe();
+    const g = window.TOWN_GAME({
+      canvas, exit, mode, toast,
+      card: openCard,
+      near(p) { useBtn.hidden = !p; if (p) { hello.classList.remove('on'); $('span', useBtn).textContent = `${p[0]} ${p[1]}`; } },
+      dot(x, z, a) { dot = [x, z, a]; },
+      found(w, n, all) {
+        $('#townCount').textContent = n;
+        toast(n === all ? 'All seven! The town is yours.' : `${w.name}`, n === all ? 'That is every win in the hall. Fireworks are on the house.' : `${w.result}. ${all - n} more to find.`, w.img);
+        if (navigator.vibrate) navigator.vibrate(30);
+      }
+    });
+    await g.ready;
+    progress(0.85, 'Switching on the lamps');
+    await breathe();
+    g.warm();
+    $('#townTotal').textContent = g.cups().length;
+    progress(1);
+    return g;
+  }
+
+  async function enter() {
+    if (!el.hidden) return;
+    backTo = scrollY;
+    el.hidden = false;
+    document.body.classList.add('in-town');
+    document.body.style.overflow = 'hidden';
+    canvas.focus({ preventScroll: true });
+    if (!game) {
+      load.hidden = false; load.classList.remove('is-done', 'is-stuck'); progress(0.12, 'Laying the roads');
+      await breathe();
+      try { game = await (loading = loading || build()); } catch (e) {
+        loading = null;
+        load.classList.add('is-stuck');
+        $('p + span', load).textContent = 'The town could not open on this device. Everything in it is also on the page.';
+        return;
+      }
+    }
+    if (el.hidden) return; // left while it was loading
+    const dark = document.documentElement.dataset.mode === 'dark';
+    setNight(dark);
+    game.pause(false);
+    game.start();
+    load.classList.add('is-done');
+    clearTimeout(helloOff);
+    hello.classList.add('on');
+    helloOff = setTimeout(() => hello.classList.remove('on'), 9000);
+  }
+  function exit(where) {
+    if (el.hidden) return;
+    if (game) game.stop();
+    closeCard(); closeMap();
+    el.hidden = true;
+    hello.classList.remove('on');
+    document.body.classList.remove('in-town');
+    document.body.style.overflow = '';
+    if (typeof where === 'string' && where[0] === '#') $(where).scrollIntoView({ behavior: 'instant' });
+    else if (typeof where === 'string') window.PORTFOLIO.openRoom(where);
+    else { window.scrollTo({ top: backTo, behavior: 'instant' }); door.focus({ preventScroll: true }); }
+  }
+
+  function mode(driving) {
+    $('.town__jump', el).textContent = driving ? 'Horn' : 'Jump';
+    if (driving) { useBtn.hidden = false; $('span', useBtn).textContent = 'Get out'; toast('You are driving the DoorWay taxi', touch ? 'Push the stick to go. Pull it back to brake.' : 'W to go, S to brake, Space for the horn.'); }
+  }
+  function toast(title, text, img) {
+    toastBox.innerHTML = `${img ? `<img src="${esc(img)}" alt="" />` : ''}<div><b>${esc(title)}</b><span>${esc(text)}</span></div>`;
+    toastBox.classList.add('on');
+    hello.classList.remove('on');
+    clearTimeout(toastOff);
+    toastOff = setTimeout(() => toastBox.classList.remove('on'), 4600);
+  }
+
+  /* --- card --- */
+  function openCard(c) {
+    const art = c.img ? `<img src="${esc(c.img)}" alt="" />` : c.art ? window.PORTFOLIO.art[c.art] : '';
+    cardGo = c.go ? c.go[1] : null;
+    card.innerHTML = `
+      ${art ? `<div class="town__pic${c.tall ? ' is-tall' : ''}">${art}</div>` : ''}
+      <div class="town__info">
+        <p class="town__kick">${esc(c.kicker)}</p>
+        <h3>${esc(c.title)}</h3>
+        ${c.text ? `<p>${esc(c.text)}</p>` : ''}
+        ${c.bullets ? `<ul class="town__points">${c.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+        ${c.list ? `<dl>${c.list.map(([a, b]) => `<div><dt>${esc(b)}</dt><dd>${esc(a)}</dd></div>`).join('')}</dl>` : ''}
+        ${c.tags ? `<ul class="town__tags">${c.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+        <div class="town__links">
+          ${(c.links || []).map(([t, u], i) => `<a class="town__btn${i ? ' is-plain' : ''}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}
+          ${c.go ? `<button type="button" class="town__btn${(c.links || []).length ? ' is-plain' : ''}" data-go>${esc(c.go[0])}</button>` : ''}
+          <button type="button" class="town__btn is-plain" id="townCardClose">Keep walking</button>
+        </div>
+      </div>`;
+    card.hidden = false;
+    card.scrollTop = 0;
+    game.pause(true);
+    hello.classList.remove('on');
+    toastBox.classList.remove('on');
+    card.querySelector('.town__links > *').focus({ preventScroll: true });
+  }
+  function closeCard() {
+    if (card.hidden) return;
+    card.hidden = true;
+    if (game) game.pause(false);
+    canvas.focus({ preventScroll: true });
+  }
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('#townCardClose')) closeCard();
+    else if (e.target.closest('[data-go]') && cardGo) cardGo();
+  });
+
+  /* --- map: a photo of the town from above --- */
+  const pct = (v) => Math.max(0, Math.min(100, (v + 68) / 136 * 100)).toFixed(2);
+  function openMap() {
+    if (!game || !card.hidden) return;
+    if (!mapPic) mapPic = game.overhead(1024);
+    game.pause(true);
+    hello.classList.remove('on');
+    $('.town__paper', map).innerHTML = `<img src="${mapPic}" alt="" />
+      ${game.cups().filter((c) => !c.got).map((c) => `<i class="town__cup" style="left:${pct(c.x)}%;top:${pct(c.z)}%"></i>`).join('')}
+      <i class="town__me" style="left:${pct(dot[0])}%;top:${pct(dot[1])}%;rotate:${(Math.PI - dot[2]).toFixed(2)}rad"></i>
+      ${game.stops.map(([n, x, z, , at], i) => `<button type="button" data-stop="${i}" style="left:${pct(x)}%;top:${pct(at ?? z)}%">${n}</button>`).join('')}`;
+    map.hidden = false;
+    $('#townMapClose').focus({ preventScroll: true });
+  }
+  function closeMap() {
+    if (map.hidden) return;
+    map.hidden = true;
+    if (game) game.pause(false);
+    canvas.focus({ preventScroll: true });
+  }
+  map.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-stop]');
+    if (b) {
+      closeMap();
+      el.classList.add('is-moving');
+      setTimeout(() => { game.goTo(Number(b.dataset.stop)); el.classList.remove('is-moving'); }, 220);
+    } else if (e.target === map || e.target.closest('#townMapClose')) closeMap();
+  });
+
+  /* --- buttons --- */
+  let isNight = false, sound = true;
+  function setNight(v) {
+    isNight = v;
+    const b = $('[data-do="night"]', el);
+    b.setAttribute('aria-pressed', String(v));
+    if (game) game.night(v);
+  }
+  $('.town__bar', el).addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const d = b.dataset.do;
+    if (d === 'exit') return exit();
+    if (!game) return;
+    if (d === 'map') { if (map.hidden) openMap(); else closeMap(); return; }
+    if (d === 'night') setNight(!isNight);
+    if (d === 'sound') { sound = !sound; b.setAttribute('aria-pressed', String(sound)); game.sound(sound); }
+    canvas.focus({ preventScroll: true });
+  });
+  useBtn.addEventListener('click', () => { game.use(); if (card.hidden) canvas.focus({ preventScroll: true }); });
+  door.addEventListener('click', enter);
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-town]')) { e.preventDefault(); enter(); } });
+
+  /* --- keyboard: the town gets the keys first, unless the hire form is on top --- */
+  const above = () => { const h = $('#hireModal'); return h && !h.hidden; };
+  const MOVE = /^(Key[WASD]|Arrow(Up|Down|Left|Right)|Shift(Left|Right))$/;
+  addEventListener('keydown', (e) => {
+    if (el.hidden || above()) return;
+    if (e.key === 'Tab') return trap(e);
+    e.stopPropagation();
+    if (e.code === 'Escape') { e.preventDefault(); if (!card.hidden) closeCard(); else if (!map.hidden) closeMap(); else exit(); return; }
+    if (!game || e.ctrlKey || e.metaKey || e.altKey) return;
+    const onButton = document.activeElement !== canvas && /^(Enter|Space)$/.test(e.code);
+    if (onButton) return;
+    if (!card.hidden) { if (e.code === 'KeyE' && !e.repeat) closeCard(); return; }
+    if (e.code === 'KeyM' && !e.repeat) { if (map.hidden) openMap(); else closeMap(); return; }
+    if (!map.hidden) return;
+    if (MOVE.test(e.code)) { e.preventDefault(); game.keys.add(e.code); return; }
+    if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) game.jump(); }
+    if ((e.code === 'KeyE' || e.code === 'Enter') && !e.repeat) { e.preventDefault(); game.use(); }
+    if (e.code === 'KeyN' && !e.repeat) setNight(!isNight);
+  }, true);
+  addEventListener('keyup', (e) => { if (game) game.keys.delete(e.code); }, true);
+  addEventListener('blur', () => { if (game) { game.keys.clear(); game.stick.x = game.stick.y = 0; } });
+  function trap(e) { // Tab stays inside the town
+    const box = !card.hidden ? card : !map.hidden ? map : el;
+    const all = [...box.querySelectorAll('button, a[href], canvas')].filter((x) => x.getClientRects().length && getComputedStyle(x).visibility !== 'hidden');
+    if (!all.length) return;
+    const at = all.indexOf(document.activeElement), next = all[(at + (e.shiftKey ? -1 : 1) + all.length) % all.length];
+    e.preventDefault(); e.stopPropagation();
+    next.focus();
+  }
+
+  /* --- mouse and touch: left thumb walks, everything else looks --- */
+  const stickEl = $('.town__stick', el), knob = $('i', stickEl);
+  let walk = null, look = null;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!game) return;
+    canvas.focus({ preventScroll: true });
+    canvas.setPointerCapture(e.pointerId);
+    if (e.pointerType === 'touch' && e.clientX < innerWidth * 0.5 && !walk) {
+      walk = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      stickEl.style.left = `${e.clientX}px`; stickEl.style.top = `${e.clientY}px`; stickEl.style.bottom = 'auto';
+      stickEl.classList.add('on');
+      clearTimeout(helloOff); helloOff = setTimeout(() => hello.classList.remove('on'), 1800);
+    } else if (!look) look = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (walk && e.pointerId === walk.id) {
+      const dx = e.clientX - walk.x, dy = e.clientY - walk.y, d = Math.hypot(dx, dy) || 1, r = Math.min(d, 48);
+      knob.style.transform = `translate(${dx / d * r}px, ${dy / d * r}px)`;
+      game.stick.x = dx / d * r / 48; game.stick.y = -dy / d * r / 48;
+    } else if (look && e.pointerId === look.id) {
+      game.look(e.clientX - look.x, e.clientY - look.y);
+      look.x = e.clientX; look.y = e.clientY;
+    }
+  });
+  const lift = (e) => {
+    if (walk && e.pointerId === walk.id) { walk = null; game.stick.x = game.stick.y = 0; knob.style.transform = ''; stickEl.classList.remove('on'); stickEl.removeAttribute('style'); }
+    if (look && e.pointerId === look.id) look = null;
+  };
+  canvas.addEventListener('pointerup', lift);
+  canvas.addEventListener('pointercancel', lift);
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  $('.town__jump', el).addEventListener('pointerdown', (e) => { e.preventDefault(); if (game) game.jump(); });
+  $('.town__jump', el).addEventListener('click', (e) => { if (e.detail === 0 && game) game.jump(); }); // keyboard
+  addEventListener('resize', () => { if (game && !el.hidden) game.resize(); });
+
+  /* The hire form unlocks page scrolling when it closes; lock it again while the town is open */
+  new MutationObserver(() => { if (!el.hidden && document.body.style.overflow !== 'hidden') document.body.style.overflow = 'hidden'; }).observe(document.body, { attributes: true, attributeFilter: ['style'] });
+
+  window.PORTFOLIO.town = { enter, exit, get game() { return game; } }; // used by the terminal
+})();

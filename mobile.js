@@ -45,6 +45,9 @@
     ['#legalModal', '.hire-modal__close'],
     ['#hireModal', '.hire-modal__close'],
     ['#abilityModal', '#closeAbilityModal'],
+    ['#townCard', '#townCardClose'],
+    ['#townMap', '#townMapClose'],
+    ['#town', '#townExit'],
     ['#pinModal', '#pinmClose'],
     ['#roomOverlay', '#roomBackBtn']
   ];

@@ -342,6 +342,8 @@
       if (!key) return print('Which room? Try "room web", or app, uiux, graphic, photo.');
       leave(() => openRoom(key));
     } },
+    town: { about: 'walk around Ayush का Nagar', run: () => leave(() => window.PORTFOLIO.town.enter()) },
+    play: { run: () => COMMANDS.town.run() },
     torch: { about: 'turn the lights out', run: () => leave(() => setLights('dark', true)) },
     lights: { about: 'turn them back on', run: () => { setLights('light', false); print('Lights are on.'); } },
     contact: { about: 'email and WhatsApp', run: () => {
@@ -361,6 +363,7 @@
     [/repo|github|open.?source/, 'github'],
     [/project|built|portfolio|work|site/, 'projects'],
     [/skill|stack|tech|language|know/, 'skills'],
+    [/game|town|nagar|play/, 'town'],
     [/dark|torch|night/, 'torch'],
     [/light/, 'lights'],
     [/who|about|ayush|where|from|hello|^hi\b|^hey/, 'about'],
