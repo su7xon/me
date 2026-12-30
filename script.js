@@ -876,9 +876,10 @@
     const ready = Promise.race([Promise.all(pics), new Promise((ok) => setTimeout(ok, 250))]);
     const painted = new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(ok))));
     return Promise.all([ready, painted]).then(() => {
-      const now = document.timeline.currentTime;
+      const now = document.timeline.currentTime ?? performance.now();
       anims.forEach((a) => { a.startTime = now; });   // one shared clock keeps the edges together
-      return Promise.all(anims.map((a) => a.finished));
+      const bail = new Promise((ok) => setTimeout(ok, 2000)); // some phones never fire finished: clean up anyway, never stay stuck
+      return Promise.race([Promise.all(anims.map((a) => a.finished)), bail]);
     }).catch(() => {}).then(() => {
       hole.style.cssText = goingIn ? `--room-wall:${style.getPropertyValue('--door-dk')}` : '';
       view.style.cssText = '';
@@ -985,6 +986,26 @@
 
       const overlay = document.getElementById('roomOverlay');
       door.classList.add('unlatch');
+      /* Phones and tablets get a light entrance: the panel swings and the room fades in over it.
+         The full walk-through scales the room hole to thousands of pixels, which freezes or stalls on phone GPUs. */
+      const light = window.matchMedia('(max-width: 720px)').matches || (window.matchMedia('(pointer: coarse)').matches && window.innerWidth <= 1024);
+      if (light) {
+        const panel = door.querySelector('.door__panel');
+        const swing = panel.animate(
+          [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-102deg)' }],
+          { duration: 540, easing: 'cubic-bezier(0.45, 0, 0.2, 1)', fill: 'both' }
+        );
+        setTimeout(() => {
+          openRoomFn(roomKey);
+          overlay.dataset.mobileDoor = roomKey; // closeRoom swings this panel shut again on the way out
+        }, 200);
+        setTimeout(() => {
+          swing.cancel();
+          door.classList.remove('unlatch');
+          entering = false;
+        }, 980);
+        return;
+      }
       overlay.classList.add('via-door');
       overlay.dataset.door = roomKey;
       openRoomFn(roomKey);
@@ -1027,9 +1048,13 @@
       door.addEventListener('mouseenter', () => { if (!phone.matches) focusDoor(door); });
       door.addEventListener('focus', () => { if (!phone.matches) focusDoor(door); });
       door.addEventListener('click', () => {
-        if (phone.matches && door !== middleDoor()) {
-          door.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
-          return;
+        if (phone.matches) {
+          const r = door.getBoundingClientRect();
+          if (Math.abs(r.left + r.width / 2 - window.innerWidth / 2) > r.width * 0.4) {
+            // too far from the middle to mean "go in": bring it to the middle first (instantly, so the next tap lands cleanly)
+            door.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
+            return;
+          }
         }
         enterDoor(door);
       });
@@ -1596,6 +1621,7 @@
       staged = '';                               // wired and used from here on: build fresh next time
       overlay.classList.remove('staged');
       if (!overlay.hidden) overlay.dataset.door = key; // switched rooms from the menu: leave by that room's own door
+      delete overlay.dataset.mobileDoor; // a menu-switched room has no door-swing to undo (the light entrance re-sets this after calling)
       frame.scrollTop = 0;
       overlay.hidden = false;
       requestAnimationFrame(() => overlay.classList.add('open'));
@@ -1660,6 +1686,10 @@
         });
         return;
       }
+      /* Light (phone/tablet) entrance: swing that door's panel shut once the room has faded away */
+      const lightMQ = window.matchMedia('(max-width: 720px)').matches || (window.matchMedia('(pointer: coarse)').matches && window.innerWidth <= 1024);
+      const mDoor = lightMQ && overlay.dataset.mobileDoor ? document.querySelector(`.door[data-room="${overlay.dataset.mobileDoor}"]`) : null;
+      delete overlay.dataset.mobileDoor;
       runCleanups();
       overlay.classList.remove('open');
       document.body.style.overflow = '';
@@ -1671,6 +1701,17 @@
         overlay.classList.remove('via-door');
         document.body.classList.remove('in-room');
         document.dispatchEvent(new CustomEvent('left-room'));
+        if (mDoor) {
+          const mp = mDoor.querySelector('.door__panel');
+          if (mp) {
+            const fa = mp.animate(
+              [{ transform: 'rotateY(-102deg)' }, { transform: 'rotateY(0deg)' }],
+              { duration: 420, easing: 'cubic-bezier(0.45, 0, 0.2, 1)', fill: 'both' }
+            );
+            const doneSwing = () => fa.cancel();
+            if (fa.finished) fa.finished.then(doneSwing, doneSwing); else setTimeout(doneSwing, 460);
+          }
+        }
       }, 320);
     }
 
