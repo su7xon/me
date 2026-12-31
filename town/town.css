@@ -170,6 +170,7 @@ html:has(.in-town) { scrollbar-gutter: auto; } /* the town uses the full width *
 .tp__now { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem; font-weight: 700; }
 .tp__miniBtn { background: #2b3542; color: #eef2f6; border: 0; border-radius: 999px; width: 38px; height: 38px; font-size: 1rem; cursor: pointer; flex: none; padding: 0; }
 .tp__pillrow { position: absolute; left: 50%; translate: -50% 0; bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px)); pointer-events: none; z-index: 31; }
+@media (max-width: 720px) { .tp__pillrow { bottom: auto; top: calc(7.6rem + env(safe-area-inset-top, 0px)); } } /* phones: hangs under the HUD bar, clear of the stick and Jump button at the bottom */
 .town__minipill { pointer-events: auto; display: flex; align-items: center; gap: 0.5rem; background: #101418; color: #eef2f6; border: 1px solid #2b3542; border-radius: 999px; padding: 0.55rem 1rem; font: inherit; font-weight: 700; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4); cursor: pointer; max-width: 82vw; }
 .town__minipill[hidden] { display: none; }
 #tpMiniTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46vw; }
