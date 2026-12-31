@@ -59,7 +59,7 @@
       </div>
       <div class="tp__flash" id="tpFlash" aria-hidden="true"></div>
     </div>
-    <div class="tp__pillrow"><button type="button" class="town__minipill" id="tpMini" hidden>🎵 <span id="tpMiniTitle"></span><span class="tp__ministop" data-ministop aria-label="Hide player, keep music playing">✕</span></button></div>`;
+    <div class="tp__pillrow"><button type="button" class="town__minipill" id="tpMini" hidden>🎵 <span id="tpMiniTitle"></span></button></div>`;
   document.body.append(el);
   const canvas = $('.town__view', el), load = $('.town__load', el), card = $('#townCard'), map = $('#townMap'), useBtn = $('#townUse'), toastBox = $('.town__toast', el), hello = $('#townHello');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -309,7 +309,7 @@
     }
     if (my === tpSearchAbort) box.innerHTML = '<p class="tp__hint">Search is samay nahi ho paya — link paste karke seedha play kar sakte ho.</p>';
   }
-  let tpNowPlaying = null, tpPaused = false, tpFrame = null, tpPillOff = false;
+  let tpNowPlaying = null, tpPaused = false, tpFrame = null;
   function tpPlay(raw, title) {
     const s = String(raw || '').trim();
     const m = s.match(/(?:v=|youtu\.be\/|\/embed\/)([\w-]{6,})/) || s.match(/^[\w-]{11}$/);
@@ -328,7 +328,7 @@
     tpFrame.title = title || id;
     host.hidden = false;
     tpNowPlaying = { id, title: title || id };
-    tpPaused = false; tpPillOff = false;
+    tpPaused = false;
     tpSyncMini();
     tpBeat(880, 0.08, 0.04, 'triangle');
   }
@@ -348,7 +348,7 @@
     const show = !!tpNowPlaying;
     const bar = $('#tpMinibar'), pill = $('#tpMini');
     if (bar) bar.hidden = !show;
-    if (pill) pill.hidden = !show || !phoneEl.hidden || tpPillOff;
+    if (pill) pill.hidden = !show || !phoneEl.hidden;
     if (show) {
       const t1 = $('#tpMiniBarTitle'), t2 = $('#tpMiniTitle'), tg = $('[data-mini-toggle]');
       if (t1) t1.textContent = tpNowPlaying.title;
@@ -360,8 +360,7 @@
     if (e.target.closest('[data-mini-stop]')) closePhone(); // the cross closes the phone, never the song
     else if (e.target.closest('[data-mini-toggle]')) tpPauseToggle();
   });
-  $('#tpMini').addEventListener('click', (e) => {
-    if (e.target.closest('[data-ministop]')) { tpPillOff = true; tpSyncMini(); return; } // hide the pill only: the song keeps playing
+  $('#tpMini').addEventListener('click', () => { // the pill has no cut button on purpose: tap it and the phone opens, song still playing
     openPhone();
     tpShow('youtube');
   });

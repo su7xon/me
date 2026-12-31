@@ -173,7 +173,6 @@ html:has(.in-town) { scrollbar-gutter: auto; } /* the town uses the full width *
 .town__minipill { pointer-events: auto; display: flex; align-items: center; gap: 0.5rem; background: #101418; color: #eef2f6; border: 1px solid #2b3542; border-radius: 999px; padding: 0.55rem 1rem; font: inherit; font-weight: 700; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4); cursor: pointer; max-width: 82vw; }
 .town__minipill[hidden] { display: none; }
 #tpMiniTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46vw; }
-.tp__ministop { background: #e5313f; color: #fff; border-radius: 99px; width: 26px; height: 26px; display: grid; place-items: center; font-size: 0.8rem; flex: none; }
 .tp__presets { display: grid; gap: 0.5rem; margin-bottom: 0.8rem; }
 .tp__presets button { background: #1b2129; border: 1px solid #2b3542; color: #eef2f6; border-radius: 12px; padding: 0.7rem 0.9rem; font: inherit; font-weight: 700; cursor: pointer; text-align: left; min-height: 48px; }
 .tp__ytform { display: flex; gap: 0.5rem; margin-bottom: 0.6rem; }
