@@ -629,149 +629,6 @@ window.TOWN_GAME = function (ui) {
   house(-27, 44, PI, '#cfe0ee', '#a4552c', 5.2); house(-40, 38, PI / 2, '#ffe2b8', '#7a4436', 3.4);
   house(14, 51, PI, '#f6cbb7', '#4f6d8f', 3.2); house(-24, 54, PI, '#cfe0ee', '#7a4436', 5.2); house(-44, 50, PI, '#ffe2b8', '#4f6d8f', 3.4); house(52, -20, -PI / 2, '#d5e6c4', '#a4552c', 3.2);
 
-  /* --- fences, guard booths and supercars (used by the college and the office below) --- */
-  const fenceRun = (x1, z1, x2, z2) => { // a straight fenced run: posts, two rails and a collider
-    const horiz = z1 === z2, len = horiz ? abs(x2 - x1) : abs(z2 - z1), mx = (x1 + x2) / 2, mz = (z1 + z2) / 2;
-    town.box('#8a97a8', mx, 0.58, mz, horiz ? len : 0.09, 0.09, horiz ? 0.09 : len);
-    town.box('#8a97a8', mx, 1.08, mz, horiz ? len : 0.09, 0.09, horiz ? 0.09 : len);
-    for (let d = 0; d <= len; d += 2) { const px = horiz ? x1 + Math.sign(x2 - x1) * d : x1, pz = horiz ? z1 : z1 + Math.sign(z2 - z1) * d; town.box('#5b6472', px, 0, pz, 0.14, 1.25, 0.14); }
-    block(mx, mz, horiz ? len : 0.3, horiz ? 0.3 : len, 1.3);
-  };
-  const guardBooth = (x, z, ry) => {
-    town.at(x, land(x, z), z, ry, () => {
-      town.box('#e8dcc0', 0, 0, 0, 1.9, 2.3, 1.9);
-      town.box('#24324e', 0, 2.3, 0, 2.3, 0.25, 2.3);
-      town.box('#9fd8ee', 0, 1.15, 0.97, 1.3, 0.85, 0.07, { lit: true });
-      town.box('#24324e', 0, 2.02, 0.98, 1.7, 0.42, 0.08);
-      sign('SECURITY', 0, 2.23, 1.04, 0, 1.6, 0.36, '#24324e', '#7ff0ff');
-    });
-    block(x, z, 2.1, 2.1, 2.6);
-  };
-  const supercar = (x, z, ry, c, bw, bd) => {
-    town.at(x, land(x, z), z, ry, () => {
-      town.box(c, 0, 0.32, 0, 1.85, 0.5, 4.4);
-      town.box(c, 0, 0.62, 1.55, 1.8, 0.35, 1.1, { rx: 0.35 });
-      town.box('#26323f', 0, 0.95, -0.25, 1.6, 0.5, 2.0);
-      town.box('#1a1818', 0, 1.05, -2.05, 1.95, 0.09, 0.5);
-      for (const sx of [-1, 1]) {
-        town.box('#1a1818', sx * 0.7, 0.72, -2.0, 0.09, 0.45, 0.09, { line: false });
-        town.box('#fff', sx * 0.55, 0.55, 2.21, 0.5, 0.18, 0.06, { lit: true, line: false });
-        town.put(CYL(1, 10), '#15131a', sx * 0.85, 0.38, 1.4, 0.42, 0.3, 0.42, { rz: PI / 2 });
-        town.put(CYL(1, 10), '#15131a', sx * 0.85, 0.38, -1.4, 0.42, 0.3, 0.42, { rz: PI / 2 });
-      }
-    });
-    block(x, z, bw, bd, 1.4);
-  };
-
-  /* --- college campus, beside the Hall of Wins (north-east) --- */
-  town.at(28, land(28, -41), -41, 0, () => { // main block, front faces south across the campus lawn
-    town.box('#b9a48e', 0, -0.4, 0, 18.6, 0.7, 8.6);
-    town.box('#f3e3c2', 0, 0.3, 0, 18, 7.2, 8);
-    town.box('#a4552c', 0, 3.85, 3.9, 18.2, 0.35, 0.3, { line: false });
-    town.gable('#8d3b26', 0, 7.5, 0, 19, 2.2, 9);
-    windows(-5.2, 1.5, 4, 2, 3.2, 1.5, 1.3); windows(5.2, 1.5, 4, 2, 3.2, 1.5, 1.3); windows(0, 5.2, 4, 5, 3.6, 1.4, 1.2);
-    town.box('#7d4a3a', 0, 0.3, 4, 1.7, 2.6, 0.14); town.box('#fff', 0, 0.45, 4.08, 1.2, 2.2, 0.06, { lit: true });
-    town.box('#b9a48e', 0, 0, 5.2, 3.4, 0.3, 1.6);
-    town.box('#22304a', 0, 6.7, 4.06, 10.5, 1.15, 0.12);
-    sign('AYUSH COLLEGE', 0, 7.27, 4.15, 0, 10, 1.0, '#22304a', '#ffd84d');
-    town.box('#24324e', 0, 2.15, 4.1, 3.4, 0.62, 0.1);
-    sign('ANDAR COLLEGE HAI · E', 0, 2.46, 4.18, 0, 3.3, 0.54, '#24324e', '#ffd84d');
-    town.tube('#33404f', -7, 7.5, 0, 0.06, 3.2, { seg: 6 }); town.box('#f2672a', -6.55, 8.9, 0, 0.85, 0.5, 0.05, { line: false });
-  });
-  block(28, -41, 18.6, 8.6, 9.5);
-  doors.push({ kind: 'college', x: 28, z: -36.6, home: { stepX: 28, stepZ: -35.3, ry: 0 } });
-  town.at(50, land(50, -38), -38, 0, () => { // classroom block
-    town.box('#b9a48e', 0, -0.4, 0, 14.6, 0.7, 7.6);
-    town.box('#d5e6c4', 0, 0.3, 0, 14, 5.8, 7);
-    town.gable('#4f6d8f', 0, 6.1, 0, 15, 1.8, 8);
-    windows(-4, 1.5, 3.5, 2, 3.4, 1.4, 1.2); windows(4, 1.5, 3.5, 2, 3.4, 1.4, 1.2); windows(0, 4.4, 3.5, 4, 3.4, 1.3, 1.1);
-    town.box('#7d4a3a', 0, 0.3, 3.5, 1.6, 2.5, 0.14); town.box('#fff', 0, 0.45, 3.58, 1.1, 2.1, 0.06, { lit: true });
-    town.box('#22304a', 0, 5.15, 3.56, 5.2, 0.7, 0.1);
-    sign('CLASSROOMS', 0, 5.5, 3.64, 0, 5, 0.6, '#22304a', '#fff');
-    town.box('#22304a', 0, 2.15, 3.6, 3.2, 0.6, 0.1);
-    sign('ANDAR CLASSES HAI · E', 0, 2.45, 3.68, 0, 3.1, 0.52, '#22304a', '#ffd84d');
-  });
-  block(50, -38, 14.6, 7.6, 8);
-  doors.push({ kind: 'classes', x: 50, z: -34.1, home: { stepX: 50, stepZ: -32.8, ry: 0 } });
-  town.at(19, land(19, -34), -34, 0, () => { // canteen stall inside the campus fence
-    town.box('#b9a48e', 0, -0.2, 0, 7.6, 0.5, 5.4);
-    town.box('#fff4e2', 0, 0.3, -1.8, 7, 3.2, 1.2);
-    for (const sx of [-1, 1]) town.box('#8d2531', sx * 3.2, 0.3, 1.8, 0.4, 3.1, 0.4);
-    town.box('#e8543f', 0, 3.4, 0, 7.6, 0.3, 5.6);
-    town.box('#8d2531', 0, 3.0, 2.72, 5.4, 0.8, 0.12);
-    sign('COLLEGE CANTEEN', 0, 3.4, 2.8, 0, 5.2, 0.7, '#8d2531', '#ffe08a');
-    town.box('#e8543f', 0, 0.3, 1.6, 6.4, 1.1, 0.9); town.box('#fff4e2', 0, 1.4, 1.6, 6.7, 0.09, 1.15);
-    awning(0, 3.1, 2.2, 7, '#e8543f', '#fff4e2');
-    for (const sx of [-1, 1]) { town.tube('#8a5a3c', sx * 2, 0.3, 4.4, 0.55, 0.75, { seg: 8 }); town.ball('#4c9a4f', sx * 2, 1.25, 4.4, 0.4); }
-  });
-  block(19, -34, 7.8, 5.6, 4);
-  place(19, -31.9, 2.4, 'Order', 'canteen snacks', () => ({
-    kicker: 'COLLEGE CANTEEN', title: 'Chai, samosa aur maggi', text: 'Break ke 15 minute. Counter pe bheed lagi hai.',
-    bullets: ['Cutting chai — ₹10', 'Samosa — ₹15', 'Maggi point — sabse famous', 'Cold drink — thandi wali']
-  }));
-  town.box('#3f7d4c', 28, land(28, -34) + 0.02, -34, 9, 0.12, 5.5, { line: false }); // sports court in front of the main block
-  town.box('#fffaf0', 28, land(28, -34) + 0.15, -34, 0.18, 0.03, 5.5, { line: false });
-  town.box('#fffaf0', 28, land(28, -34) + 0.15, -36.4, 9, 0.03, 0.18, { line: false }); town.box('#fffaf0', 28, land(28, -34) + 0.15, -31.6, 9, 0.03, 0.18, { line: false });
-  town.tube('#33404f', 24.2, land(24.2, -34), -34, 0.09, 3.4, { seg: 6 }); town.box('#fff4e2', 24.3, land(24.2, -34) + 2.9, -34, 0.08, 0.9, 1.5);
-  town.put(RING(), '#f2672a', 24.5, land(24.2, -34) + 2.95, -34, 0.3, 0.3, 0.1, { rx: PI / 2, line: false });
-  town.ball('#f2672a', 27.5, land(27.5, -33.5) + 0.35, -33.5, 0.35);
-  post(24.2, -34, 0.25, 3.4);
-  town.tube('#33404f', 31.5, land(31.5, -31.8), -31.8, 0.07, 1.9, { seg: 6 }); town.box('#22304a', 31.5, land(31.5, -31.8) + 1.15, -31.8, 2.4, 0.65, 0.1);
-  sign('SPORTS COURT', 31.5, land(31.5, -31.8) + 1.47, -31.72, 0, 2.3, 0.55, '#22304a', '#ffd84d');
-  disc(38, -34, 3.1, 0.05, '#b9a48e'); // fountain between court and classroom block
-  town.tube('#7fb8c9', 38, 0.32, -34, 2.5, 0.25, { seg: 18 });
-  town.tube('#b9a48e', 38, 0, -34, 0.5, 1.5, { seg: 8 }); town.ball('#7fd8e8', 38, 1.7, -34, 0.55);
-  for (const a of [0, 1.6, 3.1, 4.7]) town.ball('#7fd8e8', 38 + sin(a) * 0.75, 1.35, -34 + cos(a) * 0.75, 0.2, { line: false });
-  post(38, -34, 3.2, 1.6);
-  ribbon([[28.5, -21], [28, -35.3]], 3, 0.06, '#e9d3b4'); // main gate path, crossing the lawn well clear of the posters
-  ribbon([[28, -35.3], [38, -34], [50, -32.8]], 2.4, 0.06, '#e9d3b4');
-  disc(28, -35.5, 5, 0.055, '#e8dcc0');
-  lamp(24, -32.5); lamp(44, -32); lamp(56, -43);
-  pine(17, -44, 1.1); post(17, -44, 0.4, 2); buransh(40, -44, 1); post(40, -44, 0.4, 2); pine(56, -32, 1.1); post(56, -32, 0.4, 2); buransh(23.5, -36.2, 0.9); post(23.5, -36.2, 0.4, 2);
-  /* campus fence with two gates, a guard booth by the main gate, and the staff parking */
-  fenceRun(16, -31, 26, -31); fenceRun(31, -31, 34, -31); fenceRun(39, -31, 48, -31);
-  fenceRun(16, -46, 58, -46);
-  fenceRun(16, -46, 16, -31); fenceRun(58, -46, 58, -31);
-  for (const gx of [26, 31]) town.tube('#33404f', gx, 0, -31, 0.14, 3.1, { seg: 8 });
-  town.box('#24324e', 28.5, 2.75, -31, 5.6, 0.35, 0.3);
-  town.box('#24324e', 28.5, 3.1, -30.92, 6.4, 0.85, 0.12);
-  sign('AYUSH COLLEGE · MAIN GATE', 28.5, 3.52, -30.84, 0, 6.2, 0.75, '#24324e', '#ffd84d');
-  guardBooth(24.8, -32.7, 0);
-  town.box('#5b6472', 17.8, land(17.8, -40) + 0.02, -40, 3.4, 0.1, 11, { line: false });
-  supercar(17.8, -38.3, 0, '#24617a', 2.1, 4.6);
-  supercar(17.8, -43.3, 0, '#f2672a', 2.1, 4.6);
-
-  /* --- AWWFISS: the two-floor office (south-east) --- */
-  town.at(38, land(38, -19), -19, 0, () => { // office plot in the empty grass north of the east road
-    town.box('#b9a48e', 0, -0.4, 0, 16.6, 0.7, 9.6);
-    town.box('#dfe6ee', 0, 0.3, 0, 16, 4.2, 9);
-    town.box('#24324e', 0, 4.5, 4.4, 16.2, 0.35, 0.3, { line: false });
-    town.box('#eef2f6', 0, 4.85, 0, 15.4, 3.6, 8.4);
-    town.box('#24324e', 0, 8.45, 0, 16.2, 0.4, 9.2);
-    town.box('#f2672a', 0, 8.85, 0, 6, 0.5, 3);
-    for (const wx of [-5.2, 5.2]) { town.box('#22304a', wx, 0.9, 4.52, 4.6, 2.4, 0.1); town.box('#fff', wx, 1.05, 4.56, 4.3, 2.1, 0.08, { lit: true }); }
-    for (let i = 0; i < 5; i++) { const wx = -6 + i * 3; town.box('#22304a', wx, 5.6, 4.22, 2.1, 1.7, 0.1); town.box('#fff', wx, 5.72, 4.26, 1.85, 1.45, 0.08, { lit: true }); }
-    town.box('#22304a', 0, 0.3, 4.52, 2.2, 3.0, 0.12); town.box('#9fd8ee', 0, 0.45, 4.56, 1.7, 2.6, 0.08, { lit: true });
-    town.box('#24324e', 0, 3.35, 5.1, 4.6, 0.22, 2.2);
-    for (const sx of [-1, 1]) town.tube('#33404f', sx * 2, 0.3, 5.9, 0.08, 3.05, { seg: 6 });
-    town.box('#1a1818', 0, 7.35, 4.35, 9.5, 1.0, 0.14);
-    sign('AWWFISS', 0, 7.85, 4.45, 0, 8.6, 0.9, '#1a1818', '#7ff0ff');
-    town.box('#f2672a', 0, 2.32, 4.6, 3.6, 0.62, 0.1);
-    sign('ANDAR OFFICE HAI · E', 0, 2.63, 4.68, 0, 3.5, 0.54, '#f2672a', '#1a1818');
-  });
-  block(38, -19, 16.6, 9.6, 9.2);
-  doors.push({ kind: 'office', x: 38, z: -14.1, home: { stepX: 38, stepZ: -12.9, ry: 0 } });
-  town.box('#5b6472', 44, land(44, -18.5) + 0.02, -18.5, 4.5, 0.1, 9, { line: false });
-  supercar(44, -16.2, 0, '#e5313f', 2.1, 4.6);
-  supercar(44, -21.4, 0, '#ffd84d', 2.1, 4.6);
-  fenceRun(29, -12, 36, -12); fenceRun(40, -12, 47, -12);
-  fenceRun(29, -26, 47, -26); fenceRun(29, -26, 29, -12); fenceRun(47, -26, 47, -12);
-  for (const gx of [36, 40]) town.tube('#33404f', gx, 0, -12, 0.14, 3.1, { seg: 8 });
-  town.box('#1a1818', 38, 2.75, -12, 4.6, 0.35, 0.3);
-  town.box('#1a1818', 38, 3.1, -11.92, 5.2, 0.85, 0.12);
-  sign('AWWFISS · MAIN GATE', 38, 3.52, -11.84, 0, 5, 0.75, '#1a1818', '#7ff0ff');
-  guardBooth(34.8, -13.6, 0);
-  lamp(41, -12.8); pine(30.5, -24.5, 1.1); post(30.5, -24.5, 0.4, 2); buransh(45.5, -13.5, 1); post(45.5, -13.5, 0.4, 2);
   const clear = (x, z, r) => roadGap(x, z) > r && lakeAt(x, z) > 1.12 && !(abs(x) < 23 && z < -32 && z > -52)
     && walls.every((w) => (w.r !== undefined ? hypot(x - w.x, z - w.z) > w.r + r : abs(x - w.x) > w.w + r || abs(z - w.z) > w.d + r));
   for (let i = 0, n = 0; i < 900 && n < 62; i++) {
@@ -1151,7 +1008,6 @@ window.TOWN_GAME = function (ui) {
     [14, -20.5], [26, -20], [36, -19.8],                // 35-37 posters park
     [29.2, -22], [29.2, -28.5],                         // 38-39 through the gap between the poster boards
     [-54, -4], [-54, -14], [4.7, 30.5],                // 40-42 rocket pad and cafe
-    [28.5, -32.5], [28.5, -21.8], [38, -13.2], [38, -10.8] // 43-46 college and office main gates, inside and out
   ].map(([x, z]) => ({ x, z }));
   const BASE_NODES = NODES.length;
   const ADJ = NODES.map(() => new Set());
@@ -1162,7 +1018,6 @@ window.TOWN_GAME = function (ui) {
     [3, 23], [23, 24], [24, 25], [6, 26], [26, 27], [27, 28], [28, 29],
     [5, 30], [30, 31], [31, 32], [32, 33], [33, 34],
     [24, 35], [35, 36], [36, 37], [17, 37], [36, 38], [38, 39], [11, 40], [40, 41], [5, 42], [6, 42],
-    [39, 43], [43, 44], [44, 37], [44, 36], [45, 46], [46, 21]
   ].forEach(([a, b]) => linkNodes(a, b));
   homes.forEach((h) => { // every doorstep joins the graph at its nearest corner
     h.node = NODES.length;
@@ -1524,9 +1379,6 @@ window.TOWN_GAME = function (ui) {
     doors.forEach((d) => {
       const v = d.kind === 'lab' ? rooms.venue('AI Lab', d.home, (S) => rooms.lab(S, rocket), { hello: 'Seven rooms, all working. There is something to try in each one.' })
         : d.kind === 'cafe' ? rooms.venue('Jheel Cafe', d.home, rooms.cafe, { hello: 'Find a seat by the stream. The cat is the manager.' })
-          : d.kind === 'college' ? rooms.venue('Ayush College', d.home, rooms.college, { hello: 'Classes chal rahi hain. Chup chaap andar aaiye.', camPitch: 0.3, camDist: 5.2 })
-            : d.kind === 'classes' ? rooms.venue('Classrooms', d.home, rooms.classrooms, { hello: 'Science west mein, computers east mein.', camPitch: 0.3, camDist: 5.2 })
-              : d.kind === 'office' ? rooms.venue('AWWFISS Office', d.home, rooms.office, { hello: 'Welcome to AWWFISS. Do floor hai — seedhi beech mein hai.', camPitch: 0.32, camDist: 5.4 })
                 : rooms.venue(d.p.name, d.home, (S) => rooms.SHOPS[rooms.shopOf(d.p)](S, rooms.live.find((l) => l.name === d.p.name)), { hello: 'Look around. The real site is at the counter.' });
       venues.push(v);
       places.push({ x: d.x, z: d.z, r: d.kind === 'shop' ? 3.4 : 2.6, verb: 'Go into', name: d.kind === 'lab' ? 'the AI Lab' : v.name, act: () => enterVenue(v) });
@@ -1896,11 +1748,6 @@ window.TOWN_GAME = function (ui) {
       p.armR.rotation.x = -0.75 + push * 0.3;
       p.armL.rotation.x = -0.65 + push * 0.26;
       p.head.rotation.x = 0.3;
-    } else if (job === 'guard') {
-      p.armL.rotation.x = -0.82; p.armL.rotation.z = -0.55;
-      p.armR.rotation.x = -0.82; p.armR.rotation.z = 0.55;
-      p.head.rotation.y = sin(t * 0.45 + n.seed) * 0.5;
-      if (hypot(me.x - n.x, me.z - n.z) < 7) { p.armR.rotation.x = -2.5 + sin(t * 7 + n.seed) * 0.35; p.armR.rotation.z = 0.4; }
     }
     if (at && n.actPose === 'read') {
       p.armL.rotation.x = -0.95; p.armL.rotation.z = -0.15;
@@ -2149,8 +1996,6 @@ window.TOWN_GAME = function (ui) {
   post(-37.2, 28.8, 0.38, 1.2);
   disc(-37.4, 29.7, 1.0, 0.06, '#7fb8c9');
   const pumpWorker = addFolk({ name: 'Ganga', x: -36.3, z: 28.8, a: -PI / 2, top: '#19a974', bottom: '#33404f', skirt: '#ffd84d', dress: true, skin: '#b97a56', hairStyle: 'bun', accent: '#e5313f', role: 'worker', job: 'pump', homeIdx: 2, placeOff: [1.2, 0], act: 'pour', tour: [[-31, 27.4, -31, 30], [-44, 27.2, -44, 30]], lines: ['Paani bhar lo, thanda hai!', 'Pump chalana roz ka kaam hai.', 'Yeh wala paani sabse meetha!', 'Balti bhar gayi, ab chalti hoon.'] });
-  addFolk({ name: 'Guard Ramesh', x: 27, z: -32.3, a: 0, top: '#22304a', bottom: '#1a1818', skin: '#8a5a3c', hairStyle: 'cap', capColor: '#22304a', accent: '#ffd84d', role: 'worker', job: 'guard', homeIdx: 3, tour: [[25.5, -33.5, 29.5, -33.5]], lines: ['Gate pe rukiye, naam likhna hai.', 'College andar hai, seedha jaaiye.', 'Raat ko fence band rehta hai.'] });
-  addFolk({ name: 'Guard Suresh', x: 34.5, z: -12.9, a: 0, top: '#1a1818', bottom: '#33404f', skin: '#6e4530', hairStyle: 'cap', capColor: '#f2672a', accent: '#7ff0ff', role: 'worker', job: 'guard', homeIdx: 7, tour: [[33.2, -12.9, 35.8, -12.9]], lines: ['Visitor pass dikhaiye.', 'Parking east side hai.', 'AWWFISS mein welcome hai.'] });
   scene.add(model((k) => { k.tube('#24617a', 0, 0, 0, 0.26, 0.5, { seg: 8 }); k.put(CYL(0.7, 8), '#7fb8c9', 0, 0.5, 0, 0.22, 0.06, 0.22, { line: false }); }));
   scene.children[scene.children.length - 1].position.set(-36.7, land(-36.7, 29.6), 29.6);
 
