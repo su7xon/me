@@ -17,6 +17,54 @@
     `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" fill="${fill}" ${extra}>${str}</text>`;
 
   Object.assign(window.PORTFOLIO.art, {
+    /* Documents become chunks, the matching ones light up, the answer names its source */
+    'screen-rag': desk('#d8efe9', `
+      ${text(24, 42, 22, '#0f3d42', 'Ask the documents', 'letter-spacing="-.6"')}
+      ${range(3, (i) => `<g class="s-node" style="--i:${i}"><rect x="${24 + i * 12}" y="${66 + i * 12}" width="116" height="150" rx="10" fill="${['#8cc4bb', '#b5dcd4', '#fff'][i]}"/></g>`)}
+      <g fill="#b7cdc8">${range(6, (i) => `<rect x="62" y="${110 + i * 18}" width="${[84, 66, 80, 54, 76, 60][i]}" height="7" rx="3.500"/>`)}</g>
+      ${text(24, 262, 13, '#0f3d42', 'Documents')}
+      <path class="s-flow" d="M172 154 H206" fill="none" stroke="#1d5c63" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/>
+      ${range(20, (i) => `<rect x="${216 + (i % 4) * 27}" y="${80 + Math.floor(i / 4) * 30}" width="22" height="24" rx="6" fill="#7fb9b0"/>`)}
+      ${[6, 9, 15].map((i, k) => `<rect class="s-step" style="--i:${k}" x="${216 + (i % 4) * 27}" y="${80 + Math.floor(i / 4) * 30}" width="22" height="24" rx="6" fill="#ffc02e"/>`).join('')}
+      ${text(216, 262, 13, '#0f3d42', 'Closest chunks')}
+      <path class="s-flow" d="M330 154 H362" fill="none" stroke="#1d5c63" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/>
+      <rect x="372" y="66" width="164" height="44" rx="16" fill="#0f3d42"/><rect x="388" y="84" width="120" height="8" rx="4" fill="#a9d6cf"/>
+      <g class="s-pop" style="--i:3"><rect x="372" y="122" width="164" height="114" rx="16" fill="#fff"/><rect x="388" y="140" width="130" height="8" rx="4" fill="#1a1818"/><rect x="388" y="157" width="112" height="8" rx="4" fill="#1a1818"/><rect x="388" y="174" width="70" height="8" rx="4" fill="#1a1818"/><rect x="388" y="198" width="108" height="26" rx="13" fill="#ffe09a"/>${text(442, 215, 12, '#5c4200', 'Source: page 5', 'text-anchor="middle"')}</g>
+      ${text(372, 262, 13, '#0f3d42', 'Answer, with its source')}
+      <rect x="24" y="284" width="512" height="32" rx="16" fill="#1d5c63"/>${text(280, 305, 13, '#fff', 'Not in the documents? Then it says so.', 'text-anchor="middle"')}`),
+
+    /* One event on the globe reaches other countries and resources */
+    'screen-indra': desk('#14203a', `
+      <circle cx="176" cy="172" r="138" fill="#22386a"/>
+      <g fill="none" stroke="#3f5c9c" stroke-width="1.500"><ellipse cx="176" cy="172" rx="52" ry="138"/><ellipse cx="176" cy="172" rx="104" ry="138"/><path d="M38 172 H314 M56 104 H296 M56 240 H296"/></g>
+      <g fill="#5f86c9"><path d="M84 92 l42 -22 30 14 -8 28 -34 10 -10 30 -24 -18z"/><path d="M178 78 l62 -12 38 40 -20 30 -30 -4 -12 30 -20 -24 -26 -14z"/><path d="M150 148 l38 6 14 36 -20 50 -22 -30 -18 -36z"/><path d="M252 206 l28 -8 8 22 -22 18z"/></g>
+      <path class="s-flow" d="M206 122 Q236 128 228 160 M206 122 Q170 96 118 108 M228 160 Q262 172 268 216" fill="none" stroke="#ffc94d" stroke-width="3.500" stroke-linecap="round" stroke-dasharray="1 9"/>
+      <circle class="s-ping" cx="206" cy="122" r="28" fill="#ff5a36"/><circle cx="206" cy="122" r="10" fill="#ff5a36"/>
+      ${[[228, 160], [118, 108], [268, 216]].map(([x, y], i) => `<circle class="s-node" style="--i:${i}" cx="${x}" cy="${y}" r="8" fill="#ffc94d"/>`).join('')}
+      ${text(340, 50, 25, '#fff', 'INDRA', 'letter-spacing="-.8"')}<text x="340" y="70" font-size="13" fill="#a9bde6">What could this event do?</text>
+      <path d="M362 110 V286" stroke="#3f5c9c" stroke-width="3"/>
+      ${[['Fighting abroad', '#ff5a36'], ['Shipping slows', '#ff9a4d'], ['Less LPG arrives', '#ffc94d'], ['India feels it', '#8fd8c6']].map(([t, c], i) => `<g class="s-pop" style="--i:${i}"><rect x="340" y="${88 + i * 56}" width="196" height="44" rx="14" fill="#22386a"/><circle cx="362" cy="${110 + i * 56}" r="8" fill="${c}"/>${text(382, 115 + i * 56, 15, '#fff', t)}</g>`).join('')}`),
+
+    /* The photo, the layers it passes through, and what comes out */
+    'screen-sand': desk('#f3dfb8', `
+      <rect x="22" y="24" width="222" height="250" rx="16" fill="#d9ab69"/>
+      ${range(30, (i) => { const x = 46 + (i % 5) * 43 + ((i * 7) % 9), y = 46 + Math.floor(i / 5) * 41 + ((i * 5) % 9), r = 11 + ((i * 7) % 7); return `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.78}" transform="rotate(${(i * 41) % 180} ${x} ${y})" fill="${['#a4702c', '#f6e3bd', '#8a5a2a', '#c58d49', '#e8c88f'][(i * 3) % 5]}"/>`; })}
+      ${[[6, 0], [13, 1], [22, 2]].map(([i, k]) => { const x = 46 + (i % 5) * 43 + ((i * 7) % 9), y = 46 + Math.floor(i / 5) * 41 + ((i * 5) % 9); return `<rect class="s-step" style="--i:${k}" x="${x - 21}" y="${y - 20}" width="42" height="40" rx="5" fill="none" stroke="#0e6f63" stroke-width="4"/>`; }).join('')}
+      ${text(22, 304, 14, '#4a3110', 'Photo of the sand')}
+      ${range(4, (i) => `<g class="s-node" style="--i:${i}"><path d="M${264 + i * 25} ${100 + i * 12} l20 -14 v${120 - i * 24} l-20 14z" fill="${['#0e6f63', '#2b9484', '#5cb8a8', '#9cd9cc'][i]}"/></g>`)}
+      ${text(264, 304, 14, '#4a3110', 'CNN layers')}
+      <rect x="378" y="24" width="160" height="250" rx="16" fill="#fff"/>
+      ${['Size', 'Mass', 'Moisture', 'Density', 'Quality'].map((t, i) => `${text(396, 56 + i * 46, 14, INK, t)}<rect x="396" y="${64 + i * 46}" width="124" height="9" rx="4.500" fill="#eadfca"/><rect class="s-growx" x="396" y="${64 + i * 46}" width="${[84, 62, 40, 96, 108][i]}" height="9" rx="4.500" fill="${['#a4702c', '#c58d49', '#3b8fc4', '#5a4a8a', '#0e6f63'][i]}"/>`).join('')}
+      ${text(378, 304, 14, '#4a3110', 'Reading per grain')}`),
+
+    /* Portals on the left feed one list on the right */
+    'screen-tender': desk('#e4dcf8', `
+      ${text(24, 44, 23, '#2b2050', 'Tender Fetcher', 'letter-spacing="-.7"')}
+      ${[['GeM', '#f2672a'], ['CPPP', '#2f8f6b'], ['States', '#5a4a8a']].map(([t, c], i) => `<g class="s-node" style="--i:${i}"><rect x="24" y="${74 + i * 78}" width="104" height="58" rx="16" fill="${c}"/>${text(76, 109 + i * 78, 17, '#fff', t, 'text-anchor="middle"')}</g><path class="s-flow" d="M136 ${103 + i * 78} C166 ${103 + i * 78} 160 181 192 181" fill="none" stroke="#5a4a8a" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/>`).join('')}
+      <rect x="200" y="24" width="336" height="286" rx="18" fill="#fff"/>
+      <text font-size="12" font-weight="600" fill="#6d6488"><tspan x="220" y="50">Tender</tspan><tspan x="374" y="50">Type</tspan><tspan x="520" y="50" text-anchor="end">Closes in</tspan></text>
+      ${[['Road repair', 'Civil', '3 days', '#ffb9a3'], ['Hospital beds', 'Medical', '9 days', '#ffe09a'], ['Office laptops', 'IT', '12 days', '#ffe09a'], ['Bridge painting', 'Civil', '21 days', '#bfe6d3']].map(([a, b, d, c], i) => `<g class="s-pop" style="--i:${i}"><path d="M216 ${62 + i * 60} H520" stroke="#e9e3f6" stroke-width="2"/>${text(220, 98 + i * 60, 15, INK, a)}<text x="374" y="${98 + i * 60}" font-size="14" fill="#4b4466">${b}</text><rect x="446" y="${79 + i * 60}" width="76" height="28" rx="14" fill="${c}"/>${text(484, 98 + i * 60, 13, INK, d, 'text-anchor="middle"')}</g>`).join('')}`),
+
     /* A pothole report goes from the map to fixed */
     'screen-civic': phone('#8fd3a8', `
       <g fill="#7cc496"><rect x="-10" y="40" width="96" height="120" rx="10"/><rect x="226" y="176" width="90" height="116" rx="10"/><rect x="112" y="300" width="88" height="80" rx="10"/></g>

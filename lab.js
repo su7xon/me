@@ -275,10 +275,11 @@
   })();
 
   /* ------------------------------------------------------------------------
-     TERMINAL: scripted answers. Projects come from the Web room in script.js.
+     TERMINAL: commands, plus a small search over the site's own text for questions.
+     Projects come from the AI and Web rooms in script.js.
      ------------------------------------------------------------------------ */
   const GH = 'https://github.com/su7xon';
-  const PROJECTS = window.PORTFOLIO.rooms.web.projects.map((p) => [p.name, p.short, p.url]);
+  const PROJECTS = [...window.PORTFOLIO.rooms.ai.projects, ...window.PORTFOLIO.rooms.web.projects].filter((p) => p.url).map((p) => [p.name, p.short, p.url]);
   const WINS = [
     'Smart India Hackathon 2025: national finalist',
     'IDE Bootcamp, SGT University, April 2026: winner',
@@ -295,6 +296,7 @@
   const history = [];
   let hIdx = 0;
   let opener = null;
+  let hadScroll = '';                            // body overflow before opening, so a room underneath stays locked
 
   function print(text, cls, href) {
     const p = document.createElement('p');
@@ -311,21 +313,80 @@
     log.scrollTop = log.scrollHeight;
     return p;
   }
-  const leave = (fn) => closeTerm(fn);
+  /* Leaving the terminal for somewhere else on the page also leaves a room it was opened from */
+  const leave = (fn, keepRoom) => {
+    const inRoom = !keepRoom && fn && !$('#roomOverlay').hidden;
+    if (!inRoom) return closeTerm(fn);
+    closeTerm(() => {
+      let done = false;
+      const go = () => { if (!done) { done = true; setTimeout(fn, 60); } };
+      ['left', 'left-room'].forEach((n) => document.addEventListener(n, go, { once: true }));
+      $('#roomBackBtn').click();
+    });
+  };
+
+  /* A small retriever: the site's own text is cut into notes, a question is scored against
+     each one (BM25), and only a real match is shown, with where it came from. No model, no server. */
+  const STOP = new Set('a an and are as at be been by can could did do does for from had has have he her him his how i in is it its made make me my of on or so tell than that the their them they this to use used using was were what when where which who why will with would you your about ayush built build work works working worked project projects any please show give explain get aapne apne tumne tune me mein main kya kaise kaha kahan hai ho ka ki ke ko ne se kiya banaya bataya batao'.split(' '));
+  const SAME = { __proto__: null, ltts: 'l&t', larsen: 'l&t', toubro: 'l&t', company: 'l&t', internship: 'intern', job: 'intern', image: 'photo', picture: 'photo', beach: 'sand', grain: 'sand', scraper: 'scrap', scraping: 'scrap', scrape: 'scrap', ontology: 'indra', globe: 'indra', degree: 'btech', college: 'btech', study: 'btech', studying: 'btech', education: 'btech', retrieval: 'rag', taxi: 'cab' };
+  const words = (t) => (t.toLowerCase().replace(/b\.tech/g, 'btech').match(/l&t|[a-z0-9]+/g) || []).filter((w) => !STOP.has(w))
+    .map((w) => SAME[w] || w).map((w) => SAME[w.replace(/s$/, '')] || (w.length > 3 ? w.replace(/(ies|s)$/, (m) => (m === 'ies' ? 'y' : '')) : w));
+  const BROAD = new Set('hackathon win won award prize trophy tech stack skill language know repo github game town play'.split(' '));
+  let notes = null;
+  function readSite() {
+    const out = [];
+    const add = (from, text, extra = '') => out.push({ from, text, w: words(`${from} ${text} ${extra}`) });
+    const rooms = window.PORTFOLIO.rooms;
+    ['ai', 'web', 'app', 'uiux'].forEach((k) => rooms[k].projects.forEach((p) => {
+      add(p.name, p.desc, `${p.name} ${p.cat} ${p.tags.join(' ')}`);
+      if (p.how) add(`${p.name}, how it works`, `${p.how.join('. ')}.`, p.tags.join(' '));
+    }));
+    $$('.hall__list li').forEach((li) => add('Hall of wins', `${$('h3', li).textContent}: ${$('.hall__result', li).textContent}. ${$('.hall__text p:last-child', li).textContent}.`, 'hackathon win prize'));
+    $$('.tl-item').forEach((el) => add('My story', `${$('h3', el).textContent}, ${$('.tl-item__sub', el).textContent}. ${$$('li', el).map((l) => l.textContent).join(' ')}`));
+    add('Home', 'I am studying B.Tech CSE (AI & ML).', 'student btech year');
+    const df = { __proto__: null };
+    out.forEach((n) => new Set(n.w).forEach((w) => { df[w] = (df[w] || 0) + 1; }));
+    const avg = out.reduce((a, n) => a + n.w.length, 0) / out.length;
+    return { out, avg, idf: (w) => (df[w] ? Math.log(1 + (out.length - df[w] + 0.5) / (df[w] + 0.5)) : 0) };
+  }
+  function lookUp(q) {
+    notes = notes || readSite();
+    const ask = [...new Set(words(q))];
+    if (!ask.length) return null;
+    const best = notes.out.map((n) => {
+      const hit = [];
+      let score = 0;
+      ask.forEach((w) => {
+        const f = n.w.filter((x) => x === w).length;
+        if (!f) return;
+        hit.push(w);
+        score += notes.idf(w) * (f * 2.2) / (f + 1.2 * (0.25 + 0.75 * n.w.length / notes.avg));
+      });
+      return { ...n, hit, score };
+    }).sort((a, b) => b.score - a.score)[0];
+    return best.hit.length / ask.length >= 0.5 ? best : null;   // half the question has to be in the note
+  }
+  function answer(q) {
+    const hit = lookUp(q);
+    if (!hit) return false;
+    print(hit.text);
+    print(`From: ${hit.from}. Best of ${notes.out.length} notes, matched on ${hit.hit.join(', ')}.`, 'dim');
+    return true;
+  }
 
   const COMMANDS = {
     help: { about: 'list the commands', run: () => Object.entries(COMMANDS).forEach(([k, c]) => { if (c.about) print(`${k.padEnd(10)}${c.about}`); }) },
-    about: { about: 'who I am', run: () => print('Ayush, from Haldwani. Intern at L&T, previously SDE at Infotech. I build full-stack products and AI agents.') },
+    about: { about: 'who I am', run: () => print('Ayush, from Haldwani. B.Tech CSE (AI & ML) student and intern at L&T, previously SDE at Infotech. I build AI systems and full-stack products.') },
     projects: { about: 'things you can open', run: () => { PROJECTS.forEach((p, i) => print(`${i + 1}  ${p[0]}: ${p[1]}`, '', p[2])); print('Type "open 1" or click a name.', 'dim'); } },
     open: { run: (arg) => {
       const p = PROJECTS[Number(arg) - 1] || (arg && PROJECTS.find((q) => q[0].toLowerCase().includes(arg)));
-      if (!p) return print('Open which one? Try "open 1", up to 6.');
+      if (!p) return print(`Open which one? Try "open 1", up to ${PROJECTS.length}.`);
       print(`Opening ${p[0]}`, '', p[2]);
       window.open(p[2], '_blank', 'noopener');
     } },
     wins: { about: 'hackathons and prizes', run: () => { WINS.forEach((w) => print(w)); print('Type "hall" for the photos.', 'dim'); } },
     hall: { run: () => leave(() => goTo('#wins')) },
-    skills: { about: 'what I work with', run: () => print('React, Next.js, Node, TypeScript, React Native, GenAI and agents, Solidity, GraphQL, Figma, CI/CD.') },
+    skills: { about: 'what I work with', run: () => print('Python, RAG and embeddings, CNNs, agents, web scraping, React, Next.js, Node, TypeScript, React Native, Solidity, GraphQL, Figma, CI/CD.') },
     github: { about: 'my latest repos, live', run: async () => {
       const wait = print('Asking GitHub...', 'dim');
       try {
@@ -337,10 +398,10 @@
       } catch (e) { wait.textContent = 'GitHub did not answer. The profile link still works:'; }
       print('github.com/su7xon', '', GH);
     } },
-    room: { about: 'web, app, uiux, graphic or photo', run: (arg) => {
-      const key = { web: 'web', app: 'app', ui: 'uiux', uiux: 'uiux', 'ui/ux': 'uiux', graphic: 'graphic', photo: 'photo' }[arg];
-      if (!key) return print('Which room? Try "room web", or app, uiux, graphic, photo.');
-      leave(() => openRoom(key));
+    room: { about: 'ai, web, app, uiux, graphic or photo', run: (arg) => {
+      const key = { ai: 'ai', ml: 'ai', 'ai/ml': 'ai', web: 'web', app: 'app', ui: 'uiux', uiux: 'uiux', 'ui/ux': 'uiux', graphic: 'graphic', photo: 'photo' }[arg];
+      if (!key) return print('Which room? Try "room ai", or web, app, uiux, graphic, photo.');
+      leave(() => openRoom(key), true);
     } },
     town: { about: 'walk around Ayush का Nagar', run: () => leave(() => window.PORTFOLIO.town.enter()) },
     play: { run: () => COMMANDS.town.run() },
@@ -366,8 +427,7 @@
     [/game|town|nagar|play/, 'town'],
     [/dark|torch|night/, 'torch'],
     [/light/, 'lights'],
-    [/who|about|ayush|where|from|hello|^hi\b|^hey/, 'about'],
-    [/what|how|\?/, 'help']
+    [/where.*from|who (are|is) (you|he|she|this|ayush)|about (you|ayush)|^ayush|hello|^hi\b|^hey/, 'about'],
   ];
 
   function run(raw) {
@@ -379,18 +439,25 @@
     const [name, ...rest] = line.toLowerCase().split(/\s+/);
     const arg = rest.join(' ');
     if (Object.hasOwn(COMMANDS, name)) return COMMANDS[name].run(arg);
-    const hit = ASK.find(([re]) => re.test(line.toLowerCase()));
+    const low = line.toLowerCase();
+    const direct = ASK.slice(0, 2).find(([re]) => re.test(low));   // contact and hiring go straight there
+    if (direct) return COMMANDS[direct[1]].run('');
+    const broad = words(low).every((w) => BROAD.has(w)) && ASK.find(([re]) => re.test(low));
+    if (broad) return COMMANDS[broad[1]].run('');               // "what have you won?" wants the whole list
+    if (answer(low)) return;
+    const hit = ASK.find(([re]) => re.test(low));
     if (hit) return COMMANDS[hit[1]].run('');
-    print(`I don't have an answer for that. Type "help" to see what I know.`);
+    print(`That isn't in my notes, so I won't guess. Type "help" to see what I know.`);
   }
 
   function openTerm() {
     if (!term.hidden) return;
     opener = document.activeElement;
     term.hidden = false;
+    hadScroll = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     if (!log.childElementCount) {
-      print("Hi, I'm the scripted version of Ayush. Ask me something, or pick a command below.");
+      print("Hi, I'm a small search over everything on this site. Ask a question and I answer only from what is written here, or pick one below.");
     }
     input.focus();
     if (!still) $('.term__box').animate([{ opacity: 0, transform: 'translateY(40px) scale(0.97)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(0.22,1,0.36,1)' });
@@ -398,13 +465,14 @@
   function closeTerm(after) {
     if (term.hidden) return;
     term.hidden = true;
-    document.body.style.overflow = '';
+    document.body.style.overflow = hadScroll;
     if (after) after();
     else if (opener) opener.focus({ preventScroll: true });
   }
 
   $('#termForm').addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; run(v); });
   $('#termChips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) run(b.textContent); });
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-ask-demo]')) openTerm(); });
   $$('[data-open-term]').forEach((b) => b.addEventListener('click', openTerm));
   $$('[data-close-term]').forEach((b) => b.addEventListener('click', () => closeTerm()));
   input.addEventListener('keydown', (e) => {

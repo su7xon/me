@@ -123,5 +123,6 @@ html:has(.in-town) { scrollbar-gutter: auto; } /* the town uses the full width *
 }
 
 /* The header has one more link now: on small laptops the clock makes room so the links stay on one line */
-@media (min-width: 1025px) and (max-width: 1149px) { .hdr__clock { display: none; } }
+@media (min-width: 821px) { .hdr__clock .sep, .hdr__clock #date { display: none; } }
+@media (min-width: 821px) and (max-width: 1249px) { .hdr__clock { display: none; } }
 @media (max-width: 720px) { .nagar__gate::after { background: linear-gradient(0deg, rgba(34, 20, 36, 0.92) 30%, rgba(34, 20, 36, 0) 72%); } }

@@ -30,7 +30,7 @@
     </div>
     <div class="town__hello" id="townHello">
       <p class="town__title">Seven cups are lost in this town. Can you find them all?</p>
-      <p>${touch ? 'Drag on the left to walk, drag on the right to look around. The yellow taxi is yours to drive. Knock on a house door to step inside.' : '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk, <kbd>Shift</kbd> to run, <kbd>Space</kbd> to jump, drag to look around, <kbd>E</kbd> at a house door steps inside. The yellow taxi is yours to drive.'}</p>
+      <p>${touch ? 'Drag on the left to walk, drag on the right to look around. The yellow taxi is yours to drive. Walk into the shops, the AI Lab, the lake cafe and three of the houses.' : '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk, <kbd>Shift</kbd> to run, <kbd>Space</kbd> to jump, drag to look around, <kbd>E</kbd> at a door takes you inside: the shops, the AI Lab, the lake cafe, three houses. The yellow taxi is yours to drive.'}</p>
     </div>
     <button type="button" class="town__use" id="townUse" hidden><kbd>E</kbd><span></span></button>
     <div class="town__stick" aria-hidden="true"><i></i></div>
@@ -60,10 +60,12 @@
   async function build() {
     await Promise.all([window.THREE || script('town/three.min.js'), window.TOWN_PICS || pictures(), document.fonts ? Promise.all([document.fonts.load('800 40px "Baloo 2"', 'Ayush का Nagar'), document.fonts.load('700 40px Onest')]).catch(() => {}) : 0]);
     progress(0.55, 'Putting up the shops');
+    if (!window.TOWN_ROOMS) await script('town/rooms.js');
     if (!window.TOWN_GAME) await script('town/game.js');
     await breathe();
     const g = window.TOWN_GAME({
       canvas, exit, mode, toast,
+      fade(fn) { el.classList.add('is-moving'); setTimeout(() => { fn(); requestAnimationFrame(() => el.classList.remove('is-moving')); }, 230); },
       card: openCard,
       near(p) { useBtn.hidden = !p; if (p) { hello.classList.remove('on'); $('span', useBtn).textContent = `${p[0]} ${p[1]}`; } },
       dot(x, z, a) { dot = [x, z, a]; },
@@ -93,6 +95,7 @@
       load.hidden = false; load.classList.remove('is-done', 'is-stuck'); progress(0.12, 'Laying the roads');
       await breathe();
       try { game = await (loading = loading || build()); } catch (e) {
+        console.error('Town failed to build:', e);
         loading = null;
         load.classList.add('is-stuck');
         $('p + span', load).textContent = 'The town could not open on this device. Everything in it is also on the page.';
@@ -181,7 +184,7 @@
     $('.town__paper', map).innerHTML = `<img src="${mapPic}" alt="" />
       ${game.cups().filter((c) => !c.got).map((c) => `<i class="town__cup" style="left:${pct(c.x)}%;top:${pct(c.z)}%"></i>`).join('')}
       <i class="town__me" style="left:${pct(dot[0])}%;top:${pct(dot[1])}%;rotate:${(Math.PI - dot[2]).toFixed(2)}rad"></i>
-      ${game.stops.map(([n, x, z, , at], i) => `<button type="button" data-stop="${i}" style="left:${pct(x)}%;top:${pct(at ?? z)}%">${n}</button>`).join('')}`;
+      ${game.stops.map(([n, x, z, , at, side], i) => `<button type="button" data-stop="${i}" style="left:${pct(side ?? x)}%;top:${pct(at ?? z)}%">${n}</button>`).join('')}`;
     map.hidden = false;
     $('#townMapClose').focus({ preventScroll: true });
   }

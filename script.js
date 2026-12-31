@@ -25,6 +25,18 @@
      ------------------------------------------------------------------------ */
   const DOOR_CAPABILITIES = [
     {
+      room: 'ai',
+      title: 'AI & Machine Learning',
+      tag: 'DATA IN, ANSWERS OUT',
+      items: [
+        'RAG that answers only from your documents',
+        'Knowledge graphs built from live news',
+        'CNN models that read photos',
+        'Python scrapers and data pipelines',
+        'Agents that collect, check and pass on data'
+      ]
+    },
+    {
       room: 'web',
       title: 'Web & Full Stack',
       tag: 'FAST, CLEAN, SHIPPED',
@@ -75,10 +87,70 @@
   ];
 
   const ROOM_CONTENT = {
+    ai: {
+      kicker: 'ROOM 01 · AI & MACHINE LEARNING',
+      title: 'AI & Machine Learning',
+      subtitle: 'Four systems I built: one answers from documents, one follows world news, one reads sand and one finds tenders.',
+      type: 'stack-mon',
+      cue: 'SCROLL TO EXPLORE',
+      projects: [
+        {
+          icon: 'RA',
+          iconBg: '#1d5c63',
+          cat: 'RAG · L&T INTERNSHIP',
+          name: 'Company Knowledge RAG',
+          short: 'Answers only from company documents',
+          desc: 'Ask a question and the answer comes only from the company\'s own documents. For privacy, nothing from outside is mixed in.',
+          how: ['Documents are cut into small chunks', 'Each chunk is embedded and stored', 'A question pulls the closest chunks', 'The model answers from those chunks alone'],
+          tags: ['RAG', 'Embeddings', 'Vector search', 'LLM'],
+          art: 'screen-rag',
+          wall: '#1d5c63',
+          ask: 'Try a small version'
+        },
+        {
+          icon: 'IN',
+          iconBg: '#22304a',
+          cat: 'KNOWLEDGE GRAPH · WORLD NEWS',
+          name: 'INDRA',
+          short: 'World news ontology on a clickable globe',
+          desc: 'An ontology of world events. Click a country on the globe for its news, then ask what one event could do to others. It linked fighting abroad to an LPG shortage in India.',
+          how: ['Scripts and agents collect news and video', 'Items are checked and sorted', 'Countries, resources and conflicts are linked', 'Risk spreads along those links'],
+          tags: ['Ontology', 'Agents', 'RAG', 'Markov model', 'D3'],
+          art: 'screen-indra',
+          wall: '#22304a',
+          url: 'https://github.com/su7xon/engine'
+        },
+        {
+          icon: 'SG',
+          iconBg: '#a4702c',
+          cat: 'COMPUTER VISION · CNN',
+          name: 'Beach Sand Analyser',
+          short: 'CNN that measures sand grains from a photo',
+          desc: 'Take a photo of beach sand and a CNN looks at it grain by grain, then reports size, mass, moisture, density and overall quality.',
+          how: ['A photo of the sand goes in', 'CNN layers pick out edges, then shapes', 'Each grain is separated and measured', 'The readings become a quality result'],
+          tags: ['CNN', 'Computer vision', 'Image analysis'],
+          art: 'screen-sand',
+          wall: '#a4702c'
+        },
+        {
+          icon: 'TF',
+          iconBg: '#5a4a8a',
+          cat: 'PYTHON · WEB SCRAPING',
+          name: 'Tender Fetcher',
+          short: 'Collects government tenders in one list',
+          desc: 'A Python scraper that brings government tenders into one searchable list, with the department, category, value, closing date and days left.',
+          how: ['Python reads GeM, CPPP and state portals', 'Dates, titles and values are cleaned', 'Each tender is sorted by category', 'New ones land in a dashboard, with CSV export'],
+          tags: ['Python', 'BeautifulSoup', 'Express', 'SQLite', 'React'],
+          art: 'screen-tender',
+          wall: '#5a4a8a',
+          url: 'https://github.com/su7xon/tender-fetcher'
+        }
+      ]
+    },
     web: {
-      kicker: 'ROOM 01 · WEB & FULL STACK',
+      kicker: 'ROOM 02 · WEB & FULL STACK',
       title: 'Web Development',
-      subtitle: 'Eight live sites and three AI tools. Open any of them.',
+      subtitle: 'Eight live sites and two AI tools. Open any of them.',
       type: 'stack-mon',
       cue: 'SCROLL TO EXPLORE',
       projects: [
@@ -179,17 +251,6 @@
           url: 'https://scaleoflife.netlify.app/'
         },
         {
-          icon: 'IN',
-          iconBg: '#22304a',
-          cat: 'AI · KNOWLEDGE GRAPH',
-          name: 'INDRA',
-          short: 'Knowledge graph built from live news feeds',
-          desc: 'Reads live news feeds and links countries, technologies and conflicts into one graph. Ask a question and the related nodes light up.',
-          tags: ['React', 'Express', 'D3', 'Gemini', 'RAG'],
-          art: 'indra',
-          url: 'https://github.com/su7xon/engine'
-        },
-        {
           icon: 'VA',
           iconBg: '#66705d',
           cat: 'AI · EDUCATION',
@@ -203,10 +264,10 @@
         {
           icon: 'CB',
           iconBg: '#a4552c',
-          cat: 'AI · COMPUTER VISION',
+          cat: 'AI · PROTOTYPE',
           name: 'Cattle Breed Predictor',
-          short: 'Identifies Indian cattle breeds from a photo',
-          desc: 'Upload a photo of a cow or buffalo and get the three most likely breeds with confidence scores, plus a chat assistant for questions.',
+          short: 'Prototype for telling Indian cattle breeds apart',
+          desc: 'A prototype for Indian cattle and buffalo: upload a photo, chat with a Gemini assistant about the breed, and browse breed profiles.',
           tags: ['React', 'TypeScript', 'Gemini'],
           art: 'cattle',
           url: 'https://github.com/su7xon/cattle-detecter-sih'
@@ -214,7 +275,7 @@
       ]
     },
     app: {
-      kicker: 'ROOM 02 · APP DEVELOPMENT',
+      kicker: 'ROOM 03 · APP DEVELOPMENT',
       title: 'App Development',
       subtitle: 'Hackathon-winning mobile experiences, AI copilots, and crisp everyday utilities.',
       type: 'stack-phone',
@@ -273,7 +334,7 @@
       ]
     },
     uiux: {
-      kicker: 'ROOM 03 · UI/UX DESIGN',
+      kicker: 'ROOM 04 · UI/UX DESIGN',
       title: 'UI/UX Design',
       subtitle: 'Interfaces and product systems designed to make complex AI, Web3, and dev tools feel effortless.',
       type: 'stack-mon',
@@ -312,7 +373,7 @@
       ]
     },
     graphic: {
-      kicker: 'ROOM 04 · GRAPHIC DESIGN & DECKS',
+      kicker: 'ROOM 05 · GRAPHIC DESIGN & DECKS',
       title: 'Graphic Design',
       subtitle: 'Posters, winning moments and launch kits, pinned across 5 clotheslines. Scroll to walk the line.',
       type: 'worlds',
@@ -400,7 +461,7 @@
       ]
     },
     photo: {
-      kicker: 'ROOM 05 · PHOTOGRAPHY',
+      kicker: 'ROOM 06 · PHOTOGRAPHY',
       title: 'Photography',
       subtitle: 'Frames from Haldwani, Uttarakhand & late-night builds. Drag anywhere to look around.',
       type: 'spatial',
@@ -742,11 +803,11 @@
     if (!cal || !roleBase || !roleLeaf || !leaf) return;
 
     const roles = [
-      'Full Stack Developer',
+      'AI & ML Developer',
       'GenAI & Agent Builder',
-      'Blockchain Developer',
+      'Full Stack Developer',
       'Automation Engineer',
-      'Open Source Contributor'
+      'Blockchain Developer'
     ];
     let idx = 0;
     let animating = false;
@@ -1287,11 +1348,13 @@
                 </div>
               </div>
               <p class="stack-card__desc">${p.desc}</p>
+              ${p.how ? `<ol class="proj-how" aria-label="How it works">${p.how.map((h) => `<li>${h}</li>`).join('')}</ol>` : ''}
               <div class="stack-card__tags">
                 ${p.tags.map((t) => `<span class="proj-tag mono">${t}</span>`).join('')}
               </div>
               <div class="stack-card__foot">
                 ${p.url ? `<a class="proj-link" href="${p.url}" target="_blank" rel="noopener">${p.live ? 'Visit the live site' : 'See the code'}</a>` : ''}
+                ${p.ask ? `<button class="proj-link" type="button" data-ask-demo>${p.ask}</button>` : ''}
               </div>
             </div>
             <div class="stage ${isPhone ? 'stage--phone' : 'stage--mon'}${p.wall ? ' stage--wall' : ''}"${p.wall ? ` style="--wall:${p.wall}"` : ''}>
@@ -1726,7 +1789,7 @@
 
     document.addEventListener('keydown', (e) => {
       const lb = document.getElementById('roomLightbox');
-      if (e.key === 'Escape' && !overlay.hidden && (!lb || lb.hidden)) closeRoom();
+      if (e.key === 'Escape' && !overlay.hidden && (!lb || lb.hidden) && document.getElementById('term').hidden) closeRoom();
     });
 
     return openRoom;

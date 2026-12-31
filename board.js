@@ -20,6 +20,19 @@
   const range = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
 
   const ART = {
+    rag: svg(360, '#1d5c63', `
+      ${range(3, (i) => `<g class="a-fan" style="--i:${i}"><rect x="${34 + i * 16}" y="${34 + i * 14}" width="112" height="142" rx="8" fill="${['#a9d6cf', '#d4ece6', '#fbf8f3'][i]}"/></g>`)}
+      ${range(5, (i) => `<rect x="80" y="${84 + i * 21}" width="${[82, 64, 78, 52, 70][i]}" height="${i === 2 ? 13 : 7}" rx="3.500" fill="${i === 2 ? '#ffc94d' : '#b9cbc7'}"/>`)}
+      <path class="a-flow" d="M162 132 C222 132 226 164 226 206" fill="none" stroke="#ffc94d" stroke-width="3"/>
+      <path d="M52 218 h200 a16 16 0 0 1 16 16 v36 a16 16 0 0 1 -16 16 H96 l-22 20 v-20 H52 a16 16 0 0 1 -16 -16 v-36 a16 16 0 0 1 16 -16z" fill="#fbf8f3"/><rect x="56" y="238" width="180" height="9" rx="4.500" fill="#1a1818"/><rect x="56" y="258" width="120" height="9" rx="4.500" fill="#ffc94d"/>
+      <text x="24" y="340" font-size="21" font-weight="700" letter-spacing="-.5" fill="#fbf8f3">Straight from the source</text>`),
+    sand: svg(330, '#e2bd83', `
+      ${range(42, (i) => { const x = 22 + (i % 7) * 43 + ((i * 17) % 13), y = 24 + Math.floor(i / 7) * 42 + ((i * 11) % 12), r = 11 + ((i * 7) % 9); return `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.76}" transform="rotate(${(i * 41) % 180} ${x} ${y})" fill="${['#c08a48', '#f1dab0', '#a4702c', '#d9a768', '#8a5a2a'][(i * 3) % 5]}"/>`; })}
+      <g class="a-bob" style="--i:0"><circle cx="172" cy="138" r="66" fill="#fff6e2"/><path d="M130 142 l18 -38 40 -8 28 30 -10 40 -46 14z" fill="#c08a48"/><path d="M130 142 l44 -8 14 -38 M174 134 l32 32 M174 134 l-14 46" stroke="#8a5a2a" stroke-width="3" fill="none"/><circle cx="172" cy="138" r="66" fill="none" stroke="#1a1818" stroke-width="9"/><path d="M125 185 L78 232" stroke="#1a1818" stroke-width="17" stroke-linecap="round"/></g>
+      <rect y="278" width="300" height="52" fill="#1a1818"/><text x="22" y="311" font-size="20" font-weight="700" fill="#f1dab0">One grain at a time</text>`),
+    tender: svg(300, '#cfc4ee', `
+      ${range(4, (i) => `<g class="a-cell" style="--i:${i * 5}"><rect x="24" y="${24 + i * 55}" width="252" height="46" rx="10" fill="#fff"/><circle cx="48" cy="${47 + i * 55}" r="11" fill="${['#f2672a', '#2f8f6b', '#e0a81f', '#5a4a8a'][i]}"/><rect x="70" y="${36 + i * 55}" width="${[104, 84, 112, 92][i]}" height="8" rx="4" fill="#1a1818"/><rect x="70" y="${51 + i * 55}" width="${[62, 74, 48, 66][i]}" height="6" rx="3" fill="#b9b1cc"/><rect x="212" y="${37 + i * 55}" width="50" height="20" rx="10" fill="${i ? '#e8e2f7' : '#ffc94d'}"/></g>`)}
+      <text x="24" y="274" font-size="20" font-weight="700" letter-spacing="-.5" fill="#2b2050">Every tender, one list</text>`),
     indra: svg(380, '#22304a', `
       <g fill="none" stroke="#4a6293" stroke-width="1.5"><circle cx="150" cy="180" r="112"/><ellipse cx="150" cy="180" rx="50" ry="112"/><path d="M38 180H262M54 122H246M54 238H246"/></g>
       <g class="a-flow" fill="none" stroke="#f2a27f" stroke-width="2"><path d="M96 112L186 146L226 226L130 254L82 196L186 146"/><path d="M96 112L82 196M130 254L186 146"/></g>
@@ -108,8 +121,9 @@
 
   /* id, room, index inside that room, height ÷ width, artwork */
   const PINS = [
-    { id: 'indra', room: 'web', i: 8, r: 1.27 },
+    { id: 'indra', room: 'ai', i: 1, r: 1.27 },
     { id: 'me', r: 1.36, name: 'The person behind the pins', label: 'Ayush', action: 'card' },
+    { id: 'rag', room: 'ai', i: 0, r: 1.2 },
     { id: 'pizza', room: 'web', i: 1, r: 0.78 },
     { id: 'doorway', room: 'app', i: 0, r: 1.43 },
     { id: 'roven', room: 'web', i: 3, r: 0.7 },
@@ -117,11 +131,13 @@
     { id: 'p-connect', room: 'graphic', r: 1.227, img: 'images/posters/open-to-connect.webp', name: 'Open to Connect', label: 'Graphic Design', desc: 'A clipboard on a picnic cloth, a lot of pasta and one very hungry cat.', tags: ['Poster', 'LinkedIn'] },
     { id: 'github-trophy', room: 'wins', r: 1.285, img: 'images/wins/github-trophy.webp', name: 'The GitHub cup', label: 'Winner', desc: 'A very large trophy, a pair of sunglasses and one happy winner.', tags: ['Hackathon'] },
     { id: 'monks', room: 'web', i: 4, r: 0.7 },
-    { id: 'veda', room: 'web', i: 9, r: 1.2 },
+    { id: 'veda', room: 'web', i: 8, r: 1.2 },
+    { id: 'sand', room: 'ai', i: 2, r: 1.1 },
     { id: 'civic', room: 'app', i: 1, r: 1.43 },
     { id: 'p-blue', room: 'graphic', r: 1.247, img: 'images/posters/blue-locker.webp', name: 'The blue locker', label: 'Graphic Design', desc: 'A locker door full of stickers, doodles and real hackathon photos.', tags: ['Collage', 'Photos'] },
     { id: 'mauli', room: 'web', i: 0, r: 0.78 },
-    { id: 'cattle', room: 'web', i: 10, r: 1 },
+    { id: 'cattle', room: 'web', i: 9, r: 1 },
+    { id: 'tender', room: 'ai', i: 3, r: 1 },
     { id: 'sgu-team', room: 'wins', r: 0.76, img: 'images/wins/sgu-team.webp', name: 'SGU Hack X 1.0', label: 'Won', desc: 'A 36-hour national hackathon at SDGI Global University in October 2026. Team Buzz Bizz took home ₹11,000.', tags: ['36 hours','Team Buzz Bizz'] },
     { id: 'scale', room: 'web', i: 7, r: 1.1 },
     { id: 'designer', room: 'web', i: 5, r: 0.7 },
@@ -568,9 +584,9 @@
     const orbit = $('#orbit');
     /* Rings turn together, half a step apart, so labels never collide */
     const rings = [
-      { rad: 0.2, start: Math.PI / 4, items: ['React', 'Node'] },
-      { rad: 0.305, start: 0, items: ['GenAI', 'React Native', 'Agents', 'Next.js'] },
-      { rad: 0.41, start: Math.PI / 4, items: ['Solidity', 'GraphQL', 'Figma', 'CI/CD'] }
+      { rad: 0.2, start: Math.PI / 4, items: ['Python', 'React'] },
+      { rad: 0.305, start: 0, items: ['RAG', 'React Native', 'Agents', 'CNN'] },
+      { rad: 0.41, start: Math.PI / 4, items: ['Solidity', 'Next.js', 'Figma', 'Node'] }
     ];
     const nodes = [];
     rings.forEach((ring) => {

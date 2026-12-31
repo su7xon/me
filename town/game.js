@@ -45,6 +45,8 @@ window.TOWN_GAME = function (ui) {
     { w: 5.4, p: [[-10, 0], [-57, 0]] },
     { w: 5.4, p: [[10, 0], [57, 0]] },
     { w: 5.4, p: [[0, -10], [0, -33]] },
+    { w: 2.6, p: [[-54, -2], [-54, -18.6]] },
+    { w: 2.6, p: [[2, 30.5], [6, 30.5]] },
     { w: 2.6, p: [[2, 38], [14, 38]] },
     { w: 2.6, p: [[-2, 31], [-9, 31]] },
     { w: 2.6, p: [[2, -21], [44, -21]] },
@@ -214,6 +216,7 @@ window.TOWN_GAME = function (ui) {
   const town = new Kit(), pics = new Flats(), signs = new Flats();
   const walls = [];   // things you cannot walk through: { x, z, w, d, h } or { x, z, r, h }
   const places = [];  // things you can open
+  const doors = [];   // the ways into shops, lab and cafe; the rooms behind them are in rooms.js
   const homes = [];   // every house, with its doorstep: townsfolk walk home to these at night
   const lamps = [];   // pools of light at night
   const block = (x, z, w, d, h = 4) => walls.push({ x, z, w: w / 2, d: d / 2, h });
@@ -301,7 +304,9 @@ window.TOWN_GAME = function (ui) {
     post(x, z, 0.2, 3);
     lamps.push([x, z, 4.6]);
   }
+  const leafy = []; // tree crowns, so the camera can step in front of them
   function pine(x, z, k) {
+    leafy.push({ x, z, r: 1.25 * k, lo: 0.8 * k, hi: 4.6 * k });
     town.at(x, land(x, z) - 0.1, z, rnd() * 3, () => {
       const c = ['#2f7d5b', '#3a8a5c', '#28704f'][floor(rnd() * 3)];
       town.tube('#7a5040', 0, 0, 0, 0.17 * k, 0.9 * k, { seg: 6, line: false });
@@ -311,6 +316,7 @@ window.TOWN_GAME = function (ui) {
     });
   }
   function buransh(x, z, k) { // rhododendron, the red-flowering tree of these hills
+    leafy.push({ x, z, r: 1.15 * k, lo: 1.1 * k, hi: 3.4 * k });
     town.at(x, land(x, z) - 0.1, z, rnd() * 3, () => {
       const c = rnd() < 0.45 ? '#e8543f' : '#6fae4d';
       town.tube('#7a5040', 0, 0, 0, 0.16 * k, 1.6 * k, { seg: 6 });
@@ -341,6 +347,10 @@ window.TOWN_GAME = function (ui) {
       windows(-w * 0.31, 1.3, d / 2, 1, 1); windows(w * 0.31, 1.3, d / 2, 1, 1);
       if (tall > 4) windows(0, 3.4, d / 2, 3, w * 0.31);
       town.box('#a4552c', w * 0.28, tall + 0.9, -0.6, 0.6, 1.6, 0.6);
+      if ([0, 5, 8].includes(homes.length)) { // the three homes you can step into say so on the wall
+        town.box('#24324e', w * 0.31, 0.45, d / 2 + 0.12, 2.3, 0.6, 0.1);
+        sign('ANDAR GHAR HAI · E DABAO', w * 0.31, 0.75, d / 2 + 0.2, 0, 2.2, 0.5, '#24324e', '#ffd84d');
+      }
     });
     const side = abs(sin(ry)) > 0.7;
     block(x, z, side ? d + 0.5 : w + 0.5, side ? w + 0.5 : d + 0.5, tall + 2);
@@ -373,7 +383,7 @@ window.TOWN_GAME = function (ui) {
     town.box('#22304a', 0, 4.8, 0, 9.2, 1.7, 0.5);
     town.gable('#a4552c', 0, 6.5, 0, 10.4, 1.1, 1.5);
     sign('Ayush का Nagar', 0, 5.86, 0.27, 0, 7.4, 0.95, '#22304a', '#ffd84d', { font: '800 {}px "Baloo 2", sans-serif', fill: 0.86 });
-    sign('Population 35', 0, 5.14, 0.27, 0, 7.4, 0.48, '#22304a', '#f4f0eb', { fill: 0.62 });
+    sign('Population 102', 0, 5.14, 0.27, 0, 7.4, 0.48, '#22304a', '#f4f0eb', { fill: 0.62 });
     sign('Come back soon', 0, 5.65, -0.27, PI, 7.4, 1.1, '#22304a', '#ffd84d');
   });
   block(-4.4, 43, 1.7, 1.7); block(4.4, 43, 1.7, 1.7);
@@ -410,6 +420,9 @@ window.TOWN_GAME = function (ui) {
       pic(`web${p.i}`, 0, 4.34, 2.9, 0, 5, 2.96);
       awning(0, 2.62, 2.75, 7.2, trim, '#fff4e2');
       town.box('#7d4a3a', 2.3, 0.25, 2.8, 1.2, 1.95, 0.12); town.box('#fff', 2.3, 1.1, 2.85, 0.7, 0.8, 0.1, { lit: true });
+      town.box('#33202f', 1.25, 2.26, 4.24, 0.07, 0.75, 0.07, { line: false }); town.box('#33202f', 3.35, 2.26, 4.24, 0.07, 0.75, 0.07, { line: false });
+      town.box(trim, 2.3, 1.64, 4.26, 2.85, 0.62, 0.1);
+      sign('ANDAR DEMO ROOM HAI · E', 2.3, 1.95, 4.34, 0, 2.75, 0.54, trim, '#fff');
       town.box('#fff', -1, 0.75, 2.8, 4, 1.4, 0.1, { lit: true });
       for (const w of [-3.05, -1, 1.05]) town.box(trim, w, 0.7, 2.86, 0.12, 1.5, 0.08, { line: false });
       town.box(trim, -1, 0.55, 2.95, 4.3, 0.2, 0.4);
@@ -419,7 +432,9 @@ window.TOWN_GAME = function (ui) {
     });
     block(x, north ? -8.9 : 8.9, 7.8, 6, tall + 2);
     post(x, north ? -3.7 : 3.7, 0.45, 1);
-    place(x, north ? -4.3 : 4.3, 3.6, 'Open', p.name, () => projectCard(p));
+    const s = north ? 1 : -1;
+    place(x - 2.1 * s, -3.1 * s, 1.5, 'Open', `${p.name}, the real site`, () => projectCard(p));
+    doors.push({ kind: 'shop', p, x: x + 2.1 * s, z: -4.7 * s, home: { stepX: x + 2.3 * s, stepZ: -4.6 * s, ry: north ? 0 : PI } });
   });
   [-14.4, -23.6, -32.8, -42].forEach((x, i) => {
     lamp(x, -3.9); lamp(x, 3.9);
@@ -434,15 +449,22 @@ window.TOWN_GAME = function (ui) {
     town.ball('#dfe9ee', -5.4, 6.8, -0.4, 2.2, { fine: true }); town.box('#f2672a', -5.4, 7.6, 1.4, 0.5, 1.6, 0.6, { rx: -0.6 });
     town.tube('#dfe9ee', 5.4, 6.8, 0, 0.1, 2.6, { seg: 6 }); town.cone('#fff4e2', 5.4, 9, 0.4, 1.1, 0.7, { rx: 1.9 });
     sign('AI Lab', 0, 7.5, 0.1, 0, 5, 1.2, '#f2672a', '#1a1818'); town.box('#f2672a', 0, 6.8, 0, 5.3, 1.4, 0.14);
-    web.filter((p) => !p.live).slice(0, 3).forEach((p, i) => {
+    PF.rooms.ai.projects.slice(0, 3).forEach((p, i) => {
       const x = (i - 1) * 5.7;
       town.box('#33202f', x, 2, 3.02, 5.1, 3.1, 0.12);
-      pic(`web${p.i}`, x, 3.55, 3.1, 0, 4.8, 2.84);
+      pic(`ai${i}`, x, 3.55, 3.1, 0, 4.8, 2.84);
+      if (i === 1) { // the way in, under the middle screen
+        town.box('#f2672a', 0, 0.3, 3.05, 3.2, 1.7, 0.2); town.box('#fff', 0, 0.3, 3.12, 2.6, 1.55, 0.14, { lit: true }); town.box('#24324e', 0, 0.3, 3.2, 0.08, 1.55, 0.06, { line: false });
+        town.box('#24324e', 0, 0.95, 3.16, 3.3, 1.1, 0.08);
+        sign('MISSION CONTROL ANDAR HAI · E', 0, 1.5, 3.24, 0, 3.2, 0.85, '#24324e', '#ffd84d');
+        return;
+      }
       sign(p.name, x, 1.45, 3.08, 0, 4.6, 0.72, '#fff4e2', '#24324e');
-      place(-55.6, -x, 2.7, 'Open', p.name, () => projectCard(p));
+      place(-55.6, -x, 2.3, 'Open', p.name, () => projectCard(p, 'ai'));
     });
   });
   block(-61, 0, 7, 19, 7);
+  doors.push({ kind: 'lab', x: -55.9, z: 0, home: { stepX: -55.4, stepZ: 0, ry: PI / 2 } });
 
   /* --- app park: phones as tall as houses --- */
   PF.rooms.app.projects.slice(0, 5).forEach((p, i) => {
@@ -594,6 +616,9 @@ window.TOWN_GAME = function (ui) {
   });
   post(10.6, 21.4, 0.3, 3);
 
+  window.TOWN_ROOMS.outside({ town, sign, block, post, lamp, RING, CYL }); // rocket pad and lake cafe
+  doors.push({ kind: 'cafe', x: 5.6, z: 30.5, home: { stepX: 4.9, stepZ: 30.5, ry: -PI / 2 } });
+
   /* --- homes, trees, flowers --- */
   house(-28, 21, 0, '#ffe2b8', '#4f6d8f', 3.2); house(-39, 22, 0, '#d5e6c4', '#a4552c', 5.2); house(-50, 21, 0.0, '#f6cbb7', '#56606e', 3.4);
   house(-27, 44, PI, '#cfe0ee', '#a4552c', 5.2); house(-40, 38, PI / 2, '#ffe2b8', '#7a4436', 3.4);
@@ -627,7 +652,8 @@ window.TOWN_GAME = function (ui) {
     far.cone('#8fa9c9', x, -6, z, 40, h, { seg: 6, line: false, ry: i });
     far.cone('#ffffff', x, -6 + h * 0.62, z, 40 * 0.385, h * 0.385, { seg: 6, line: false, ry: i });
   }
-  scene.add(far.build(false));
+  const farMesh = far.build(false);
+  scene.add(farMesh);
   const clouds = model((k) => {
     for (let i = 0; i < 11; i++) {
       const a = (i / 11) * PI * 2, r = 120 + rnd() * 40, y = 46 + rnd() * 24, x = sin(a) * r, z = cos(a) * r, s = 5 + rnd() * 4;
@@ -635,7 +661,8 @@ window.TOWN_GAME = function (ui) {
     }
   });
   scene.add(clouds);
-  scene.add(town.build());
+  const townMesh = town.build();
+  scene.add(townMesh);
 
   /* ------------------------------------------------------------------------
      PICTURES, SKY, WATER, LIGHT
@@ -715,9 +742,11 @@ window.TOWN_GAME = function (ui) {
   const C = (a, b) => [new T.Color(a), new T.Color(b)], tint = new T.Color();
   const hue = { sky: C('#d8efff', '#5b6cb4'), ground: C('#c79a78', '#2c2a52'), sun: C('#fff0d2', '#8fa4ee'), fog: C('#f7dcc0', '#2b2c50'), glow: C('#7fa6b8', '#ffd27a'), flat: C('#ffffff', '#d2cbe0') };
   let nightGoal = document.documentElement.dataset.mode === 'dark' ? 1 : 0;
+  let indoors = () => false;
   function paintLight() {
-    const n = night.value, to = (k, c) => c.lerpColors(hue[k][0], hue[k][1], n);
-    to('sky', hemi.color); to('ground', hemi.groundColor); to('sun', sun.color); to('fog', scene.fog.color); to('glow', glow.color);
+    const real = night.value, n = indoors() ? real * 0.3 : real, to = (k, c) => c.lerpColors(hue[k][0], hue[k][1], n);
+    // rooms keep their lamps on, so night is only a hint in there
+    to('sky', hemi.color); to('ground', hemi.groundColor); to('sun', sun.color); to('fog', scene.fog.color); glow.color.lerpColors(hue.glow[0], hue.glow[1], real); scene.fog.color.lerpColors(hue.fog[0], hue.fog[1], real);
     hemi.intensity = mix(1.75, 2.3, n); sun.intensity = mix(2.6, 1.7, n);
     to('flat', tint); picMesh.material.color.copy(tint); signMesh.material.color.copy(tint);
     pools.material.opacity = n * 0.62; pools.visible = n > 0.02;
@@ -791,6 +820,7 @@ window.TOWN_GAME = function (ui) {
      height. They walk the roads, work, chat, play and argue, and at night
      they go home. Three houses have real interiors behind their doors.
      ------------------------------------------------------------------------ */
+  let rocket = null; // flies beside the AI Lab, see rooms.js
   let inside = null; // the interior the player is standing in, if any
   const pickOf = (arr) => arr[floor(Math.random() * arr.length)];
 
@@ -847,17 +877,44 @@ window.TOWN_GAME = function (ui) {
     n.lastLine = i;
     return n.lines[i];
   }
+  /* Talking: every press goes one step further. A hello that fits the moment, what
+     they have to say, something true about the town, then a tip about a lost cup. */
+  const cupTip = () => {
+    const c = cups.filter((q) => !q.got).sort((a, b) => hypot(a.x - me.x, a.z - me.z) - hypot(b.x - me.x, b.z - me.z))[0];
+    if (!c) return 'Saaton cups mil gaye! Poora town tumhari baat kar raha hai.';
+    const by = STOPS.reduce((a, b) => (hypot(a[1] - c.x, a[2] - c.z) < hypot(b[1] - c.x, b[2] - c.z) ? a : b));
+    return `Suna hai ek cup "${by[0]}" ke aas paas chamak raha hai.`;
+  };
+  const townFact = () => pickOf([
+    `AI Lab mein ${PF.rooms.ai.projects.length} projects hain, zaroor dekhna.`,
+    `Bazaar ki har dukaan asli website hai. ${pickOf(PF.rooms.web.projects).name} dekhi?`,
+    `App park mein ${pickOf(PF.rooms.app.projects).name} laga hai, dekh lo.`,
+    `Hall of wins mein ${wins.length} jeet lagi hain.`,
+    'AI Lab ke andar robot naach raha hai, sach mein!',
+    'Rocket pad pe launch ka button koi bhi daba sakta hai.',
+    'Jheel Cafe ke beech mein ek poora ped ugta hai.',
+    'Kaam ki baat karni ho to chai stall pe postbox hai.'
+  ]);
   function greet(n) {
+    n.talkN = (n.talkN ?? -1) + 1;
+    const step = n.talkN % 5;
+    let line;
+    if (n.goingHome) line = 'Raat ho gayi, ghar pahunchna hai. Kal milte hain!';
+    else if (step === 0) line = n.talkN ? pickOf(['Phir mil gaye hum!', 'Arre, wapas aa gaye?', 'Haan haan, bolo!']) : nightGoal > 0.5 ? 'Itni raat ko? Aao, baat karte hain.' : pickOf(['Namaste! Ayush ke Nagar mein swagat hai.', 'Namaste! Pehli baar aaye ho?', 'Arre, naya chehra! Kaise ho?']);
+    else if (step === 3) line = townFact();
+    else if (step === 4) line = cupTip();
+    else line = pickLine(n);
     n.talkT = 3.4;
-    const line = pickLine(n);
     say(n, line, 3.8);
-    chirp([660, 880], 0.07, 'triangle', 0.04);
+    chirp(n.scale < 0.8 ? [990, 1240] : n.she ? [760, 960] : [520, 680], 0.07, 'triangle', 0.04);
     ui.toast(n.name, line);
   }
 
   function makePerson(cfg = {}) {
     const top = cfg.top || '#f2672a', bottom = cfg.bottom || '#33404f', skin = cfg.skin || '#d39c72';
     const hairC = cfg.hairColor || '#1b1517', capC = cfg.capColor || '#22304a';
+    const knee = cfg.sitting && !cfg.floorSit; // only people who sit on something need knees
+    const shoe = (k, up) => { k.box(cfg.shoes || '#fffaf0', 0, up - 0.84, 0.06, 0.22, 0.17, 0.4); k.box(cfg.accent || '#f2672a', 0, up - 0.84, 0.06, 0.24, 0.05, 0.42, { line: false }); };
     const g = new T.Group(), parts = {};
     const attach = (parent, fn, x, y, z, rx = 0, ry = 0, rz = 0) => {
       const m = model(fn); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); parent.add(m); return m;
@@ -866,7 +923,12 @@ window.TOWN_GAME = function (ui) {
 
     const body = add('body', g, 0.82, 0, (k) => {
       k.put(CYL(0.82, 10), top, 0, 0.36, 0, 0.33, 0.74, 0.23);
-      k.box(cfg.accent || '#fff4e2', 0, 0.38, 0.2, 0.34, 0.12, 0.06, { line: false });
+      const trim = cfg.accent || '#fff4e2';
+      if (cfg.wear === 'apron') { k.box('#fff4e2', 0, -0.3, 0.2, 0.42, 0.86, 0.07); k.box(trim, 0, -0.1, 0.245, 0.24, 0.14, 0.03, { line: false }); }
+      else if (cfg.wear === 'sash') { k.box(trim, 0, 0.08, 0.2, 0.13, 0.66, 0.08, { rz: 0.62, line: false }); k.box(trim, 0, 0.08, -0.2, 0.13, 0.66, 0.08, { rz: -0.62, line: false }); }
+      else if (cfg.wear === 'band') k.box(trim, 0, 0.36, 0, 0.62, 0.13, 0.44, { line: false });
+      else { k.box(trim, 0, 0.06, 0.2, 0.06, 0.62, 0.06, { line: false }); for (const s of [-1, 1]) k.box(trim, s * 0.07, 0.62, 0.17, 0.14, 0.08, 0.1, { rz: s * 0.5, line: false }); } // shirt front and collar
+      if (cfg.pack) { k.box(cfg.pack, 0, 0.12, -0.3, 0.42, 0.52, 0.22); k.box(trim, 0, 0.2, -0.42, 0.28, 0.2, 0.05, { line: false }); }
       k.put(CYL(1, 10), bottom, 0, -0.02, 0, 0.3, 0.16, 0.22);
       if (cfg.dress) k.put(CYL(0.5, 10), cfg.skirt || bottom, 0, -0.08, 0, 0.46, 0.52, 0.46); // flared skirt
     });
@@ -894,7 +956,11 @@ window.TOWN_GAME = function (ui) {
       }
       if (cfg.beard) k.ball(cfg.beardColor || hairC, 0, 0.03, 0.15, 0.18, { wy: 0.9 });
       for (const s of [-1, 1]) { k.ball('#1b1517', s * 0.1, 0.2, 0.25, 0.034, { line: false }); k.box('#1b1517', s * 0.1, 0.28, 0.25, 0.09, 0.025, 0.03, { line: false }); }
-      if (!cfg.beard) k.box('#8f4f3c', 0, 0.085, 0.255, 0.1, 0.022, 0.03, { line: false });
+      if (!cfg.beard) { k.box('#8f4f3c', 0, 0.085, 0.255, 0.1, 0.022, 0.03, { line: false }); for (const s of [-1, 1]) k.box('#8f4f3c', s * 0.062, 0.092, 0.25, 0.045, 0.022, 0.03, { rz: s * 0.7, line: false }); } // a smile
+      if (cfg.stache) for (const s of [-1, 1]) k.box(hairC, s * 0.05, 0.12, 0.265, 0.12, 0.04, 0.04, { rz: s * -0.25, line: false });
+      if (cfg.glasses) { for (const s of [-1, 1]) { k.box('#26202a', s * 0.1, 0.145, 0.262, 0.15, 0.12, 0.02, { line: false }); k.box('#dff1f7', s * 0.1, 0.16, 0.27, 0.115, 0.09, 0.02, { line: false }); k.ball('#1b1517', s * 0.1, 0.2, 0.28, 0.026, { line: false }); } k.box('#26202a', 0, 0.2, 0.27, 0.06, 0.02, 0.02, { line: false }); }
+      if (cfg.she && (cfg.scale || 1) > 0.7) { k.ball('#c8232f', 0, 0.315, 0.245, 0.022, { line: false }); for (const s of [-1, 1]) k.ball('#f7c843', s * 0.265, 0.09, 0.03, 0.035, { line: false }); }
+      if ((cfg.scale || 1) < 0.7) for (const s of [-1, 1]) k.ball('#e88a7a', s * 0.165, 0.115, 0.2, 0.04, { line: false });
     });
     for (const s of [-1, 1]) {
       add(s < 0 ? 'armL' : 'armR', body, 0.68, s * 0.37, (k) => {
@@ -903,10 +969,10 @@ window.TOWN_GAME = function (ui) {
         k.ball(skin, 0, -0.6, 0, 0.09);
       });
       add(s < 0 ? 'legL' : 'legR', g, 0.84, s * 0.15, (k) => {
-        k.tube(cfg.dress ? skin : bottom, 0, -0.66, 0, 0.115, 0.68, { seg: 8 });
-        k.box(cfg.shoes || '#fffaf0', 0, -0.84, 0.06, 0.22, 0.17, 0.4);
-        k.box(cfg.accent || '#f2672a', 0, -0.84, 0.06, 0.24, 0.05, 0.42, { line: false });
+        k.tube(cfg.dress ? skin : bottom, 0, knee ? -0.36 : -0.66, 0, 0.115, knee ? 0.38 : 0.68, { seg: 8 });
+        if (!knee) shoe(k, 0);
       });
+      if (knee) parts[s < 0 ? 'shinL' : 'shinR'] = attach(parts[s < 0 ? 'legL' : 'legR'], (k) => { k.tube(cfg.dress ? skin : bottom, 0, -0.32, 0, 0.11, 0.34, { seg: 8 }); shoe(k, 0.34); }, 0, -0.34, 0);
     }
     /* things people carry */
     if (cfg.prop === 'cup') attach(parts.armR, (k) => k.cup('#fffaf0', 0, 0, 0, 0.24), 0, -0.68, 0.14, 0.3);
@@ -934,7 +1000,8 @@ window.TOWN_GAME = function (ui) {
     [10, 38], [15, 38], [24, 38], [29, 38],             // 26-29 lake road and dock
     [-8.5, 34.5], [-17, 36.5], [-27, 27], [-38, 26.5], [-48, 26.5], // 30-34 chai and the homes row
     [14, -20.5], [26, -20], [36, -19.8],                // 35-37 posters park
-    [29.2, -22], [29.2, -28.5]                          // 38-39 through the gap between the poster boards
+    [29.2, -22], [29.2, -28.5],                         // 38-39 through the gap between the poster boards
+    [-54, -4], [-54, -14], [4.7, 30.5]                // 40-42 rocket pad and cafe
   ].map(([x, z]) => ({ x, z }));
   const BASE_NODES = NODES.length;
   const ADJ = NODES.map(() => new Set());
@@ -944,7 +1011,7 @@ window.TOWN_GAME = function (ui) {
     [0, 15], [15, 16], [16, 17], [17, 18], [0, 19], [19, 20], [20, 21], [21, 22], [15, 19],
     [3, 23], [23, 24], [24, 25], [6, 26], [26, 27], [27, 28], [28, 29],
     [5, 30], [30, 31], [31, 32], [32, 33], [33, 34],
-    [24, 35], [35, 36], [36, 37], [17, 37], [36, 38], [38, 39]
+    [24, 35], [35, 36], [36, 37], [17, 37], [36, 38], [38, 39], [11, 40], [40, 41], [5, 42], [6, 42]
   ].forEach(([a, b]) => linkNodes(a, b));
   homes.forEach((h) => { // every doorstep joins the graph at its nearest corner
     h.node = NODES.length;
@@ -960,13 +1027,16 @@ window.TOWN_GAME = function (ui) {
     return best;
   };
   function pathTo(x, z, tx, tz, lane = 0) {
-    const from = nearestNode(x, z), to = nearestNode(tx, tz);
-    const prev = new Array(NODES.length).fill(-1), seen = new Array(NODES.length).fill(false), queue = [from];
-    seen[from] = true;
-    for (let head = 0; head < queue.length; head++) {
-      const cur = queue[head];
+    const from = nearestNode(x, z), to = nearestNode(tx, tz); // shortest by distance walked, not by number of corners
+    const N = NODES.length, prev = new Array(N).fill(-1), cost = new Array(N).fill(Infinity), seen = new Array(N).fill(false);
+    cost[from] = 0;
+    for (;;) {
+      let cur = -1;
+      for (let i = 0; i < N; i++) if (!seen[i] && cost[i] < Infinity && (cur < 0 || cost[i] < cost[cur])) cur = i;
+      if (cur < 0) break;
+      seen[cur] = true;
       if (cur === to) break;
-      for (const nx of ADJ[cur]) if (!seen[nx]) { seen[nx] = true; prev[nx] = cur; queue.push(nx); }
+      for (const nx of ADJ[cur]) { const c = cost[cur] + hypot(NODES[nx].x - NODES[cur].x, NODES[nx].z - NODES[cur].z); if (c < cost[nx]) { cost[nx] = c; prev[nx] = cur; } }
     }
     const pts = [];
     if (seen[to]) { for (let cur = to; cur !== -1; cur = prev[cur]) pts.unshift({ x: NODES[cur].x, z: NODES[cur].z }); }
@@ -980,12 +1050,15 @@ window.TOWN_GAME = function (ui) {
         pts[i].z += (-dx / l) * lane;
       }
     }
+    while (pts.length > 1 && openWay(x, z, pts[1].x, pts[1].z)) pts.shift(); // no walking back to a corner that is already behind them
     return pts;
   }
 
   /* --- the folk themselves --- */
   const folk = [];
   function addFolk(cfg) {
+    cfg.she = !!cfg.dress || cfg.hairStyle === 'long' || cfg.hairStyle === 'bun';
+    cfg.wear = cfg.wear || (cfg.dress ? 'sash' : ['shirt', 'band'][folk.length % 2]);
     const p = makePerson(cfg);
     const n = {
       role: 'walker', mode: 'post', duty: 5 + rnd() * 12, ...cfg, p, g: p.g, parts: p.parts, shadow: p.shadow,
@@ -997,9 +1070,11 @@ window.TOWN_GAME = function (ui) {
       lane: (rnd() - 0.5) * 1.15, destNode: -1, faceA: cfg.a || 0, spotX: cfg.x, spotZ: cfg.z,
       idleKind: 'look', idleT: 2 + rnd() * 3, bounceY: 0
     };
+    n.reach = cfg.indoor ? 1.9 : ['walker', 'patrol', 'duel'].includes(n.role) ? 2.5 : 1.8; // people on the move stop a little way off
     if (cfg.bubble !== false) n.bubble = makeBubble();
     if (cfg.talk !== false) {
-      n.place = { x: cfg.x, z: cfg.z, r: cfg.indoor ? 1.9 : 1.7, verb: 'Talk', name: cfg.name, act: () => greet(n) };
+      n.place = { x: cfg.x, z: cfg.z, r: n.reach, verb: 'Talk to', name: cfg.name, act: () => greet(n) };
+      n.place.folk = n;
       places.push(n.place);
     }
     n.y = cfg.indoor ? 0 : floorAt(n.x, n.z) + (n.seatOff || 0);
@@ -1015,21 +1090,21 @@ window.TOWN_GAME = function (ui) {
 
   /* walkers: people with somewhere to be */
   addFolk({ name: 'Rani', x: 3.8, z: 16, top: '#e8543f', bottom: '#7a4436', skirt: '#f2c230', dress: true, skin: '#b97a56', hairStyle: 'bun', accent: '#fff4e2', speed: 1.3, homeIdx: 1, prop: 'bag', nodes: [0, 1, 2, 3, 4, 5, 8, 9, 10, 12, 13, 14, 30], lines: ['Bazaar ja rahi hoon, fresh deals dekhne.', 'Kya tumne woh nayi dukaan dekhi?', 'Chai pehle, kaam baad mein!', 'Yeh town kitna pyaara hai, hai na?'] });
-  addFolk({ name: 'Kabir', x: -16, z: -3.9, top: '#1f7a6d', bottom: '#22304a', skin: '#8a5a3c', hairStyle: 'short', accent: '#ffd84d', speed: 1.45, homeIdx: 2, prop: 'bag', nodes: [0, 2, 8, 9, 10, 11, 12, 13, 14], lines: ['Ek aur app download kar liya maine!', 'AI Lab ki taraf ja raha hoon.', 'Yeh gali shortcut hai, trust me.', 'Phone ki battery hamesha khatam kyun hoti hai?'] });
-  addFolk({ name: 'Mohan Uncle', x: 6.5, z: 0, top: '#7a8aa0', bottom: '#5b4a3a', skin: '#c68f67', hairStyle: 'bald', hairColor: '#c9c9c9', beard: true, beardColor: '#e8e8e8', scale: 0.94, speed: 0.85, homeIdx: 6, prop: 'stick', accent: '#8d2531', nodes: [0, 1, 2, 3, 23, 24, 25], lines: ['Hall of wins dekha? Saat jeet, saat cups!', 'Beta, kursi pe baitho, chai peete hain.', 'Hamare zamane mein town chhota tha.', 'Raat hone se pehle ghar pahunchna hai.'] });
+  addFolk({ name: 'Kabir', pack: '#f2672a', x: -16, z: -3.9, top: '#1f7a6d', bottom: '#22304a', skin: '#8a5a3c', hairStyle: 'short', accent: '#ffd84d', speed: 1.45, homeIdx: 2, prop: 'bag', nodes: [0, 2, 8, 9, 10, 11, 12, 13, 14], lines: ['Ek aur app download kar liya maine!', 'AI Lab ki taraf ja raha hoon.', 'Yeh gali shortcut hai, trust me.', 'Phone ki battery hamesha khatam kyun hoti hai?'] });
+  addFolk({ name: 'Mohan Uncle', glasses: true, x: 6.5, z: 0, top: '#7a8aa0', bottom: '#5b4a3a', skin: '#c68f67', hairStyle: 'bald', hairColor: '#c9c9c9', beard: true, beardColor: '#e8e8e8', scale: 0.94, speed: 0.85, homeIdx: 6, prop: 'stick', accent: '#8d2531', nodes: [0, 1, 2, 3, 23, 24, 25], lines: ['Hall of wins dekha? Saat jeet, saat cups!', 'Beta, kursi pe baitho, chai peete hain.', 'Hamare zamane mein town chhota tha.', 'Raat hone se pehle ghar pahunchna hai.'] });
   addFolk({ name: 'Priya', x: 16, z: 3.9, top: '#7b52c7', bottom: '#33404f', skirt: '#ffd84d', dress: true, skin: '#c68f67', hairStyle: 'long', accent: '#ff8fc0', speed: 1.4, homeIdx: 7, nodes: [0, 15, 16, 17, 19, 20, 21, 22, 36, 37], lines: ['Design studio ke screens kamaal hain!', 'Main ek poster bana rahi hoon kal ke liye.', 'Kya tumne bowling wala app dekha?', 'Chalo chai stall tak ghoomte hain.'] });
-  addFolk({ name: 'Dev the postman', x: -8.5, z: 34.5, top: '#b8a05a', bottom: '#5a4632', skin: '#8a5a3c', hairStyle: 'cap', capColor: '#d8232f', accent: '#d8232f', speed: 1.5, homeIdx: 3, prop: 'letter', nodes: [5, 30, 31, 32, 33, 34], lines: ['Ek letter tumhare liye bhi hai!', 'Postbox laal hai, dhoondhna aasaan hai.', 'Har ghar ka pata yaad hai mujhe.', 'Barish ho ya dhoop, dak hamesha time pe!'] });
+  addFolk({ name: 'Dev the postman', stache: true, pack: '#8a5a3c', x: -8.5, z: 34.5, top: '#b8a05a', bottom: '#5a4632', skin: '#8a5a3c', hairStyle: 'cap', capColor: '#d8232f', accent: '#d8232f', speed: 1.5, homeIdx: 3, prop: 'letter', nodes: [5, 30, 31, 32, 33, 34], lines: ['Ek letter tumhare liye bhi hai!', 'Postbox laal hai, dhoondhna aasaan hai.', 'Har ghar ka pata yaad hai mujhe.', 'Barish ho ya dhoop, dak hamesha time pe!'] });
   addFolk({ name: 'Imran', x: 28, z: -3.9, top: '#f2c230', bottom: '#22304a', skin: '#6e4530', hairStyle: 'turban', capColor: '#f2672a', accent: '#22304a', speed: 1.35, homeIdx: 8, nodes: [0, 15, 16, 17, 18, 23, 24, 35, 36, 37], lines: ['Taxi stand gate ke paas hai.', 'Posters wali gali bahut sundar hai.', 'Main app park mein ja raha hoon.', 'Ek cup tumne dhoondha kya?'] });
   addFolk({ name: 'Sara', x: 0, z: -16, top: '#ff8fc0', bottom: '#fff4e2', skin: '#d39c72', hairStyle: 'long', accent: '#e5313f', speed: 1.25, homeIdx: 4, nodes: [1, 3, 4, 5, 6, 7, 23, 24, 26, 27, 28, 29], lines: ['Jheel ke paas hawa kitni thandi hai!', 'Dock pe machliyan dekhi tumne?', 'Main gate tak walk kar rahi hoon.', 'Raat ko yeh town aur sundar lagta hai.'] });
 
   addFolk({ name: 'Chandni', x: -26, z: 3.9, top: '#f2c230', bottom: '#fff4e2', skirt: '#e5313f', dress: true, skin: '#d39c72', hairStyle: 'bun', accent: '#19715c', speed: 1.3, homeIdx: 2, prop: 'bag', nodes: [0, 2, 3, 8, 9, 10, 12, 13, 14, 23], lines: ['Yeh dukaan wala poster kamaal hai!', 'Main har roz bazaar ghoomti hoon.', 'Tumne AI Lab dekha?', 'Ek chai tumhare naam bhi!'] });
-  addFolk({ name: 'Deepak', x: 0, z: 6.5, top: '#24617a', bottom: '#1a1818', skin: '#8a5a3c', hairStyle: 'short', accent: '#fff4e2', speed: 1.55, homeIdx: 7, nodes: ALL_BASE, lines: ['Main poora din ghoom sakta hoon!', 'Taxi chalani aati hai tumhe?', 'Hall of wins mein milte hain.', 'Yeh town mera playground hai.'] });
+  addFolk({ name: 'Deepak', pack: '#ffd84d', x: 0, z: 6.5, top: '#24617a', bottom: '#1a1818', skin: '#8a5a3c', hairStyle: 'short', accent: '#fff4e2', speed: 1.55, homeIdx: 7, nodes: ALL_BASE, lines: ['Main poora din ghoom sakta hoon!', 'Taxi chalani aati hai tumhe?', 'Hall of wins mein milte hain.', 'Yeh town mera playground hai.'] });
   addFolk({ name: 'Tara', x: 3.8, z: 40, top: '#19a974', bottom: '#33404f', skirt: '#fff4e2', dress: true, skin: '#b97a56', hairStyle: 'long', accent: '#ffd84d', speed: 1.15, homeIdx: 4, prop: 'bag', nodes: [1, 4, 5, 6, 7, 26, 27, 28, 29], lines: ['Jheel tak walk meri pasandeeda hai.', 'Dock pe baithkar chai peena best hai.', 'Machhuaare ko dekha tumne?', 'Gate se town kitna sundar dikhta hai!'] });
 
   /* workers, holding their posts (until night sends them home) */
-  addFolk({ name: 'Bhola the chaiwala', x: -14.25, z: 31, a: PI / 2, top: '#e8543f', bottom: '#fff4e2', skin: '#8a5a3c', hairStyle: 'short', accent: '#f2c230', role: 'worker', job: 'chai', homeIdx: 3, pace: 1.3, prop: 'cup', placeOff: [2.7, 0], lines: ['Ek cutting chai ready hai!', 'Chai peete peete contact bhi ho jayega.', 'Garam chai, thandi hawa — perfect!', 'Paise baad mein, pehle chai!'] });
+  addFolk({ name: 'Bhola the chaiwala', wear: 'apron', stache: true, x: -14.25, z: 31, a: PI / 2, top: '#e8543f', bottom: '#fff4e2', skin: '#8a5a3c', hairStyle: 'short', accent: '#f2c230', role: 'worker', job: 'chai', homeIdx: 3, pace: 1.3, prop: 'cup', placeOff: [2.7, 0], lines: ['Ek cutting chai ready hai!', 'Chai peete peete contact bhi ho jayega.', 'Garam chai, thandi hawa — perfect!', 'Paise baad mein, pehle chai!'] });
   addFolk({ name: 'Rita the shopkeeper', x: -21, z: -4.4, a: 0, top: '#b3341f', bottom: '#fff4e2', skirt: '#8d2531', dress: true, skin: '#b97a56', hairStyle: 'bun', accent: '#ffd84d', role: 'worker', job: 'shop', homeIdx: 1, prop: 'box', placeOff: [0, 1.3], act: 'give', tour: [[-28.4, -3.6, -28.4, 0], [-14.4, -3.6, -14.4, 0]], lines: ['Fresh websites, hot apps — andar aaiye!', 'Har dukaan ek project hai, dekhiye!', 'Yeh wala model sabse best hai!', 'Aaj discount hai, kal pata nahi!'] });
-  addFolk({ name: 'Salim the driver', x: 9.6, z: 20, a: -PI / 2, top: '#f2c230', bottom: '#1a1818', skin: '#6e4530', hairStyle: 'cap', capColor: '#1a1818', accent: '#f2672a', role: 'worker', job: 'driver', homeIdx: 6, act: 'wipe', tour: 'taxi', lines: ['Taxi ready hai, baithiye!', 'Main poore town ka chakkar lagata hoon.', 'Meter chal raha hai boss!', 'DoorWay — ghar tak chhod dunga.'] });
+  addFolk({ name: 'Salim the driver', stache: true, x: 9.6, z: 20, a: -PI / 2, top: '#f2c230', bottom: '#1a1818', skin: '#6e4530', hairStyle: 'cap', capColor: '#1a1818', accent: '#f2672a', role: 'worker', job: 'driver', homeIdx: 6, act: 'wipe', tour: 'taxi', lines: ['Taxi ready hai, baithiye!', 'Main poore town ka chakkar lagata hoon.', 'Meter chal raha hai boss!', 'DoorWay — ghar tak chhod dunga.'] });
   addFolk({ name: 'Kamla the sweeper', x: -24, z: 27, a: PI, top: '#4f6d8f', bottom: '#33404f', skirt: '#7fae48', dress: true, skin: '#b97a56', hairStyle: 'bun', accent: '#fff4e2', role: 'patrol', job: 'sweep', homeIdx: 2, prop: 'broom', points: [[-24, 27], [-31, 26.5], [-38, 26.5], [-31, 26.5]], lines: ['Safai rakho, town apna hai.', 'Panchhi bhi yahan kooda nahi karte... zyada.', 'Subah subah saari gali saaf!', 'Ek jhaadu, saara town!'] });
   const fisher = addFolk({ name: 'Javed the fisherman', x: 27, z: 39.2, a: 0.15, top: '#24617a', bottom: '#5b4a3a', skin: '#8a5a3c', hairStyle: 'cap', capColor: '#fff4e2', accent: '#fff4e2', role: 'worker', job: 'fish', homeIdx: 7, sitting: true, seatOff: -0.74, prop: 'rod', placeOff: [0, -1.6], lines: ['Shh... machliyan so rahi hain.', 'Ek bada wala aaj pakdunga!', 'Jheel ki machliyan smart hain.', 'Baitho, paani dekho, chain milega.'] });
   const bobber = model((k) => { k.ball('#e5313f', 0, 0, 0, 0.11, { line: false }); k.ball('#fffaf0', 0, 0.09, 0, 0.06, { line: false }); });
@@ -1060,26 +1135,27 @@ window.TOWN_GAME = function (ui) {
 
   /* children playing jump-rope on the grass by the app park: nobody chases anybody */
   const KIDS = [
-    addFolk({ name: 'Chotu', x: 28.6, z: -15, a: PI / 2, top: '#3d5bff', bottom: '#e5313f', skin: '#b97a56', hairStyle: 'cap', capColor: '#ffd84d', scale: 0.62, role: 'kid', kidRole: 'rope', homeIdx: 0, lines: ['Lo lo, rassi ghumata hoon!', 'Koodo koodo, girna mat!', 'Ek do teen chaar!', 'Meri baari kab aayegi?'] }),
-    addFolk({ name: 'Mithi', x: 29.85, z: -15, a: -PI / 2, top: '#ff8fc0', bottom: '#fff4e2', skirt: '#e5313f', dress: true, skin: '#d39c72', hairStyle: 'bun', scale: 0.58, role: 'kid', kidRole: 'jump', homeIdx: 0, lines: ['Main girti hi nahi!', 'Kitni baar kood lungi main!', 'Dekho, bina rassi ke bhi!', 'Agli baari main ghumaaungi!'] }),
-    addFolk({ name: 'Babloo', x: 30.6, z: -13.1, a: -2.77, top: '#19a974', bottom: '#33404f', skin: '#8a5a3c', hairStyle: 'short', scale: 0.66, role: 'kid', kidRole: 'clap', homeIdx: 5, lines: ['Taali taali taali!', 'Mithi gir gayi to maza aayega!', 'Ball se khelunga baad mein.', 'Ek aur baar, ek aur baar!'] })
+    addFolk({ name: 'Chotu', x: 28.4, z: -15, a: PI / 2, top: '#3d5bff', bottom: '#e5313f', skin: '#b97a56', hairStyle: 'cap', capColor: '#ffd84d', scale: 0.62, role: 'kid', kidRole: 'rope', homeIdx: 0, lines: ['Lo lo, rassi ghumata hoon!', 'Koodo koodo, girna mat!', 'Ek do teen chaar!', 'Meri baari kab aayegi?'] }),
+    addFolk({ name: 'Mithi', x: 29.85, z: -15, a: 0, top: '#ff8fc0', bottom: '#fff4e2', skirt: '#e5313f', dress: true, skin: '#d39c72', hairStyle: 'bun', scale: 0.58, role: 'kid', kidRole: 'jump', homeIdx: 0, lines: ['Main girti hi nahi!', 'Kitni baar kood lungi main!', 'Dekho, bina rassi ke bhi!', 'Agli baari main ghumaaungi!'] }),
+    addFolk({ name: 'Babloo', x: 31.3, z: -15, a: -PI / 2, top: '#19a974', bottom: '#33404f', skin: '#8a5a3c', hairStyle: 'short', scale: 0.66, role: 'kid', kidRole: 'rope', homeIdx: 5, lines: ['Aur tez ghumaun?', 'Mithi gir gayi to maza aayega!', 'Ball se khelunga baad mein.', 'Ek aur baar, ek aur baar!'] })
   ];
   const kidBall = model((k) => { k.ball('#e5313f', 0, 0, 0, 0.27, { fine: true }); k.ball('#fffaf0', 0.16, 0.08, 0.14, 0.13, { line: false }); });
   scene.add(kidBall);
   const ropeGroup = new T.Group();
   {
-    const rope = new T.Mesh(new T.TorusGeometry(0.62, 0.035, 6, 26), new T.MeshBasicMaterial({ color: '#e5313f' }));
-    rope.rotation.y = PI / 2;
-    ropeGroup.add(rope);
-    ropeGroup.position.set(29.85, 0.62, -15);
+    const bow = Array.from({ length: 13 }, (_, i) => new T.Vector3(-1.12 + i * 2.24 / 12, -(max(0, sin(i / 12 * PI)) ** 0.7) * 0.64, 0)); // held at both ends, swinging in the middle
+    ropeGroup.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(bow), 28, 0.026, 6), new T.MeshBasicMaterial({ color: '#e5313f' })));
+    ropeGroup.position.set(29.85, floorAt(29.85, -15) + 0.72, -15);
     scene.add(ropeGroup);
   }
 
   /* two men who meet in the bazaar, argue loudly, and forgive each other */
   const DUEL_LINES = ['Arre! Yeh meri chai ki line hai!', 'Line? Pehle main aaya tha!', 'Tumne meri jagah le li!', 'Jhooth! Sabne dekha main pehle tha!', 'Chai wala mera yaar hai!', 'Haan to? Mera bhi hai!', 'Bas bas, gale milo ab.', 'Chalo, ek ek cutting lete hain.'];
-  const DUEL = { stage: 'calm', t: 9, idx: 0, speaker: null, shrugT: 0 };
-  DUEL.a = addFolk({ name: 'Ramu', x: -16, z: -3.9, top: '#e5313f', bottom: '#1a1818', skin: '#8a5a3c', hairStyle: 'short', accent: '#fff4e2', scale: 1.03, role: 'duel', homeIdx: 1, speed: 1.5, nodes: [0, 2, 8, 9, 12, 13], lines: ['Subah subah bahas mat karo yaar.', 'Mera din accha ja raha tha...', 'Chai piyo, thande pad jao.'] });
+  const DUEL = { stage: 'calm', t: 9, idx: 0, sayT: 0 };
+  DUEL.a = addFolk({ name: 'Ramu', stache: true, x: -16, z: -3.9, top: '#e5313f', bottom: '#1a1818', skin: '#8a5a3c', hairStyle: 'short', accent: '#fff4e2', scale: 1.03, role: 'duel', homeIdx: 1, speed: 1.5, nodes: [0, 2, 8, 9, 12, 13], lines: ['Subah subah bahas mat karo yaar.', 'Mera din accha ja raha tha...', 'Chai piyo, thande pad jao.'] });
   DUEL.b = addFolk({ name: 'Shyam', x: -26, z: 3.9, top: '#3d5bff', bottom: '#fff4e2', skin: '#c68f67', hairStyle: 'cap', capColor: '#3d5bff', accent: '#ffd84d', scale: 1.0, role: 'duel', homeIdx: 4, speed: 1.5, nodes: [0, 2, 8, 9, 12, 13], lines: ['Main shant hoon, bilkul shant.', 'Jhagda khatam, chai shuru.', 'Tum theek keh rahe the, ammm... nahi.'] });
+
+  DUEL.a.rival = DUEL.b; DUEL.b.rival = DUEL.a;
 
   /* --- interiors: three homes you can step into (out at x=182, far from the map) --- */
   const HOME_NAMES = ['Sharma', 'Gupta', 'Verma', 'Khan', 'Das', 'Rana', 'Bisht', 'Thapa', 'Rawat'];
@@ -1197,6 +1273,7 @@ window.TOWN_GAME = function (ui) {
     scene.add(kit.build(false));
     const glowLamp = new T.PointLight('#ffd9a0', 16, 13, 2);
     glowLamp.position.set(it.cx, 2.0, it.cz);
+    it.lamp = glowLamp;
     scene.add(glowLamp);
     /* colliders: walls, then furniture */
     block(it.cx, it.cz - 4.5, 11.4, 0.4, 2.4);
@@ -1231,6 +1308,37 @@ window.TOWN_GAME = function (ui) {
   }
   INTERIORS.forEach(buildInterior);
 
+  /* shops, lab and cafe: the camera walks in with you */
+  let rooms = null, crossing = false;
+  function showRoom(v) { // inside a room the town is not drawn, and the other way round
+    for (const m of [townMesh, farMesh, picMesh, signMesh, water]) m.visible = !v;
+    venues.forEach((o) => { if (o.group) o.group.visible = o === v; });
+    folk.forEach((n) => { if (n.room) { n.g.visible = n.shadow.visible = n.room === v; if (n.bubble) n.bubble.sp.visible = false; n.lineT = 0; } });
+    const it = INTERIORS[0]; // one lamp is shared: adding lights later would make every material compile again
+    if (v) it.lamp.position.set(v.cx - 2, 3.6, v.cz + 3); else it.lamp.position.set(it.cx, 2, it.cz);
+    paintLight();
+    it.lamp.distance = v ? 30 : 13; it.lamp.intensity = v ? 13 : 16;
+  }
+  function enterVenue(v) {
+    if (driving || inside || crossing) return;
+    crossing = true;
+    chirp([330, 440], 0.09, 'triangle');
+    ui.fade(() => {
+      crossing = false;
+      if (driving || inside) return;
+      if (!v.built) { rooms.build(v); scene.add(v.group); }
+      inside = v;
+      showRoom(v);
+      me.x = v.cx; me.z = v.cz + v.D - 2.5; me.y = 0; me.vy = 0; me.air = false; me.v = 0; me.a = PI;
+      view.yaw = 0; view.pitch = 0.5; view.dist = 7; view.intro = 0; near = undefined;
+      view.x = me.x; view.y = 1.55; view.z = me.z;
+      v.update(clock.value, 0.016);
+      follow(0.016, true);
+      ui.toast(v.name, v.hello);
+    });
+  }
+  function leaveVenue() { if (crossing) return; crossing = true; ui.fade(() => { crossing = false; exitInterior(); }); }
+
   function enterInterior(it) {
     if (driving || inside) return;
     inside = it;
@@ -1240,12 +1348,14 @@ window.TOWN_GAME = function (ui) {
     view.x = me.x; view.y = me.y + 1.55; view.z = me.z;
     chirp([330, 220], 0.09, 'triangle');
     follow(0.016, true);
-    ui.toast(`${HOME_NAMES[it.homeIdx]} home`, 'Mind the chai. Press E at the red mat to step out.');
+    ui.toast(`${HOME_NAMES[it.homeIdx]} home`, 'Mind the chai. The red mat takes you back out.');
   }
   function exitInterior() {
     if (!inside) return;
     const h = inside.home;
+    const walked = inside.walk;
     inside = null;
+    if (walked) showRoom(null);
     me.x = h.stepX; me.z = h.stepZ; me.y = floorAt(me.x, me.z);
     me.vy = 0; me.air = false; me.v = 0; me.a = h.ry;
     view.yaw = h.ry + PI; view.pitch = 0.2; view.intro = 0; near = undefined;
@@ -1254,12 +1364,39 @@ window.TOWN_GAME = function (ui) {
     follow(0.016, true);
   }
 
+  /* the rooms themselves are drawn in rooms.js, each the first time it is entered */
+  const venues = [];
+  function openDoors() {
+    indoors = () => !!(inside && inside.walk);
+    rooms = window.TOWN_ROOMS({ T, Kit, Flats, model, CYL, CONE, BALL, RING, picAt: PICS.at, picMat: () => picMesh.material, places, folk, addFolk, say, clock, me, PF, projectCard, chirp, ui, small, still, land, inside: () => !!(inside && inside.walk), leave: leaveVenue });
+    rocket = rooms.makeRocket(scene, burst);
+    doors.forEach((d) => {
+      const v = d.kind === 'lab' ? rooms.venue('AI Lab', d.home, (S) => rooms.lab(S, rocket), { hello: 'Seven rooms, all working. There is something to try in each one.' })
+        : d.kind === 'cafe' ? rooms.venue('Jheel Cafe', d.home, rooms.cafe, { hello: 'Find a seat by the stream. The cat is the manager.' })
+          : rooms.venue(d.p.name, d.home, (S) => rooms.SHOPS[rooms.shopOf(d.p)](S, rooms.live.find((l) => l.name === d.p.name)), { hello: 'Look around. The real site is at the counter.' });
+      venues.push(v);
+      places.push({ x: d.x, z: d.z, r: d.kind === 'shop' ? 3.4 : 2.6, verb: 'Go into', name: d.kind === 'lab' ? 'the AI Lab' : v.name, act: () => enterVenue(v) });
+    });
+    places.push({ x: -53.2, z: -16.4, r: 2, verb: 'Launch', name: 'the rocket', act: () => { if (rocket.launch()) { chirp([440, 440, 440, 880], 0.16, 'square', 0.04); ui.toast('Launch started', 'Stand still and look up. It may even land.'); } } });
+    const crew = { top: '#f2672a', bottom: '#22304a', role: 'worker', job: 'crew', hairStyle: 'cap', capColor: '#fffaf0' };
+    rocket.crew.push(
+      addFolk({ ...crew, name: 'Captain Joshi', x: -55.2, z: -17, a: PI, skin: '#8a5a3c', stache: true, homeIdx: 0, lines: ['Teen, do, ek... aur ungli dabao!', 'Kabhi land, kabhi dhamaka. Science hai.', 'Peeche raho, garam hai!'] }),
+      addFolk({ ...crew, name: 'Swati the engineer', x: -48.8, z: -21.4, a: -PI / 2 - 0.35, skin: '#c68f67', hairStyle: 'long', homeIdx: 2, wear: 'band', lines: ['Is baar legs theek khulenge.', 'Hawa ki speed perfect hai.', 'Pichli baar tedha land hua tha.'] })
+    );
+    rocket.crew.forEach((n) => { n.pose = (p, t) => { // hands up for a landing, heads down for a bang
+      const s = rocket.state;
+      if (s === 'landed' && rocket.t > 3) { p.armL.rotation.x = p.armR.rotation.x = -2.8 + sin(t * 9 + n.seed) * 0.25; p.armL.rotation.z = -0.4; p.armR.rotation.z = 0.4; } else if (s === 'wreck' && rocket.t > 4) { p.armL.rotation.x = p.armR.rotation.x = -2.3; p.armL.rotation.z = 0.5; p.armR.rotation.z = -0.5; p.head.rotation.x = 0.35; } else if (s === 'up' || s === 'fall') { p.head.rotation.x = -0.6; p.armR.rotation.x = -2.2; p.armR.rotation.z = -0.35; } else rooms.POSE.clip(p, t, n);
+    }; });
+    addFolk({ name: 'Aarav', x: 6.3, z: 26.75, a: 0, top: '#3d5bff', bottom: '#33404f', skin: '#d39c72', role: 'sitter', sitting: true, actPose: 'sit', homeIdx: 5, lines: ['Yahan se jheel bhi dikhti hai.', 'Andar ek ped hai, sach mein!'] });
+    addFolk({ name: 'Kavya', x: 6.3, z: 28.85, a: PI, top: '#ffd84d', bottom: '#33404f', skirt: '#e8543f', dress: true, skin: '#b97a56', hairStyle: 'long', role: 'sitter', sitting: true, actPose: 'sit', homeIdx: 5, lines: ['Cold coffee yahan ki best hai.', 'Andar guitar baj raha hai, suno.'] });
+  }
+
   /* the people who live in those three homes */
   addFolk({ name: 'Meera · Sharma home', x: INTERIORS[0].cx - 2.8, z: INTERIORS[0].cz - 3.05, a: 0, top: '#e8543f', bottom: '#7b52c7', skirt: '#7b52c7', dress: true, skin: '#b97a56', hairStyle: 'bun', accent: '#ffd84d', indoor: true, resident: true, sitting: true, actPose: 'sit', homeIdx: 0, lines: ['Aao aao, baitho. Chai ban rahi hai.', 'Yeh ghar mera sabse pyaara kona hai.', 'Tum cups dhoondh rahe ho na?', 'Bahar town kaisa lag raha hai aaj?'] });
-  addFolk({ name: 'Prakash · Sharma home', x: INTERIORS[0].cx - 4.15, z: INTERIORS[0].cz + 2.4, a: -PI / 2, top: '#19715c', bottom: '#33404f', skin: '#8a5a3c', hairStyle: 'short', accent: '#fff4e2', indoor: true, resident: true, actPose: 'cook', prop: 'cup', homeIdx: 0, lines: ['Khana-bas 5 minute!', 'Kitchen se town bahut sundar dikhta hai.', 'Chai mein elaichi meri secret hai.', 'Raat ko sab ghar aa jate hain.'] });
-  addFolk({ name: 'Dadi Ji · Rana home', x: INTERIORS[1].cx - 3.4, z: INTERIORS[1].cz - 2.95, a: PI, top: '#8a7a5f', bottom: '#7a6a55', skirt: '#b8a48e', dress: true, skin: '#c68f67', hairStyle: 'bun', hairColor: '#d8d8d8', scale: 0.92, indoor: true, resident: true, sitting: true, actPose: 'read', prop: 'book', homeIdx: 5, lines: ['Kitab padh rahi hoon, adab se baitho.', 'Yeh town mere haathon basa hai.', 'Laptop dekha? Hum bhi digital hain!', 'Chai la raha hai koi?'] });
-  addFolk({ name: 'Vivaan · Rana home', x: INTERIORS[1].cx + 0.2, z: INTERIORS[1].cz + 1.15, a: PI, top: '#3d5bff', bottom: '#e5313f', skin: '#d39c72', hairStyle: 'short', scale: 0.6, indoor: true, resident: true, sitting: true, actPose: 'play', homeIdx: 5, lines: ['Dekho mera tower!', 'Main bada hokar taxi driver banunga!', 'Dadi Ji ki kitabein meri hain.', 'Bahar bache khel rahe hain!'] });
-  addFolk({ name: 'Arjun · Rawat home', x: INTERIORS[2].cx + 4.3, z: INTERIORS[2].cz - 2, a: PI / 2, top: '#22304a', bottom: '#5b6472', skin: '#6e4530', hairStyle: 'short', accent: '#ffd84d', indoor: true, resident: true, actPose: 'read', prop: 'book', homeIdx: 8, lines: ['Bas ek page aur... theek hai, do page.', 'Yeh kitaab tumhe bhi padhni chahiye.', 'Library wali deewar meri jaan hai.', 'Raat ko yahan lamp jalega.'] });
+  addFolk({ name: 'Prakash · Sharma home', wear: 'apron', x: INTERIORS[0].cx - 4.15, z: INTERIORS[0].cz + 2.4, a: -PI / 2, top: '#19715c', bottom: '#33404f', skin: '#8a5a3c', hairStyle: 'short', accent: '#fff4e2', indoor: true, resident: true, actPose: 'cook', prop: 'cup', homeIdx: 0, lines: ['Khana-bas 5 minute!', 'Kitchen se town bahut sundar dikhta hai.', 'Chai mein elaichi meri secret hai.', 'Raat ko sab ghar aa jate hain.'] });
+  addFolk({ name: 'Dadi Ji · Rana home', glasses: true, x: INTERIORS[1].cx - 3.4, z: INTERIORS[1].cz - 2.95, a: PI, top: '#8a7a5f', bottom: '#7a6a55', skirt: '#b8a48e', dress: true, skin: '#c68f67', hairStyle: 'bun', hairColor: '#d8d8d8', scale: 0.92, indoor: true, resident: true, sitting: true, actPose: 'read', prop: 'book', homeIdx: 5, lines: ['Kitab padh rahi hoon, adab se baitho.', 'Yeh town mere haathon basa hai.', 'Laptop dekha? Hum bhi digital hain!', 'Chai la raha hai koi?'] });
+  addFolk({ name: 'Vivaan · Rana home', floorSit: true, x: INTERIORS[1].cx + 0.2, z: INTERIORS[1].cz + 1.15, a: PI, top: '#3d5bff', bottom: '#e5313f', skin: '#d39c72', hairStyle: 'short', scale: 0.6, indoor: true, resident: true, sitting: true, actPose: 'play', homeIdx: 5, lines: ['Dekho mera tower!', 'Main bada hokar taxi driver banunga!', 'Dadi Ji ki kitabein meri hain.', 'Bahar bache khel rahe hain!'] });
+  addFolk({ name: 'Arjun · Rawat home', glasses: true, x: INTERIORS[2].cx + 4.3, z: INTERIORS[2].cz - 2, a: PI / 2, top: '#22304a', bottom: '#5b6472', skin: '#6e4530', hairStyle: 'short', accent: '#ffd84d', indoor: true, resident: true, actPose: 'read', prop: 'book', homeIdx: 8, lines: ['Bas ek page aur... theek hai, do page.', 'Yeh kitaab tumhe bhi padhni chahiye.', 'Library wali deewar meri jaan hai.', 'Raat ko yahan lamp jalega.'] });
   addFolk({ name: 'Sana · Rawat home', x: INTERIORS[2].cx + 3.1, z: INTERIORS[2].cz + 3.25, a: PI, top: '#7b52c7', bottom: '#fff4e2', skirt: '#ffd84d', dress: true, skin: '#d39c72', hairStyle: 'long', accent: '#ff8fc0', indoor: true, resident: true, sitting: true, actPose: 'sit', homeIdx: 8, lines: ['Dinner ready hai, baitho.', 'Is ghar ki khushboo alag hai.', 'Tum town ghoom aaye saara?', 'Window se raat ke taare dikhte hain.'] });
 
   /* --- behaviour: walking, working, chatting, playing, arguing, going home --- */
@@ -1272,6 +1409,29 @@ window.TOWN_GAME = function (ui) {
     }
     return true;
   };
+  const openWay = (x, z, tx, tz, far = 12) => { // could someone walk straight there?
+    const d = hypot(tx - x, tz - z), k = Math.ceil(d / 0.5);
+    if (d > far) return false;
+    for (let i = 1; i <= k; i++) if (!pointFree(mix(x, tx, i / k), mix(z, tz, i / k))) return false;
+    return true;
+  };
+  const onMap = (n) => !n.away && !n.indoor && !(n.enterT > 0);
+  const settled = (n) => n.sitting ? posted(n) : n.role === 'duel' ? DUEL.stage === 'argue' : n.role !== 'walker' && n.role !== 'patrol' && !n.goingHome && (n.mode === 'busy' || (n.mode === 'post' && hypot(n.x - n.spotX, n.z - n.spotZ) < 0.7));
+  const rest = (n, dt) => { n.walkAmt *= exp(-dt * 8); };
+  function sidestep(n, want) { // someone in the way: pass on the free side instead of walking through them
+    const c = cos(want), s = sin(want);
+    let bend = 0;
+    const look = (o) => {
+      const dx = o.x - n.x, dz = o.z - n.z, d = hypot(dx, dz);
+      if (d > 1.9 || d < 0.01 || dx * s + dz * c < 0.05) return;
+      const side = dx * c - dz * s;
+      if (abs(side) < 0.75) { const b = (side < -0.06 ? 1 : -1) * (1.15 - d * 0.5); if (abs(b) > abs(bend)) bend = b; }
+    };
+    for (const o of folk) if (o !== n && o !== n.rival && onMap(o)) look(o);
+    if (!driving && !inside) look(me);
+    for (const b of [bend, -bend]) if (b && pointFree(n.x + sin(want + b) * 0.8, n.z + cos(want + b) * 0.8)) return want + b;
+    return want;
+  }
   function stepToPoint(n, tx, tz, dt, speed) {
     const dx = tx - n.x, dz = tz - n.z, d = hypot(dx, dz);
     if (d < 0.2) { n.walkAmt = 0; return true; }
@@ -1285,6 +1445,7 @@ window.TOWN_GAME = function (ui) {
         else if (probe(want + 1.7)) want += 1.7;
       }
     }
+    if (d > 0.8 && !n.leaving) want = sidestep(n, want);
     n.a += turn(n.a, want) * min(1, dt * 7);
     const ox = n.x, oz = n.z;
     move(n, sin(n.a) * speed * dt, cos(n.a) * speed * dt, 0.34, false);
@@ -1393,51 +1554,126 @@ window.TOWN_GAME = function (ui) {
   const faceTo = (n, x, z, dt) => { n.a += turn(n.a, Math.atan2(x - n.x, z - n.z)) * min(1, dt * 5); };
   function startHome(n) {
     n.goingHome = true; n.leaving = false; if (n.role !== 'walker') { n.mode = 'back'; n.tries = 0; n.bounceY = 0; n.commute = true; } n.talkT = 0; n.enterT = 0; n.homeT = 0;
-    if (n.role === 'duel') { DUEL.stage = 'calm'; DUEL.t = 18; DUEL.shrugT = 0; } // tomorrow they argue again, from the start
+    if (n.role === 'duel') { DUEL.stage = 'calm'; DUEL.t = 18; } // tomorrow they argue again, from the start
     n.path = pathTo(n.x, n.z, n.home.stepX, n.home.stepZ); // to the doorstep first; the walk through the door is the last step (in updatePeople)
     n.lastX = n.x; n.lastZ = n.z; n.stuckT = 0;
-    if (hypot(me.x - n.x, me.z - n.z) < 14) say(n, 'Ghar ja raha hoon, raat ho gayi!', 2.6);
+    n.pauseT = 0;
+    if (hypot(me.x - n.x, me.z - n.z) < 14 && folk.filter((o) => o.homeSay && o.lineT > 0).length < 2) { // one or two say it, not a chorus
+      n.homeSay = true;
+      say(n, n.scale < 0.7 ? 'Mummy bula rahi hai, bye!' : pickOf([`Ghar ja ${n.she ? 'rahi' : 'raha'} hoon, raat ho gayi!`, 'Chalo, kal milte hain!', 'Andhera ho gaya, ghar chalein.']), 2.6);
+    }
   }
-  function updateDuel(dt, t) {
+  const held = (n) => n.talkT > 0 || n.pauseT > 0 || n.dodge > 0;
+  function updateDuel(dt) { // once a frame
     const { a, b } = DUEL;
-    if (a.away || b.away || a.goingHome || b.goingHome) return;
+    if (a.away || b.away || a.goingHome || b.goingHome || a.leaving || b.leaving) return;
+    const apart = hypot(a.x - b.x, a.z - b.z), heard = hypot(me.x - a.x, me.z - a.z) < 12;
+    const send = (n, x, z) => { n.path = route(n, x, z); n.wait = 0; };
+    const walk = (n, speed) => { if (held(n)) return false; if (!n.path) { rest(n, dt); return true; } if (followPath(n, dt, speed, true)) n.path = null; return !n.path; };
     if (DUEL.stage === 'calm') {
-      // they only argue when their own errands happen to cross paths: nobody is sent looking for anybody
       DUEL.t -= dt;
-      if ((DUEL.t <= 0 && hypot(a.x - b.x, a.z - b.z) < 3.4) || DUEL.t <= -20) {
-        DUEL.stage = 'argue'; DUEL.t = 8; DUEL.idx = 0; DUEL.sayT = 1.7;
-        a.path = b.path = null; a.wait = b.wait = 0;
-        DUEL.ax = a.x; DUEL.az = a.z; DUEL.bx = b.x; DUEL.bz = b.z;
-        say(a, DUEL_LINES[0], 1.7);
-        if (hypot(me.x - a.x, me.z - a.z) < 12) chirp([180, 140], 0.09, 'sawtooth', 0.03);
-      }
+      if (DUEL.t > 0 || held(a) || held(b)) return;
+      if (apart < 3.4 && openWay(a.x, a.z, b.x, b.z)) { DUEL.stage = 'argue'; DUEL.t = 14; DUEL.idx = -1; DUEL.sayT = 0; a.path = b.path = null; } // their errands crossed
+      else if (DUEL.t < -20) { DUEL.stage = 'meet'; DUEL.t = 60; send(a, -18.9, 0.7); send(b, -17.5, 0.7); } // or both turn up at the same spot in the bazaar
+    } else if (DUEL.stage === 'meet') {
+      const da = walk(a, 1.6), db = walk(b, 1.6);
+      if (da && db) { DUEL.stage = 'argue'; DUEL.t = 14; DUEL.idx = -1; DUEL.sayT = 0; }
+      else if ((DUEL.t -= dt) < 0) { DUEL.stage = 'calm'; DUEL.t = 14; a.path = b.path = null; }
     } else if (DUEL.stage === 'argue') {
-      DUEL.t -= dt;
-      faceTo(a, b.x, b.z, dt); faceTo(b, a.x, a.z, dt);
-      a.x = DUEL.ax + sin(t * 2.1) * 0.14; a.z = DUEL.az + cos(t * 1.7) * 0.1;
-      b.x = DUEL.bx + cos(t * 1.9) * 0.14; b.z = DUEL.bz + sin(t * 2.3) * 0.1;
-      if (hypot(me.x - a.x, me.z - a.z) > 20) { a.x = DUEL.ax; b.x = DUEL.bx; }
-      DUEL.sayT -= dt;
-      if (DUEL.sayT <= 0) {
-        DUEL.sayT = 1.7; DUEL.idx++;
-        const sp = DUEL.idx % 2 ? b : a;
-        say(sp, DUEL_LINES[min(DUEL.idx, DUEL_LINES.length - 1)], 1.6);
-        if (hypot(me.x - sp.x, me.z - sp.z) < 12) chirp([DUEL.idx % 2 ? 210 : 160], 0.08, 'sawtooth', 0.025);
+      for (const [n, o] of [[a, b], [b, a]]) {
+        if (held(n)) continue;
+        if (apart > 1.35) stepToPoint(n, o.x, o.z, dt, 1.2); else { rest(n, dt); faceTo(n, o.x, o.z, dt); }
       }
-      if (DUEL.t <= 0) {
-        DUEL.stage = 'storm'; DUEL.shrugT = 2;
-        say(b, 'Hmph! Chai peete hain.', 2.4);
-        a.path = pathTo(a.x, a.z, -26, -3.9);
-        b.path = pathTo(b.x, b.z, -26, 3.9);
-        a.lastX = a.x; a.lastZ = a.z; b.lastX = b.x; b.lastZ = b.z;
+      if ((DUEL.t -= dt) < -12) DUEL.idx = 99; // never stuck shouting at each other
+      if (apart < 2 && (DUEL.sayT -= dt) <= 0) {
+        DUEL.sayT = 1.75; DUEL.idx++;
+        if (DUEL.idx < DUEL_LINES.length) {
+          say(DUEL.idx % 2 ? b : a, DUEL_LINES[DUEL.idx], 1.65);
+          if (heard) chirp([DUEL.idx % 2 ? 210 : 160], 0.08, DUEL.idx > 5 ? 'triangle' : 'sawtooth', 0.025);
+        }
+      }
+      if (DUEL.idx >= DUEL_LINES.length) { // forgiven: off to the chai stall together
+        DUEL.stage = 'storm'; DUEL.t = 70;
+        a.path = pathTo(a.x, a.z, -5.4, 33.4, 0.5); b.path = pathTo(b.x, b.z, -5.4, 34.8, -0.5);
+        for (const n of [a, b]) { n.lastX = n.x; n.lastZ = n.z; n.stuckT = 0; }
       }
     } else if (DUEL.stage === 'storm') {
-      if (DUEL.shrugT > 0) DUEL.shrugT -= dt;
-      faceTo(a, b.x, b.z, dt * 0.4);
-      const da = followPath(a, dt, 2.1, true);
-      const db = followPath(b, dt, DUEL.shrugT > 0 ? 0.15 : 1.4, true);
-      if (da && db) { DUEL.stage = 'calm'; DUEL.t = 16 + Math.random() * 12; a.path = b.path = null; a.wait = b.wait = 1; }
+      const da = walk(a, 1.5), db = walk(b, 1.5);
+      if ((da && db) || (DUEL.t -= dt) < 0) { DUEL.stage = 'calm'; DUEL.t = 16 + Math.random() * 12; a.path = b.path = null; a.wait = b.wait = 3; say(a, 'Bhola, do cutting!', 2.4); }
     }
+  }
+
+  /* --- sharing the street: nobody passes through anybody, and the taxi has right of way --- */
+  const DODGE = ['Arre! Dekh ke chalao!', 'Bach gaye!', 'Aaram se, taxi hai ya rocket?', 'Oye oye oye!', 'Horn to bajao!'];
+  let hornT = 0, dodgeSay = 0;
+  function jumpAside(n, dt) { // true while they are leaping out of the taxi's way
+    if (n.dodge > 0) {
+      n.dodge -= dt;
+      move(n, n.dvx * dt, n.dvz * dt, 0.34, false);
+      n.bounceY = max(0, sin(clamp(n.dodge / 0.5, 0, 1) * PI)) * 0.55;
+      if (n.dodge <= 0) { n.bounceY = 0; n.pauseT = 1.1; n.wavePause = false; n.path = n.path && n.path.length ? pathTo(n.x, n.z, n.path[n.path.length - 1].x, n.path[n.path.length - 1].z, n.lane) : null; }
+      faceTo(n, taxi.x, taxi.z, dt * 2);
+      return true;
+    }
+    if (!driving || abs(taxi.v) < 1.5 || n.pace || (n.sitting && posted(n))) return false;
+    const dir = taxi.v < 0 ? -1 : 1, fx = sin(taxi.a) * dir, fz = cos(taxi.a) * dir, dx = n.x - taxi.x, dz = n.z - taxi.z;
+    const ahead = dx * fx + dz * fz, side = dx * fz - dz * fx;
+    if (ahead < -0.8 || ahead > 2.4 + abs(taxi.v) * (hornT > 0 ? 0.8 : 0.5) || abs(side) > 1.9) return false;
+    let s = side < 0 ? -1 : 1;
+    const gap = (k) => 2.5 - side * k; // how far they must go on that side
+    if (!pointFree(n.x + fz * s * gap(s), n.z - fx * s * gap(s)) && pointFree(n.x - fz * s * gap(-s), n.z + fx * s * gap(-s))) s = -s;
+    n.dodge = 0.5; n.dvx = fz * s * gap(s) / 0.5; n.dvz = -fx * s * gap(s) / 0.5;
+    if (dodgeSay <= 0) { dodgeSay = 1.2; say(n, pickOf(DODGE), 1.9); chirp([700, 980], 0.06, 'triangle', 0.04); }
+    return true;
+  }
+  function keepApart(dt) {
+    for (let i = 0; i < folk.length; i++) {
+      const a = folk[i];
+      if (!onMap(a) || a.leaving || (a.mode === 'settle' && (a.sitting || a.pace))) continue;
+      for (let j = i + 1; j < folk.length; j++) {
+        const b = folk[j];
+        if (!onMap(b) || b.leaving || (b.mode === 'settle' && (b.sitting || b.pace))) continue;
+        let dx = a.x - b.x, dz = a.z - b.z, d = hypot(dx, dz);
+        const m = 0.34 * (a.scale + b.scale);
+        if (d >= m) continue;
+        const fa = settled(a), fb = settled(b);
+        if (fa && fb) continue;
+        if (d < 0.01) { dx = 0.01; dz = 0; d = 0.01; }
+        const q = min(m - d, dt * 4) / d, half = fa || fb ? 1 : 0.5;
+        if (!fa) move(a, dx * q * half, dz * q * half, 0.34, false);
+        if (!fb) move(b, -dx * q * half, -dz * q * half, 0.34, false);
+      }
+    }
+    for (const n of folk) { // you, on foot or at the wheel
+      if (n.away || n.enterT > 0 || !!n.indoor !== !!inside) continue;
+      const dx = n.x - me.x, dz = n.z - me.z, d = hypot(dx, dz) || 0.01;
+      if (driving) {
+        if (d > 1.72 || n.pace || (n.sitting && posted(n))) continue;
+        move(n, 0, 0, 0.34, false);
+        const e = hypot(n.x - taxi.x, n.z - taxi.z) || 0.01;
+        if (e < 1.5) { move(taxi, (taxi.x - n.x) / e * (1.6 - e), (taxi.z - n.z) / e * (1.6 - e), 1.35, true); taxi.v *= 0.4; me.x = taxi.x; me.z = taxi.z; } // nowhere left to jump: the taxi stops
+        continue;
+      }
+      const m = 0.36 + 0.34 * n.scale;
+      if (d >= m || me.y > n.y + 1.2) continue;
+      const q = (m - d) / d, give = n.resident || settled(n) ? 0 : 0.5;
+      if (give) move(n, dx * q * give, dz * q * give, 0.34, false);
+      move(me, -dx * q * (1 - give), -dz * q * (1 - give), 0.38, false);
+      hero.position.x = me.x; hero.position.z = me.z;
+    }
+  }
+  const HELLO = ['Namaste!', 'Aur, sab badhiya?', 'Kaise ho?', 'Ghoomne nikle ho?', 'Suno, ek baat bataun?'];
+  function notice(n, dt) { // someone comes close: they stop, look up and wave, so you can talk without chasing them
+    n.coolN = (n.coolN || 0) - dt;
+    if (n.pauseT > 0) {
+      n.pauseT -= dt;
+      if (near && near === n.place && me.v < 1 && (n.holdT -= dt) > 0) n.pauseT = max(n.pauseT, 0.4);
+      return;
+    }
+    if (n.coolN > 0 || driving || inside || n.talkT > 0 || !(n.role === 'walker' || n.role === 'patrol' || (n.role === 'duel' && DUEL.stage === 'calm'))) return;
+    if (hypot(me.x - n.x, me.z - n.z) > 3 || me.v > 6.5) return;
+    n.pauseT = 2.6; n.holdT = 8; n.coolN = 18; n.wavePause = true;
+    if (Math.random() < 0.6) say(n, nightGoal > 0.5 ? 'Shubh raatri!' : pickOf(HELLO), 2.2);
   }
 
   function syncFolk(n, t, dt) {
@@ -1541,32 +1777,36 @@ window.TOWN_GAME = function (ui) {
       p.head.rotation.x = speaking ? 0.06 : 0.14;
       p.head.rotation.z = sin(t * 1.7 + n.seed) * 0.06;
     }
-    if (n.role === 'duel' && DUEL.stage === 'argue') {
+    if (n.role === 'duel' && DUEL.stage === 'argue' && DUEL.idx > 5) { // arms out: made up
+      p.armL.rotation.x = p.armR.rotation.x = -1.25; p.armL.rotation.z = -0.35; p.armR.rotation.z = 0.35;
+    } else if (n.role === 'duel' && DUEL.stage === 'argue' && n.walkAmt < 0.1) {
       p.armR.rotation.x = -1.1 + sin(t * 11 + n.seed * 3) * 0.55;
       p.armL.rotation.x = -0.9 + cos(t * 9 + n.seed * 2) * 0.45;
       p.armR.rotation.z = 0.35; p.armL.rotation.z = -0.35;
       p.body.rotation.x = 0.26 + sin(t * 9 + n.seed) * 0.05;
       p.head.rotation.x = 0.1 + sin(t * 7 + n.seed) * 0.07;
     }
-    if (n.role === 'duel' && DUEL.stage === 'storm') {
-      if (n === DUEL.a) { p.armL.rotation.x = -0.85; p.armL.rotation.z = -0.55; p.armR.rotation.x = -0.85; p.armR.rotation.z = 0.55; }
-      else if (DUEL.shrugT > 0) { p.armL.rotation.x = -0.3; p.armL.rotation.z = -1.0; p.armR.rotation.x = -0.3; p.armR.rotation.z = 1.0; p.head.rotation.z = 0.15; }
-    }
     if (n.role === 'kid' && at) {
       if (n.kidRole === 'rope') { // cranking the rope round and round
-        p.armL.rotation.x = -0.85 + sin(t * 8.4) * 0.22; p.armR.rotation.x = -0.85 + cos(t * 8.4) * 0.22;
-        p.armL.rotation.z = -0.3; p.armR.rotation.z = 0.3;
+        const c = cos(t * 5.6) * 0.16;
+        p.armL.rotation.x = p.armR.rotation.x = -0.95 + c;
+        p.armL.rotation.z = 0.42; p.armR.rotation.z = -0.42;
         p.head.rotation.x = 0.12;
       } else if (n.kidRole === 'jump') { // mid-air, again and again
-        p.legL.rotation.x = -0.55; p.legR.rotation.x = -0.4;
+        const up = n.bounceY / 0.36; p.legL.rotation.x = -0.55 * up; p.legR.rotation.x = 0.35 * up;
         p.armL.rotation.z = -0.55; p.armR.rotation.z = 0.55;
-        p.armL.rotation.x = -0.3 + sin(t * 8.4) * 0.15; p.armR.rotation.x = -0.3 + cos(t * 8.4) * 0.15;
-      } else if (n.kidRole === 'clap') { // keeping time for the others
-        const clap = 0.3 + abs(sin(t * 4.2)) * 0.3;
-        p.armL.rotation.x = -1.0; p.armR.rotation.x = -1.0;
-        p.armL.rotation.z = -clap; p.armR.rotation.z = clap;
-        p.head.rotation.x = 0.1;
+        p.armL.rotation.x = -0.3 + sin(t * 5.6) * 0.15; p.armR.rotation.x = -0.3 + cos(t * 5.6) * 0.15;
       }
+    }
+    if (n.carry) { p.armL.rotation.x = p.armR.rotation.x = -1.15; p.armL.rotation.z = 0.12; p.armR.rotation.z = -0.12; }
+    if (n.pose && at && n.walkAmt <= 0.05 && n.talkT <= 0) n.pose(p, t, n);
+    if (p.shinL) { const bend = n.sitting && at && n.walkAmt <= 0.03 ? 1.4 : 0; p.shinL.rotation.x = mix(p.shinL.rotation.x, bend, k); p.shinR.rotation.x = mix(p.shinR.rotation.x, bend * 0.92, k); }
+    if (n.dodge > 0) { p.armL.rotation.x = p.armR.rotation.x = -2.8; p.armL.rotation.z = -0.5; p.armR.rotation.z = 0.5; p.legL.rotation.x = -0.6; p.legR.rotation.x = 0.4; }
+    else if (n.pauseT > 0 && n.wavePause && n.pauseT > 0.9 && n.talkT <= 0) { p.armR.rotation.x = -2.6; p.armR.rotation.z = 0.35 + sin(t * 9) * 0.28; }
+    { // eyes follow you when you are close and in front of them
+      const to = turn(n.a, Math.atan2(me.x - n.x, me.z - n.z)), mind = hypot(me.x - n.x, me.z - n.z) < 5.5 && abs(to) < 1.5;
+      n.lookW = mix(n.lookW || 0, mind ? 1 : 0, dt ? min(1, dt * 5) : 1);
+      if (n.lookW > 0.01) { p.head.rotation.y = mix(p.head.rotation.y, clamp(to, -0.95, 0.95), n.lookW); p.head.rotation.x = mix(p.head.rotation.x, n.scale < 0.7 ? -0.2 : 0, n.lookW * 0.8); }
     }
     if (n.talkT > 0) { // talking to the player: gesture and turn the head their way
       p.armR.rotation.x = -0.85 + sin(t * 5 + n.seed) * 0.3;
@@ -1595,8 +1835,11 @@ window.TOWN_GAME = function (ui) {
 
   function updatePeople(dt) {
     const t = clock.value, nightOn = nightGoal > 0.5;
+    hornT -= dt; dodgeSay -= dt;
+    updateDuel(dt);
     for (const n of folk) {
       if (n.lineT > 0) n.lineT -= dt;
+      if (n.room && n.room !== inside) continue;
       if (n.resident) {
         if (n.talkT > 0) n.talkT -= dt;
         syncFolk(n, t, dt);
@@ -1604,15 +1847,18 @@ window.TOWN_GAME = function (ui) {
       }
       if (n.away) {
         if (!nightOn) {
+          if ((n.outT = (n.outT ?? folk.filter((o) => o.home === n.home && o.away).indexOf(n) * 0.9) - dt) > 0) continue; // out of the door one by one
+          n.outT = undefined;
           n.away = false; n.g.visible = true; n.shadow.visible = true;
           n.x = n.home.doorX; n.z = n.home.doorZ; n.y = floorAt(n.x, n.z); n.a = n.home.ry;
           n.lastX = n.x; n.lastZ = n.z; n.stuckT = 0;
           n.path = pathTo(n.x, n.z, n.home.stepX, n.home.stepZ);
           n.leaving = true;
-          if (n.place) n.place.r = 1.7;
+          if (n.place) n.place.r = n.reach;
         } else continue;
       }
       if (!n.goingHome && nightOn) startHome(n);
+      if (!n.leaving && !(n.enterT > 0) && jumpAside(n, dt)) { syncFolk(n, t, dt); continue; }
       if (n.goingHome) {
         if (!nightOn) { // morning came mid-journey: turn back to the day's business
           n.goingHome = false; n.enterT = 0; n.path = null; n.wait = 0.3;
@@ -1624,18 +1870,20 @@ window.TOWN_GAME = function (ui) {
           n.z += (iz - n.z) * min(1, dt * 3.4);
           n.walkAmt = 1; n.phase += dt * 9;
           if (n.enterT <= 0 || hypot(n.x - n.home.doorX, n.z - n.home.doorZ) < 0.3) {
-            n.away = true; n.goingHome = false; n.enterT = 0; n.g.visible = false; n.shadow.visible = false;
+            n.away = true; n.outT = undefined; n.goingHome = false; n.enterT = 0; n.g.visible = false; n.shadow.visible = false;
             if (n.bubble) n.bubble.sp.visible = false;
             if (n.place) n.place.r = 0;
             n.walkAmt = 0;
           }
+        } else if (n.talkT > 0) { // stopped for a word on the way
+          n.talkT -= dt; rest(n, dt); faceTo(n, me.x, me.z, dt);
         } else {
           n.homeT = (n.homeT || 0) + dt;
-          if (n.homeT > 50) n.path = [{ x: n.home.stepX, z: n.home.stepZ }]; // watchdog: a journey this long goes direct, no more looping the long way round
+          if (n.homeT > 50) { n.homeT = 25; n.path = hypot(me.x - n.x, me.z - n.z) > 24 ? null : pathTo(n.x, n.z, n.home.stepX, n.home.stepZ); } // watchdog: a journey this long starts over, or ends if nobody is there to see it
           if (followPath(n, dt, n.speed * 2.6, true)) { // evening hurry: home before the lamps settle
             if (hypot(n.x - n.home.stepX, n.z - n.home.stepZ) < 1.7) n.enterT = 0.85;
             else { // route abandoned far from home: still better in than standing outside forever
-              n.away = true; n.goingHome = false; n.g.visible = false; n.shadow.visible = false;
+              n.away = true; n.outT = undefined; n.goingHome = false; n.g.visible = false; n.shadow.visible = false;
               if (n.bubble) n.bubble.sp.visible = false;
               if (n.place) n.place.r = 0;
               n.walkAmt = 0;
@@ -1645,9 +1893,10 @@ window.TOWN_GAME = function (ui) {
         syncFolk(n, t, dt);
         continue;
       }
-      const frozen = n.talkT > 0;
+      notice(n, dt);
+      const frozen = n.talkT > 0 || n.pauseT > 0;
       if (frozen) {
-        n.talkT -= dt;
+        if (n.talkT > 0) n.talkT -= dt;
         n.walkAmt *= exp(-dt * 6);
         if (!n.sitting) faceTo(n, me.x, me.z, dt);
       }
@@ -1662,7 +1911,6 @@ window.TOWN_GAME = function (ui) {
       }
       if (!frozen) {
         if (n.role === 'duel') {
-          if (n === DUEL.a) updateDuel(dt, t); // runs the calm countdown too, so the argument can actually start
           if (DUEL.stage === 'calm') walkerStep(n, dt);
         } else if (n.role === 'walker') walkerStep(n, dt);
         else if (n.role === 'sitter') {
@@ -1687,7 +1935,7 @@ window.TOWN_GAME = function (ui) {
         } else if (n.role === 'kid') {
           if (!postStep(n, dt)) n.bounceY = 0;
           else {
-            n.bounceY = n.kidRole === 'jump' ? abs(sin(t * 4.2)) * 0.38 : 0;
+            n.bounceY = n.kidRole === 'jump' && ropeGroup.visible ? max(0, cos(t * 5.6)) ** 0.7 * 0.36 : 0; // off the ground just as the rope sweeps under
             if (n.kidRole === 'rope' && hypot(me.x - n.x, me.z - n.z) < 10) {
               n.sayCool = (n.sayCool ?? 5) - dt;
               if (n.sayCool <= 0) { n.sayCool = 7; say(n, pickLine(n), 2); }
@@ -1697,12 +1945,13 @@ window.TOWN_GAME = function (ui) {
       }
       syncFolk(n, t, dt);
     }
-    if (!KIDS[2].away && posted(KIDS[2])) { // Babloo's ball bounces beside him while he claps
-      kidBall.position.set(31.5, floorAt(31.5, -13.6) + 0.27 + abs(sin(t * 3.1)) * 0.22, -13.6);
+    if (!KIDS[2].away && posted(KIDS[2])) { // Babloo's ball bounces beside the game
+      kidBall.position.set(31.9, floorAt(31.9, -13.6) + 0.27 + abs(sin(t * 3.1)) * 0.22, -13.6);
       kidBall.rotation.y = t * 2;
     }
-    ropeGroup.rotation.x = t * 8.4;
-    ropeGroup.visible = posted(KIDS[0]) && posted(KIDS[1]) && !KIDS[0].away && !KIDS[1].away;
+    ropeGroup.rotation.x = t * 5.6;
+    ropeGroup.visible = KIDS.every((n) => posted(n) && !n.away && !n.goingHome && !(n.dodge > 0) && hypot(n.x - n.spotX, n.z - n.spotZ) < 0.35);
+    keepApart(dt);
     pumpHandle.rotation.z = pumpWorker.away || !posted(pumpWorker) ? 0 : sin(t * 2.4) * 0.45;
     bobber.position.y = -0.34 + sin(t * 1.7) * 0.05;
   }
@@ -1719,7 +1968,7 @@ window.TOWN_GAME = function (ui) {
   }));
   post(11.9, 9.6, 0.6, 0.6); post(11.7, 10.6, 0.6, 0.6);
   addFolk({ name: 'Seeta', x: 6.4, z: 6.4, a: -2.36, top: '#7b52c7', bottom: '#33404f', skirt: '#f2c230', dress: true, skin: '#d39c72', hairStyle: 'long', accent: '#fff4e2', role: 'sitter', sitting: true, actPose: 'sit', homeIdx: 1, tour: [[9.4, 7.4, 10.8, 8.5]], lines: ['Yahan baithkar town dekho, chain milta hai.', 'Chai yahin peeni chahiye thi.', 'Bench pe hawa kitni thandi hai.', 'Tum bhi baitho, ghoomte rahoge?'] });
-  addFolk({ name: 'Vinod', x: 8.65, z: -6.47, a: -0.93, top: '#24617a', bottom: '#5b6472', skin: '#8a5a3c', hairStyle: 'short', accent: '#ffd84d', role: 'sitter', sitting: true, actPose: 'read', prop: 'book', homeIdx: 7, tour: [[1.4, -8.6, 0, 0]], lines: ['Bas ek page aur...', 'Bench colony ka best office hai.', 'Kitaab aur hawa, aur kya chahiye?', 'Shhh, climax chal raha hai.'] });
+  addFolk({ name: 'Vinod', glasses: true, x: 8.65, z: -6.47, a: -0.93, top: '#24617a', bottom: '#5b6472', skin: '#8a5a3c', hairStyle: 'short', accent: '#ffd84d', role: 'sitter', sitting: true, actPose: 'read', prop: 'book', homeIdx: 7, tour: [[1.4, -8.6, 0, 0]], lines: ['Bas ek page aur...', 'Bench colony ka best office hai.', 'Kitaab aur hawa, aur kya chahiye?', 'Shhh, climax chal raha hai.'] });
   addFolk({ name: 'Raja the delivery boy', x: -20, z: -4.2, a: PI / 2, top: '#3d5bff', bottom: '#111318', skin: '#6e4530', hairStyle: 'cap', capColor: '#e5313f', accent: '#fff4e2', role: 'patrol', job: 'carry', homeIdx: 3, speed: 1.65, prop: 'box', points: [[-20, -4.2], [-13.5, 0], [-11.8, 30.5]], lines: ['Delivery! Rasta dijiye!', 'Yeh parcel chai stall ka hai.', 'Tez chal raha hoon, order hai!', 'Ek minute mein pahunchta hoon.'] });
   const pumpHandle = new T.Group();
   scene.add(model((k) => { // the handpump by the homes row
@@ -1785,6 +2034,7 @@ window.TOWN_GAME = function (ui) {
     bits.visible = true;
   }
 
+  openDoors();
   const arrow = model((k) => { k.put(CONE(4), '#f2672a', 0, 0.25, 0, 0.34, 0.5, 0.34, { rx: PI }); });
   scene.add(arrow);
 
@@ -1813,7 +2063,7 @@ window.TOWN_GAME = function (ui) {
     return {
       kicker: strip(p.cat), title: p.name, text: strip(p.desc), tags: p.tags, img: p.img, art: p.art, tall: kind === 'app',
       links: p.url ? [[p.live ? 'Visit the live site' : 'See the code', p.url]] : [],
-      go: kind ? [kind === 'app' ? 'Open the App room' : 'Open the UI/UX room', () => leaveTo(kind === 'app' ? 'app' : 'uiux')] : null
+      go: kind ? [{ ai: 'Open the AI/ML room', app: 'Open the App room', ui: 'Open the UI/UX room' }[kind], () => leaveTo(kind === 'ui' ? 'uiux' : kind)] : null
     };
   }
   function leaveTo(where) { ui.exit(where); }
@@ -1823,8 +2073,8 @@ window.TOWN_GAME = function (ui) {
      ------------------------------------------------------------------------ */
   const keys = new Set(), stick = { x: 0, y: 0 };
   function push(o, r) { // out of walls, out of the lake, inside the valley
-    for (const w of walls) {
-      if (driving && w === parkedWall) continue;
+    for (const w of o.x > 300 && inside && inside.walls ? inside.walls : walls) {
+      if (w === parkedWall && o === taxi) continue;
       if (w.r !== undefined) {
         const dx = o.x - w.x, dz = o.z - w.z, d = hypot(dx, dz), m = w.r + r;
         if (d < m && d > 0.001) { o.x = w.x + dx / d * m; o.z = w.z + dz / d * m; }
@@ -1836,7 +2086,7 @@ window.TOWN_GAME = function (ui) {
         }
       }
     }
-    if (!inside) { // interiors sit far outside the valley, so the town edge only applies outdoors
+    if (o.x < 150) { // interiors sit far outside the valley, so the town edge only applies outdoors
       const d = hypot(o.x, o.z);
       if (d > EDGE) { o.x *= EDGE / d; o.z *= EDGE / d; }
     }
@@ -1879,7 +2129,7 @@ window.TOWN_GAME = function (ui) {
     chirp([520, 780], 0.07, 'triangle');
     ui.card(near.card());
   }
-  function jump() { if (!driving && !me.air && !paused) { me.vy = 6.4; me.air = true; chirp([300, 420], 0.06, 'triangle', 0.035); } else if (driving && !paused) chirp([392, 392], 0.16, 'square', 0.04); }
+  function jump() { if (!driving && !me.air && !paused) { me.vy = 6.4; me.air = true; chirp([300, 420], 0.06, 'triangle', 0.035); } else if (driving && !paused) { hornT = 1; chirp([392, 392], 0.16, 'square', 0.04); } }
 
   function tick(dt) {
     let ix = stick.x, iy = stick.y;
@@ -1902,7 +2152,7 @@ window.TOWN_GAME = function (ui) {
       const went = hypot(taxi.x - wx, taxi.z - wz), want = abs(taxi.v) * dt;
       if (want > 0.02 && went < want * 0.6) { if (abs(taxi.v) > 5) chirp([110], 0.12, 'sawtooth', 0.05); taxi.v *= 0.45; }
       wheels.forEach((w, i) => { w.rotation.x += taxi.v * dt / 0.42; if (i < 2) w.rotation.y = -taxi.steer * 0.45; });
-      me.x = taxi.x; me.z = taxi.z; me.y = land(taxi.x, taxi.z);
+      me.x = parkedWall.x = taxi.x; me.z = parkedWall.z = taxi.z; me.y = land(taxi.x, taxi.z);
       if (abs(taxi.v) > 6 && (dustGap -= dt) < 0) { dustGap = 0.09; puff(taxi.x - sin(taxi.a) * 2 + (Math.random() - 0.5), me.y, taxi.z - cos(taxi.a) * 2); }
     } else {
       let goal = 0;
@@ -1940,8 +2190,8 @@ window.TOWN_GAME = function (ui) {
       if (hypot(me.x - taxi.x, me.z - taxi.z) < 3) best = 'taxi';
     }
     if (best !== near) { near = best; if (!driving) ui.near(near === 'taxi' ? ['Drive', 'the DoorWay taxi'] : near ? [near.verb, near.name] : null); }
-    arrow.visible = !!near && !driving;
-    if (arrow.visible) { const q = near === 'taxi' ? { x: taxi.x, z: taxi.z, up: 2.7 } : { x: near.x, z: near.z, up: near === catPlace ? 1.2 : 2.5 }; arrow.position.set(q.x, floorAt(q.x, q.z) + q.up + sin(clock.value * 4) * 0.12, q.z); arrow.rotation.y = clock.value * 1.6; }
+    arrow.visible = !!near && !driving && !(near.folk && near.folk.lineT > 0); // the speech bubble takes its place
+    if (arrow.visible) { const q = near === 'taxi' ? { x: taxi.x, z: taxi.z, up: 2.7 } : near.folk ? { x: near.folk.x, z: near.folk.z, up: (near.folk.sitting && posted(near.folk) ? 2.35 : 2.5) * near.folk.scale + 0.1 + (near.folk.sitting && posted(near.folk) ? near.folk.seatOff || 0 : 0) } : { x: near.x, z: near.z, up: near === catPlace ? 1.2 : 2.5 }; arrow.position.set(q.x, (inside ? 0 : floorAt(q.x, q.z)) + q.up + sin(clock.value * 4) * 0.12, q.z); arrow.rotation.y = clock.value * 1.6; }
 
     for (const c of cups) {
       if (c.got) continue;
@@ -1982,6 +2232,8 @@ window.TOWN_GAME = function (ui) {
     }
     cat.position.set(billi.x, 0.06, billi.z); cat.rotation.y = billi.a; tail.rotation.set(-0.5, 0, sin(t * 2.4) * 0.5);
     catPlace.x = billi.x; catPlace.z = billi.z; billi.shadow.position.set(billi.x, 0.14, billi.z);
+    rocket.update(dt, t);
+    if (inside && inside.walk) inside.update(t, dt);
     updatePeople(dt); // the townsfolk: walking, working, chatting, and heading home at night
   }
 
@@ -1997,17 +2249,20 @@ window.TOWN_GAME = function (ui) {
     view.x = mix(view.x, me.x, k); view.y = mix(view.y, me.y + h, k); view.z = mix(view.z, me.z, k);
     let dist = (driving ? 10.5 : 6.6) * (tall ? 1.18 : 1), pitch = view.pitch;
     if (view.intro > 0) { view.intro = max(0, view.intro - dt / 3.2); const q = view.intro ** 2 * (3 - 2 * view.intro); dist = mix(dist, 46, q); pitch = mix(pitch, 0.62, q); }
-    if (inside) { dist = 11.5 * (tall ? 1.18 : 1); pitch = 0.92; } // dollhouse view: you look down into the room you are in
+    if (inside && inside.walk) { dist = 7.4 * (tall ? 1.2 : 1); pitch = clamp(view.pitch, 0.3, 1.1); } else if (inside) { dist = 11.5 * (tall ? 1.18 : 1); pitch = 0.92; } // dollhouse view: you look down into the room you are in
     const dx = sin(view.yaw) * cos(pitch), dy = sin(pitch), dz = cos(view.yaw) * cos(pitch);
     if (view.intro === 0) for (let s = 0.8; s < dist; s += 0.35) { // step in front of a wall instead of looking through it
       const x = view.x + dx * s, y = view.y + dy * s, z = view.z + dz * s;
-      if (walls.some((w) => w.w !== undefined && w.h > 2.5 && y < w.h && abs(x - w.x) < w.w + 0.3 && abs(z - w.z) < w.d + 0.3)) { dist = max(1.6, s - 0.3); break; }
+      if ((inside && inside.walls ? inside.walls : walls).some((w) => w.w !== undefined && w.h > 2.5 && y < w.h && abs(x - w.x) < w.w + 0.3 && abs(z - w.z) < w.d + 0.3) || (!inside && s > 1 && leafy.some((q) => { if (hypot(x - q.x, z - q.z) > q.r) return false; const up = y - land(q.x, q.z); return up > q.lo && up < q.hi; }))) { dist = max(1.6, s - 0.3); break; }
     }
     view.dist = dist < view.dist ? mix(view.dist, dist, snap ? 1 : 1 - exp(-dt * 16)) : mix(view.dist, dist, snap ? 1 : 1 - exp(-dt * 3.5));
     if (view.intro > 0) view.dist = dist;
     const cx = view.x + dx * view.dist, cz = view.z + dz * view.dist;
     cam.position.set(cx, max(view.y + dy * view.dist, (inside ? 0.6 : land(cx, cz) + 0.6)), cz); // no terrain under a house interior
-    cam.lookAt(view.x, view.y + 0.25, view.z);
+    /* stand still by the pad and your eyes follow the rocket */
+    const watch = rocket && !inside && !driving && view.intro === 0 && view.rest <= 0 && me.v < 0.4 && (['up', 'fall', 'tip'].includes(rocket.state) || (rocket.state === 'wreck' && rocket.t > 4.8)) && hypot(me.x - rooms.PAD.x, me.z - rooms.PAD.z) < 30;
+    view.sky = mix(view.sky || 0, watch ? 1 : 0, 1 - exp(-dt * (watch ? 2.4 : 4)));
+    if (view.sky > 0.01) { const q = view.sky * 0.8; cam.position.y = mix(cam.position.y, max(land(cx, cz) + 0.7, view.y - 0.5), q); cam.lookAt(mix(view.x, rocket.pos.x, q), mix(view.y + 0.25, rocket.pos.y, q), mix(view.z, rocket.pos.z, q)); } else cam.lookAt(view.x, view.y + 0.25, view.z);
     sky.position.copy(cam.position);
   }
 
@@ -2043,12 +2298,15 @@ window.TOWN_GAME = function (ui) {
     }
   }
   function photo(c, w, h, dark, plain) { // one still picture, without disturbing the game
+    const room = inside && inside.walk ? inside : null;
+    if (room && plain) showRoom(null);
     const n = night.value, fog = [scene.fog.near, scene.fog.far], extras = [clouds, hero, me.shadow, ...birds], was = extras.map((o) => o.visible);
     if (plain) { extras.forEach((o) => { o.visible = false; }); scene.fog.near = 900; scene.fog.far = 1000; }
     night.value = dark ? 1 : 0; paintLight(); sky.position.copy(c.position);
     gl.setPixelRatio(1); gl.setSize(w, h, false); gl.render(scene, c);
     const url = gl.domElement.toDataURL('image/webp', 0.86);
     extras.forEach((o, i) => { o.visible = was[i]; }); [scene.fog.near, scene.fog.far] = fog;
+    if (room && plain) showRoom(room);
     night.value = n; paintLight(); resize(); sky.position.copy(cam.position); gl.render(scene, cam);
     return url;
   }
@@ -2063,7 +2321,7 @@ window.TOWN_GAME = function (ui) {
     return photo(c, 1600, 900, dark, false);
   }
 
-  const STOPS = [['Gate', 0, 49, PI], ['Chai and contact', -7.1, 31, -PI / 2], ['Lake', 20, 38, PI / 2], ['Taxi', 4.8, 21.4, PI / 2], ['Bazaar', -23.6, 0, -PI / 2], ['AI Lab', -50, 0, -PI / 2], ['Apps', 19, -1.8, PI, -7], ['Design studio', 44.5, 2.3, 0, 8], ['Hall of wins', 0, -33, PI], ['Posters', 33, -19.6, PI], ['My story', -12.7, -19, -PI / 2, -21]];
+  const STOPS = [['Gate', 0, 49, PI], ['Chai and contact', -7.1, 31, -PI / 2, 31, -20], ['Lake', 20, 38, PI / 2, 42, 38], ['Taxi', 4.8, 21.4, PI / 2, 18.5, 9], ['Bazaar', -23.6, 0, -PI / 2], ['AI Lab', -53.8, 0, -PI / 2], ['Apps', 19, -1.8, PI, -7], ['Design studio', 44.5, 2.3, 0, 8], ['Hall of wins', 0, -33, PI], ['Posters', 33, -19.6, PI], ['My story', -12.7, -19, -PI / 2, -21], ['Rocket pad', -53.2, -15, PI, -20, -46], ['Lake cafe', 3.4, 30.5, PI / 2, 30, 19]];
   function goTo(i) {
     const [, x, z, a] = STOPS[i];
     if (inside) exitInterior();
@@ -2073,7 +2331,7 @@ window.TOWN_GAME = function (ui) {
   }
 
   return {
-    ready,
+    ready, folk, walls, places, taxi, me, venues, rocket, enterVenue, // all but the first are for checks
     start() { resize(); follow(0, true); last = performance.now(); count = 0; if (!raf) raf = requestAnimationFrame(frame); },
     stop() { cancelAnimationFrame(raf); raf = 0; keys.clear(); stick.x = stick.y = 0; if (audio) audio.suspend(); },
     warm() { gl.compile(scene, cam); resize(); follow(0, true); gl.render(scene, cam); },
@@ -2083,7 +2341,7 @@ window.TOWN_GAME = function (ui) {
     night(v) { nightGoal = v ? 1 : 0; },
     sound(v) { loud = v; if (v) chirp([660, 880], 0.07, 'triangle'); },
     cups: () => cups.map((c) => ({ x: c.x, z: c.z, got: c.got, name: c.w.name })),
-    state: () => ({ x: me.x, z: me.z, y: me.y, driving, near: near && (near === 'taxi' ? 'taxi' : near.name), found: found(), sharp, calls: gl.info.render.calls, tris: gl.info.render.triangles, night: nightGoal, pitch: Math.round(view.pitch * 100) / 100, dist: Math.round(view.dist * 10) / 10, people: folk.filter((n) => !n.away).length, duel: DUEL.stage, stuck: folk.filter((n) => n.stuckT > 0.6).map((n) => `${n.name}@${Math.round(n.x)},${Math.round(n.z)}`), recoveries, folkpos: folk.map((n) => `${n.name}:${Math.round(n.x * 10) / 10},${Math.round(n.z * 10) / 10}:${n.resident ? 'res' : n.away ? 'in' : n.goingHome ? (n.enterT > 0 ? 'enter' : 'home') : n.leaving ? 'out' : 'free'}`) }),
+    state: () => ({ x: me.x, z: me.z, y: me.y, driving, near: near && (near === 'taxi' ? 'taxi' : near.name), found: found(), sharp, calls: gl.info.render.calls, tris: gl.info.render.triangles, night: nightGoal, pitch: Math.round(view.pitch * 100) / 100, dist: Math.round(view.dist * 10) / 10, people: folk.filter((n) => !n.away && !n.room).length, room: inside ? inside.name || 'home' : null, rocket: rocket.state, duel: DUEL.stage, stuck: folk.filter((n) => n.stuckT > 0.6).map((n) => `${n.name}@${Math.round(n.x)},${Math.round(n.z)}`), recoveries, folkpos: folk.map((n) => `${n.name}:${Math.round(n.x * 10) / 10},${Math.round(n.z * 10) / 10}:${n.resident ? 'res' : n.away ? 'in' : n.goingHome ? (n.enterT > 0 ? 'enter' : 'home') : n.leaving ? 'out' : 'free'}`) }),
     warp(x, z) { if (driving) { taxi.x = x; taxi.z = z; } me.x = x; me.z = z; me.y = floorAt(x, z); view.intro = 0; }
   };
 };
