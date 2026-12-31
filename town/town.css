@@ -126,3 +126,53 @@ html:has(.in-town) { scrollbar-gutter: auto; } /* the town uses the full width *
 @media (min-width: 821px) { .hdr__clock .sep, .hdr__clock #date { display: none; } }
 @media (min-width: 821px) and (max-width: 1249px) { .hdr__clock { display: none; } }
 @media (max-width: 720px) { .nagar__gate::after { background: linear-gradient(0deg, rgba(34, 20, 36, 0.92) 30%, rgba(34, 20, 36, 0) 72%); } }
+
+/* ---------- Phone: camera, calls and youtube inside the game ---------- */
+.town__phone { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: 1rem; pointer-events: none; }
+.town__phone[hidden] { display: none; }
+.tp__frame { pointer-events: auto; position: relative; width: min(94vw, 360px); height: min(92%, 720px); max-height: 720px; background: #101418; border-radius: 44px; border: 3px solid #2b2f36; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; overflow: hidden; color: #eef2f6; }
+.tp__notch { position: absolute; top: 8px; left: 50%; translate: -50% 0; width: 110px; height: 24px; background: #000; border-radius: 999px; z-index: 2; }
+.tp__status { display: flex; justify-content: space-between; padding: 0.55rem 1.2rem 0.3rem; font-size: 0.8rem; font-weight: 700; }
+.tp__screen { flex: 1; overflow-y: auto; padding: 0.6rem 1rem 1rem; }
+.tp__homebar { background: none; border: 0; padding: 0.6rem; display: grid; place-items: center; cursor: pointer; }
+.tp__homebar i { width: 110px; height: 5px; border-radius: 99px; background: #eef2f6; display: block; }
+.tp__hello { font-size: 1.5rem; font-weight: 800; margin: 0.4rem 0 0; }
+.tp__sub, .tp__hint, .tp__tip { color: #9fb0c3; font-size: 0.85rem; }
+.tp__apps { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1.1rem 0; }
+.tp__app { background: #1b2129; border: 1px solid #2b3542; border-radius: 18px; color: #eef2f6; padding: 1rem 0.6rem; font: inherit; font-weight: 700; display: grid; justify-items: center; gap: 0.45rem; cursor: pointer; min-height: 96px; }
+.tp__ico { width: 52px; height: 52px; border-radius: 16px; background: var(--c); display: grid; place-items: center; font-size: 1.5rem; }
+.tp__head { font-size: 1.25rem; font-weight: 800; margin: 0.3rem 0 0.8rem; }
+.tp__back { background: none; border: 0; color: #7ff0ff; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; padding: 0.6rem 0; }
+.tp__camview { height: 42%; min-height: 170px; border-radius: 18px; background: linear-gradient(160deg, #2b3a4a, #141c26); display: grid; place-items: center; text-align: center; color: #9fb0c3; padding: 1rem; margin-bottom: 0.8rem; }
+.tp__shutter { display: block; margin: 0.4rem auto; width: 72px; height: 72px; border-radius: 50%; background: #fffaf0; border: 5px solid #e5313f; cursor: pointer; padding: 0; }
+.tp__shutter i { display: block; width: 54px; height: 54px; border-radius: 50%; background: #e5313f; margin: 4px auto; }
+.tp__thumbs { display: flex; gap: 0.4rem; margin: 0.6rem 0; overflow: hidden; }
+.tp__thumbs img { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; }
+.tp__contacts { display: grid; gap: 0.45rem; }
+.tp__contact { display: flex; align-items: center; gap: 0.7rem; background: #1b2129; border: 1px solid #2b3542; color: #eef2f6; border-radius: 14px; padding: 0.55rem 0.8rem; font: inherit; font-weight: 600; cursor: pointer; text-align: left; min-height: 52px; }
+.tp__avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--c, #333); display: grid; place-items: center; font-weight: 800; color: #fff; flex: none; }
+.tp__call { text-align: center; padding-top: 6%; }
+.tp__call .tp__avatar { width: 96px; height: 96px; font-size: 2rem; margin: 0 auto 1rem; }
+.tp__bars { display: flex; gap: 5px; justify-content: center; align-items: flex-end; height: 36px; margin: 1rem 0; }
+.tp__bars i { width: 7px; background: #19c98a; border-radius: 99px; animation: tpBar 0.7s ease-in-out infinite alternate; }
+.tp__bars i:nth-child(2) { animation-delay: 0.15s; }
+.tp__bars i:nth-child(3) { animation-delay: 0.3s; }
+.tp__bars i:nth-child(4) { animation-delay: 0.45s; }
+.tp__bars i:nth-child(5) { animation-delay: 0.6s; }
+@keyframes tpBar { from { height: 10px; } to { height: 34px; } }
+.tp__endcall { background: #e5313f; color: #fff; border: 0; border-radius: 999px; padding: 0.85rem 1.6rem; font: inherit; font-weight: 800; cursor: pointer; margin-top: 1rem; min-height: 48px; }
+.tp__caption { min-height: 3.2em; color: #cfe3f5; font-size: 1.02rem; padding: 0 0.4rem; }
+.tp__player { aspect-ratio: 16/9; background: #000; border-radius: 14px; overflow: hidden; display: grid; place-items: center; margin-bottom: 0.8rem; }
+.tp__player iframe { width: 100%; height: 100%; border: 0; }
+.tp__presets { display: grid; gap: 0.5rem; margin-bottom: 0.8rem; }
+.tp__presets button { background: #1b2129; border: 1px solid #2b3542; color: #eef2f6; border-radius: 12px; padding: 0.7rem 0.9rem; font: inherit; font-weight: 700; cursor: pointer; text-align: left; min-height: 48px; }
+.tp__ytform { display: flex; gap: 0.5rem; margin-bottom: 0.6rem; }
+.tp__ytform input { flex: 1; min-width: 0; background: #1b2129; border: 1px solid #2b3542; color: #eef2f6; border-radius: 12px; padding: 0.7rem 0.8rem; font: inherit; }
+.tp__ytform button { background: #1b2129; border: 1px solid #2b3542; color: #eef2f6; border-radius: 12px; padding: 0.7rem 0.9rem; font: inherit; font-weight: 700; cursor: pointer; min-height: 48px; }
+.tp__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.tp__grid figure { margin: 0; }
+.tp__grid img { width: 100%; border-radius: 12px; display: block; }
+.tp__grid a { color: #7ff0ff; font-size: 0.85rem; font-weight: 700; }
+.tp__flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.tp__flash.go { animation: tpFlash 0.45s ease-out; }
+@keyframes tpFlash { 15% { opacity: 0.95; } }

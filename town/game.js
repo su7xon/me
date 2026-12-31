@@ -787,6 +787,9 @@ window.TOWN_GAME = function (ui) {
       add(s < 0 ? 'armL' : 'armR', 0.68, s * 0.37, (k) => { k.tube('#1f1b1f', 0, -0.26, 0, 0.1, 0.3, { seg: 8 }); k.tube('#d39c72', 0, -0.55, 0, 0.072, 0.32, { seg: 8 }); k.ball('#d39c72', 0, -0.58, 0, 0.09); }, body);
       add(s < 0 ? 'legL' : 'legR', 0.84, s * 0.15, (k) => { k.tube('#5b6472', 0, -0.66, 0, 0.115, 0.68, { seg: 8 }); k.box('#fffaf0', 0, -0.84, 0.06, 0.22, 0.17, 0.4); k.box('#f2672a', 0, -0.84, 0.06, 0.24, 0.05, 0.42, { line: false }); });
     }
+    const phoneProp = model((k) => { k.box('#1a1818', 0, -0.16, 0, 0.17, 0.32, 0.045); k.box('#9fd8ee', 0, -0.16, 0.028, 0.14, 0.27, 0.012, { lit: true, line: false }); });
+    phoneProp.position.set(0, -0.62, 0.12); phoneProp.rotation.x = 0.45; // the phone he carries everywhere, screen out
+    parts.armR.add(phoneProp);
     scene.add(hero);
   }
   const me = { x: 0, z: 50.5, y: 0, vy: 0, a: PI, v: 0, step: 0, air: false, shadow: blob(0.62) };
@@ -2344,7 +2347,7 @@ window.TOWN_GAME = function (ui) {
     start() { resize(); follow(0, true); last = performance.now(); count = 0; if (!raf) raf = requestAnimationFrame(frame); },
     stop() { cancelAnimationFrame(raf); raf = 0; keys.clear(); stick.x = stick.y = 0; if (audio) audio.suspend(); },
     warm() { gl.compile(scene, cam); resize(); follow(0, true); gl.render(scene, cam); },
-    resize, use, jump, goTo, overhead, postcard, stops: STOPS, keys, stick,
+    resize, use, jump, goTo, snap() { gl.render(scene, cam); return gl.domElement.toDataURL('image/png'); }, overhead, postcard, stops: STOPS, keys, stick,
     look(dx, dy) { view.yaw -= dx * 0.0052; view.pitch = clamp(view.pitch + dy * 0.0036, -0.12, 1.1); view.rest = 1.6; },
     pause(v) { paused = v; if (v) { keys.clear(); stick.x = stick.y = 0; } },
     night(v) { nightGoal = v ? 1 : 0; },

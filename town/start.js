@@ -25,6 +25,7 @@
         <button type="button" data-do="map">Map</button>
         <button type="button" data-do="night" aria-pressed="false">Night</button>
         <button type="button" data-do="sound" aria-pressed="true">Sound</button>
+        <button type="button" data-do="phone" aria-pressed="false">Phone</button>
         <button type="button" data-do="exit" id="townExit">Exit</button>
       </div>
     </div>
@@ -42,6 +43,15 @@
         <button type="button" class="town__close" id="townMapClose">Close map</button>
         <div class="town__paper"></div>
       </div>
+    </div>
+    <div class="town__phone" id="townPhone" hidden>
+      <div class="tp__frame">
+        <div class="tp__notch"></div>
+        <div class="tp__status"><span id="tpClock">--:--</span><span>5G ▂▄▆</span></div>
+        <div class="tp__screen" id="tpScreen"></div>
+        <button type="button" class="tp__homebar" id="tpHomeBtn" aria-label="Phone home"><i></i></button>
+      </div>
+      <div class="tp__flash" id="tpFlash" aria-hidden="true"></div>
     </div>`;
   document.body.append(el);
   const canvas = $('.town__view', el), load = $('.town__load', el), card = $('#townCard'), map = $('#townMap'), useBtn = $('#townUse'), toastBox = $('.town__toast', el), hello = $('#townHello');
@@ -114,7 +124,7 @@
   function exit(where) {
     if (el.hidden) return;
     if (game) game.stop();
-    closeCard(); closeMap();
+    closeCard(); closeMap(); closePhone(true);
     el.hidden = true;
     hello.classList.remove('on');
     document.body.classList.remove('in-town');
@@ -202,6 +212,167 @@
     } else if (e.target === map || e.target.closest('#townMapClose')) closeMap();
   });
 
+  /* --- phone: camera, calls and youtube, all inside the game --- */
+  const phoneEl = $('#townPhone'), tpScreen = $('#tpScreen'), tpClockEl = $('#tpClock');
+  let tpScreenName = 'home', tpClockT = 0, tpCallT = 0, tpRingT = 0, tpContact = null, tpAudio = null;
+  const tpGallery = [];
+  const tpNow = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  function tpBeat(freq, dur = 0.12, vol = 0.05, type = 'sine', when = 0) {
+    if (!sound) return;
+    try {
+      tpAudio = tpAudio || new (window.AudioContext || window.webkitAudioContext)();
+      if (tpAudio.state === 'suspended') tpAudio.resume();
+      const t0 = tpAudio.currentTime + when, o = tpAudio.createOscillator(), g = tpAudio.createGain();
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+      o.connect(g).connect(tpAudio.destination); o.start(t0); o.stop(t0 + dur + 0.05);
+    } catch (err) { /* a silent phone */ }
+  }
+  function tpStopCall() { tpContact = null; clearInterval(tpCallT); tpCallT = 0; clearTimeout(tpCallT); clearInterval(tpRingT); tpRingT = 0; }
+  function tpContacts() { return (game && game.folk ? game.folk : []).filter((n) => !n.indoor && !n.room && n.name).slice(0, 40); }
+  const tpInitials = (n) => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  function tpCapture() {
+    if (!game || !game.snap) return;
+    let url = '';
+    try { url = game.snap(); } catch (err) { return; }
+    if (!url) return;
+    tpGallery.unshift(url);
+    if (tpGallery.length > 12) tpGallery.length = 12;
+    tpBeat(1200, 0.16, 0.06);
+    const fl = $('#tpFlash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
+    tpShow('camera');
+  }
+  function tpDial(i) {
+    const list = tpContacts(), n = list[i];
+    if (!n) return;
+    tpContact = n;
+    tpBeat(660, 0.1, 0.05, 'triangle');
+    tpScreen.innerHTML = `
+      <div class="tp__call">
+        <div class="tp__avatar" style="--c:${esc(n.top || '#333')}">${esc(tpInitials(n.name))}</div>
+        <div class="tp__head">${esc(n.name)}</div>
+        <p class="tp__hint" id="tpCallStat">Calling…</p>
+        <div class="tp__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="tp__caption" id="tpCaption"></p>
+        <button type="button" class="tp__endcall" data-endcall>End call</button>
+      </div>`;
+    const ring = () => { tpBeat(440, 0.14, 0.045, 'square'); tpBeat(480, 0.14, 0.045, 'square', 0.18); };
+    ring();
+    tpRingT = setInterval(ring, 1800);
+    tpCallT = setTimeout(() => {
+      clearInterval(tpRingT); tpRingT = 0;
+      const stat = $('#tpCallStat'); if (stat) stat.textContent = 'Connected';
+      tpBeat(880, 0.12, 0.05, 'triangle');
+      const cap = () => {
+        const elx = $('#tpCaption');
+        if (!elx || !tpContact) return;
+        elx.textContent = tpContact.lines && tpContact.lines.length ? tpContact.lines[Math.floor(Math.random() * tpContact.lines.length)] : 'Aur, sab badhiya?';
+      };
+      cap();
+      tpCallT = setInterval(cap, 3200);
+    }, 2300);
+  }
+  function tpPlay(raw, title) {
+    const s = String(raw || '').trim();
+    const m = s.match(/(?:v=|youtu\.be\/|\/embed\/)([\w-]{6,})/) || s.match(/^[\w-]{11}$/);
+    const id = m ? (m[1] || m[0]) : '';
+    const box = $('#tpPlayer');
+    if (!box) return;
+    if (!id) { box.innerHTML = '<p class="tp__hint">Link theek nahi laga — sahi YouTube link paste karo.</p>'; return; }
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(title || id)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    tpBeat(880, 0.08, 0.04, 'triangle');
+  }
+  function tpShow(name) {
+    tpScreenName = name;
+    tpStopCall();
+    if (name === 'camera') {
+      tpScreen.innerHTML = `
+        <div class="tp__head">Camera</div>
+        <div class="tp__camview"><span>Live view — game tumhare peeche chal raha hai, shutter dabao photo kheecho!</span></div>
+        <button type="button" class="tp__shutter" data-shutter aria-label="Take photo"><i></i></button>
+        <div class="tp__thumbs">${tpGallery.slice(0, 4).map((src) => `<img src="${src}" alt="">`).join('')}</div>
+        <button type="button" class="tp__back" data-back>‹ Home</button>`;
+    } else if (name === 'call') {
+      const list = tpContacts();
+      tpScreen.innerHTML = `
+        <div class="tp__head">Call karo</div>
+        <div class="tp__contacts">${list.length ? list.map((n, i) => `<button type="button" class="tp__contact" data-contact="${i}"><span class="tp__avatar" style="--c:${esc(n.top || '#333')}">${esc(tpInitials(n.name))}</span><span>${esc(n.name)}</span></button>`).join('') : '<p class="tp__hint">Koi contact nahi mila</p>'}</div>
+        <button type="button" class="tp__back" data-back>‹ Home</button>`;
+    } else if (name === 'youtube') {
+      tpScreen.innerHTML = `
+        <div class="tp__head">YouTube</div>
+        <div class="tp__player" id="tpPlayer"><p class="tp__hint">Neeche se koi video ya gaana chuno</p></div>
+        <div class="tp__presets">
+          <button type="button" data-preset="aqz-KE-bpKQ" data-title="Big Buck Bunny">🍿 Big Buck Bunny (film)</button>
+          <button type="button" data-preset="kJQP7kiw5Fk" data-title="Despacito">🎵 Despacito — gaana</button>
+          <button type="button" data-preset="dQw4w9WgXcQ" data-title="Never Gonna Give You Up">🎤 Never Gonna Give You Up</button>
+        </div>
+        <form class="tp__ytform"><input name="yt" type="text" placeholder="YouTube link ya video ID paste karo" aria-label="YouTube link" autocomplete="off"><button type="submit">Play</button></form>
+        <button type="button" class="tp__back" data-back>‹ Home</button>`;
+    } else if (name === 'gallery') {
+      tpScreen.innerHTML = `
+        <div class="tp__head">Gallery</div>
+        ${tpGallery.length ? `<div class="tp__grid">${tpGallery.map((src, i) => `<figure><img src="${src}" alt="Game photo ${i + 1}"><a href="${src}" download="nagar-photo-${i + 1}.png">Save photo ${i + 1}</a></figure>`).join('')}</div>` : '<p class="tp__hint">Abhi koi photo nahi — Camera se pehli photo kheecho!</p>'}
+        <button type="button" class="tp__back" data-back>‹ Home</button>`;
+    } else {
+      tpScreenName = 'home';
+      tpScreen.innerHTML = `
+        <div class="tp__home">
+          <p class="tp__hello">Namaste, Ayush</p>
+          <p class="tp__sub">Ayush ka Nagar phone</p>
+          <div class="tp__apps">
+            <button type="button" class="tp__app" data-tp="camera"><span class="tp__ico" style="--c:#19a974">📷</span>Camera</button>
+            <button type="button" class="tp__app" data-tp="call"><span class="tp__ico" style="--c:#3d5bff">📞</span>Call</button>
+            <button type="button" class="tp__app" data-tp="youtube"><span class="tp__ico" style="--c:#e5313f">▶️</span>YouTube</button>
+            <button type="button" class="tp__app" data-tp="gallery"><span class="tp__ico" style="--c:#f2672a">🖼️</span>Gallery</button>
+          </div>
+          <p class="tp__tip">Camera se photo kheecho, doston ko call karo, ya gaane-video chalao — sab game ke andar.</p>
+        </div>`;
+    }
+    const f = tpScreen.querySelector('button, input');
+    if (f) f.focus({ preventScroll: true });
+  }
+  tpScreen.addEventListener('click', (e) => {
+    const app = e.target.closest('[data-tp]');
+    if (app) { tpBeat(880, 0.07, 0.04, 'triangle'); tpShow(app.dataset.tp); return; }
+    if (e.target.closest('[data-shutter]')) { tpCapture(); return; }
+    if (e.target.closest('[data-endcall]')) { tpStopCall(); tpShow('call'); return; }
+    const ct = e.target.closest('[data-contact]');
+    if (ct) { tpDial(Number(ct.dataset.contact)); return; }
+    const pv = e.target.closest('[data-preset]');
+    if (pv) { tpPlay(pv.dataset.preset, pv.dataset.title); return; }
+    if (e.target.closest('[data-back]')) tpShow('home');
+  });
+  tpScreen.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = e.target.querySelector('input[name="yt"]');
+    if (inp) tpPlay(inp.value.trim(), 'Your video');
+  });
+  function openPhone() {
+    if (!game || !phoneEl.hidden) return;
+    if (!card.hidden) closeCard();
+    if (!map.hidden) closeMap();
+    phoneEl.hidden = false;
+    const pb = $('[data-do="phone"]', el); if (pb) pb.setAttribute('aria-pressed', 'true');
+    game.pause(true);
+    hello.classList.remove('on');
+    tpShow(tpScreenName === 'call' ? 'home' : tpScreenName);
+    tpClockEl.textContent = tpNow();
+    clearInterval(tpClockT);
+    tpClockT = setInterval(() => { tpClockEl.textContent = tpNow(); }, 15000);
+    $('#tpHomeBtn').focus({ preventScroll: true });
+  }
+  function closePhone(silent = false) {
+    if (phoneEl.hidden) return;
+    phoneEl.hidden = true;
+    tpStopCall();
+    clearInterval(tpClockT); tpClockT = 0;
+    const pb = $('[data-do="phone"]', el); if (pb) pb.setAttribute('aria-pressed', 'false');
+    if (!silent && game && card.hidden && map.hidden) { game.pause(false); canvas.focus({ preventScroll: true }); }
+  }
+  function togglePhone() { if (phoneEl.hidden) openPhone(); else closePhone(); }
+  $('#tpHomeBtn').addEventListener('click', () => { if (tpScreenName !== 'home') tpShow('home'); else closePhone(); });
+
   /* --- buttons --- */
   let isNight = false, sound = true;
   function setNight(v) {
@@ -217,6 +388,7 @@
     if (d === 'exit') return exit();
     if (!game) return;
     if (d === 'map') { if (map.hidden) openMap(); else closeMap(); return; }
+    if (d === 'phone') { togglePhone(); return; }
     if (d === 'night') setNight(!isNight);
     if (d === 'sound') { sound = !sound; b.setAttribute('aria-pressed', String(sound)); game.sound(sound); }
     canvas.focus({ preventScroll: true });
@@ -232,11 +404,13 @@
     if (el.hidden || above()) return;
     if (e.key === 'Tab') return trap(e);
     e.stopPropagation();
-    if (e.code === 'Escape') { e.preventDefault(); if (!card.hidden) closeCard(); else if (!map.hidden) closeMap(); else exit(); return; }
+    if (e.code === 'Escape') { e.preventDefault(); if (!phoneEl.hidden) closePhone(); else if (!card.hidden) closeCard(); else if (!map.hidden) closeMap(); else exit(); return; }
     if (!game || e.ctrlKey || e.metaKey || e.altKey) return;
     const onButton = document.activeElement !== canvas && /^(Enter|Space)$/.test(e.code);
     if (onButton) return;
     if (!card.hidden) { if (e.code === 'KeyE' && !e.repeat) closeCard(); return; }
+    if (!phoneEl.hidden) { if (e.code === 'KeyP' && !e.repeat) togglePhone(); return; }
+    if (e.code === 'KeyP' && !e.repeat) { togglePhone(); return; }
     if (e.code === 'KeyM' && !e.repeat) { if (map.hidden) openMap(); else closeMap(); return; }
     if (!map.hidden) return;
     if (MOVE.test(e.code)) { e.preventDefault(); game.keys.add(e.code); return; }
