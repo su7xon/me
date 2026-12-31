@@ -214,7 +214,7 @@
 
   /* --- phone: camera, calls and youtube, all inside the game --- */
   const phoneEl = $('#townPhone'), tpScreen = $('#tpScreen'), tpClockEl = $('#tpClock');
-  let tpScreenName = 'home', tpClockT = 0, tpCallT = 0, tpRingT = 0, tpContact = null, tpAudio = null;
+  let tpScreenName = 'home', tpClockT = 0, tpCallT = 0, tpRingT = 0, tpContact = null, tpAudio = null, tpSearchAbort = 0;
   const tpGallery = [];
   const tpNow = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
   function tpBeat(freq, dur = 0.12, vol = 0.05, type = 'sine', when = 0) {
@@ -272,6 +272,36 @@
       tpCallT = setInterval(cap, 3200);
     }, 2300);
   }
+  function tpFetch(url, ms) {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), ms);
+    return fetch(url, { signal: ctl.signal }).finally(() => clearTimeout(t));
+  }
+  async function tpFetchJson(url, ms) { const r = await tpFetch(url, ms); if (!r.ok) throw new Error('http ' + r.status); return r.json(); }
+  async function tpSearch(q) { // real search: ask a Piped instance, tap a result, it plays in the phone
+    const box = $('#tpResults');
+    if (!box) return;
+    const my = ++tpSearchAbort;
+    box.innerHTML = '<p class="tp__hint">Search ho raha hai…</p>';
+    const fmt = (s) => { s = Math.round(+s || 0); if (!(s > 0)) return ''; const mm = Math.floor(s / 60), h = Math.floor(mm / 60); return h ? `${h}:${String(mm % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : `${mm}:${String(s % 60).padStart(2, '0')}`; };
+    const apis = ['https://api.piped.private.coffee', 'https://pipedapi.reallyaweso.me', 'https://api.piped.ytuta.com'];
+    for (const api of apis) {
+      if (my !== tpSearchAbort) return;
+      try {
+        const data = await tpFetchJson(`${api}/search?q=${encodeURIComponent(q)}&filter=videos`, 8000);
+        const items = ((data && data.items) || []).map((v) => {
+          const m = String(v.url || '').match(/v=([\w-]{11})/);
+          return m && v.title ? { id: m[1], title: v.title, meta: [v.uploaderName, fmt(v.duration)].filter(Boolean).join(' · ') } : null;
+        }).filter(Boolean).slice(0, 10);
+        if (items.length) {
+          if (my !== tpSearchAbort) return;
+          box.innerHTML = items.map((v) => `<button type="button" class="tp__result" data-vid="${esc(v.id)}" data-title="${esc(v.title)}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><span class="tp__rtext"><b>${esc(v.title)}</b><small>${esc(v.meta || '')}</small></span></button>`).join('');
+          return;
+        }
+      } catch (err) { /* try the next instance */ }
+    }
+    if (my === tpSearchAbort) box.innerHTML = '<p class="tp__hint">Search is samay nahi ho paya — link paste karke seedha play kar sakte ho.</p>';
+  }
   function tpPlay(raw, title) {
     const s = String(raw || '').trim();
     const m = s.match(/(?:v=|youtu\.be\/|\/embed\/)([\w-]{6,})/) || s.match(/^[\w-]{11}$/);
@@ -284,6 +314,7 @@
   }
   function tpShow(name) {
     tpScreenName = name;
+    tpSearchAbort++;
     tpStopCall();
     if (name === 'camera') {
       tpScreen.innerHTML = `
@@ -307,7 +338,8 @@
           <button type="button" data-preset="kJQP7kiw5Fk" data-title="Despacito">🎵 Despacito — gaana</button>
           <button type="button" data-preset="dQw4w9WgXcQ" data-title="Never Gonna Give You Up">🎤 Never Gonna Give You Up</button>
         </div>
-        <form class="tp__ytform"><input name="yt" type="text" placeholder="YouTube link ya video ID paste karo" aria-label="YouTube link" autocomplete="off"><button type="submit">Play</button></form>
+        <form class="tp__ytform"><input name="yt" type="text" placeholder="Video, gaana ya link search karo…" aria-label="Search YouTube" autocomplete="off"><button type="submit">Search</button></form>
+        <div class="tp__results" id="tpResults"></div>
         <button type="button" class="tp__back" data-back>‹ Home</button>`;
     } else if (name === 'gallery') {
       tpScreen.innerHTML = `
@@ -341,12 +373,18 @@
     if (ct) { tpDial(Number(ct.dataset.contact)); return; }
     const pv = e.target.closest('[data-preset]');
     if (pv) { tpPlay(pv.dataset.preset, pv.dataset.title); return; }
+    const rv = e.target.closest('[data-vid]');
+    if (rv) { tpPlay(rv.dataset.vid, rv.dataset.title); return; }
     if (e.target.closest('[data-back]')) tpShow('home');
   });
   tpScreen.addEventListener('submit', (e) => {
     e.preventDefault();
     const inp = e.target.querySelector('input[name="yt"]');
-    if (inp) tpPlay(inp.value.trim(), 'Your video');
+    if (!inp) return;
+    const v = inp.value.trim();
+    if (!v) return;
+    if (/^(https?:\/\/)?(www\.)?(youtube\.com\/(watch|shorts|embed)|youtu\.be\/)/.test(v) || /^[\w-]{11}$/.test(v)) tpPlay(v, 'Your video');
+    else tpSearch(v); // type a name, get real results back
   });
   function openPhone() {
     if (!game || !phoneEl.hidden) return;
