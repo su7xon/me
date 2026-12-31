@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="board.css" />
   <link rel="stylesheet" href="lab.css" />
+  <link rel="stylesheet" href="crowd.css" />
   <link rel="stylesheet" href="town/town.css" />
   <link rel="stylesheet" href="mobile.css" />
 </head>
@@ -364,6 +365,20 @@
             </svg>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== INSTAGRAM FOLLOWERS: 17,000 dots, one each (crowd.js) ===== -->
+    <section id="followers" class="crowd" aria-labelledby="crowdTitle">
+      <canvas class="crowd__canvas" aria-hidden="true"></canvas>
+      <canvas class="crowd__climber" width="18" height="22" aria-hidden="true"></canvas>
+      <button class="crowd__next" type="button" aria-label="Change the shape the dots make"></button>
+      <div class="crowd__head shell">
+        <h2 class="crowd__title" id="crowdTitle" aria-label="17,000+ Instagram followers">
+          <span class="crowd__n" aria-hidden="true">17,000+</span>
+          <span class="crowd__t" aria-hidden="true">Instagram followers</span>
+        </h2>
+        <p class="crowd__p">I talk about AI, emerging tech and easy ways to code. Every dot here is one person following along. Tap to rearrange them.</p>
       </div>
     </section>
 
@@ -818,6 +833,7 @@
   <script src="board.js"></script>
   <script src="screens.js"></script>
   <script src="lab.js"></script>
+  <script src="crowd.js"></script>
   <script src="town/start.js"></script>
   <script src="mobile.js"></script>
 </body>
