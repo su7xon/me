@@ -418,6 +418,170 @@ window.TOWN_ROOMS = (g) => {
     void bulbs;
     S.place(-4.6, -2.9, 1.7, 'Order', 'something warm', Object.assign(() => { chirp([660, 784, 988], 0.09, 'triangle'); ui.toast(pickOf(['Filter coffee', 'Pahadi chai', 'Honey lavender latte', 'Cold coffee']), 'On the house. Take any seat by the water.'); }, { isAct: true }));
   }
+  /* ------------------------------------------------------------------------
+     AYUSH COLLEGE: two classrooms around a library, principal and canteen in the lobby
+     ------------------------------------------------------------------------ */
+  function college(S) {
+    const { k } = S;
+    shell(S, { w: 18, d: 12, wall: '#ffe9c4', trim: '#a4552c', floor: '#c9a876', name: 'Ayush College' });
+    const part = (x, z, w, d) => { k.box('#e8d3ae', x, 0, z, w, 1.15, d); S.block(x, z, w, d, 1.2); };
+    part(-3, -4, 0.25, 4); part(3, -4, 0.25, 4);
+    part(-7.5, -2, 3, 0.25); part(7.5, -2, 3, 0.25);
+    const board = (x, bc, lc, label, bg) => {
+      k.box(bc, x, 1.15, -5.82, 4.6, 1.7, 0.12);
+      for (let i = 0; i < 3; i++) k.box(lc, x - 0.4 + (i % 2) * 0.5, 1.55 + i * 0.45, -5.74, 3.4 - i * 0.7, 0.05, 0.03, { line: false });
+      S.sign(label, x, 3.02, -5.8, 0, 3.8, 0.5, bg, '#fff');
+    };
+    const std = (name, x, z, top, h) => S.person(name, x, z, PI, { top, bottom: '#33404f', hairStyle: h, sitting: true, pose: pickOf([POSE.type, POSE.type, POSE.clip]), lines: ['Notes likh raha hoon!', 'Yeh wala sum phir se samjhao?', 'Homework kal tak hai na?', 'Exam mein yahi aayega!'] });
+    board(-6, '#2f4f3e', '#fffaf0', 'CLASS 10-A · SCIENCE', '#2f4f3e');
+    table(S, -6, -5.15, 2.2, 0.85, 0.9, '#8a5a3c');
+    S.person('Mrs. Kapoor, Science', -6, -4.45, 0, { top: '#7b52c7', skirt: '#33404f', dress: true, hairStyle: 'bun', pose: POSE.clip, lines: ['Paani ka formula sabko yaad?', 'Experiment dhyan se dekho.', 'Kal test hai: fractions!'] });
+    for (const [x, z] of [[-7.4, -3.6], [-4.6, -3.6], [-7.4, -2.5], [-4.6, -2.5]]) { table(S, x, z, 1.7, 0.85, 0.85); chair(S, x, z + 0.85, PI); k.box(pickOf(['#e5313f', '#24617a', '#f2c230']), x - 0.3, 0.87, z, 0.42, 0.05, 0.3, { line: false }); }
+    std('Priya S', -7.4, -2.75, '#ff8fc0', 'long'); std('Rohan', -4.6, -2.75, '#3d5bff', 'short'); std('Sneha K', -7.4, -1.65, '#19a974', 'bun'); std('Kabir S', -4.6, -1.65, '#f2672a', 'cap');
+    board(6, '#e8eef2', '#33404f', 'CLASS 12-C · MATHS', '#24617a');
+    table(S, 6, -5.15, 2.2, 0.85, 0.9, '#8a5a3c');
+    S.person('Mr. Verma, Maths', 6, -4.45, 0, { top: '#24617a', bottom: '#33404f', pose: POSE.clip, lines: ['x ki value nikaalo, jaldi!', 'Formula board pe likha hai.', 'Integration kal test mein hai.'] });
+    for (const [x, z] of [[4.6, -3.6], [7.4, -3.6], [4.6, -2.5], [7.4, -2.5]]) { table(S, x, z, 1.7, 0.85, 0.85); chair(S, x, z + 0.85, PI); k.box(pickOf(['#24617a', '#19a974', '#7b52c7']), x + 0.3, 0.87, z, 0.42, 0.05, 0.3, { line: false }); }
+    std('Ananya', 4.6, -2.75, '#f2c230', 'long'); std('Dev M', 7.4, -2.75, '#19a974', 'short'); std('Isha', 4.6, -1.65, '#e5313f', 'bun'); std('Yuvraj', 7.4, -1.65, '#3d5bff', 'cap');
+    /* library in the middle */
+    for (const x of [-2, 0, 2]) {
+      k.box('#8a5a3c', x, 0, -5.6, 1.7, 2.2, 0.45); S.block(x, -5.6, 1.8, 0.6, 2);
+      for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) k.box(['#e5313f', '#ffd84d', '#24617a', '#19a974', '#7b52c7', '#f2672a'][(i + r * 2) % 6], x - 0.65 + i * 0.26, 0.35 + r * 0.62, -5.32, 0.2, 0.42, 0.3, { line: false });
+    }
+    S.sign('LIBRARY', 0, 2.62, -5.8, 0, 3, 0.55, '#a4552c', '#fff');
+    round(S, -1.2, -3.4, 0.8); round(S, 1.4, -3.2, 0.8);
+    chair(S, -1.95, -3.4, PI / 2); chair(S, -0.45, -3.3, -PI / 2); chair(S, 1.4, -2.35, 0);
+    S.person('Tara, library', -1.95, -3.4, PI / 2, { top: '#24617a', hairStyle: 'long', sitting: true, actPose: 'read', prop: 'book', lines: ['Shhh... library hai.', 'Yeh novel bahut acchi hai.', 'Do kitaabein aur le loon?'] });
+    S.person('Om library mein', -0.45, -3.3, -PI / 2, { top: '#5a3d94', sitting: true, actPose: 'read', prop: 'book', lines: ['Exam notes mil gayi!', 'Yahan padhai focus hoti hai.'] });
+    S.person('Ms. Librarian', 2.2, -4.4, PI, { top: '#8a5a3c', hairStyle: 'bun', pose: POSE.clip, loop: [[2.2, -4.4, 2, PI], [0, -3, 1.5, 0], [-2.2, -4.4, 2, PI]], lines: ['Kitaab time pe wapas karo.', 'Nayi science wali aa gayi hai.', 'Shanti rakho bachcho.'] });
+    /* lobby: reception, principal, canteen corner */
+    counter(S, 0, 4.6, 3.6, '#a4552c'); S.sign('RECEPTION', 0, 0.55, 5.08, 0, 2.4, 0.5, '#a4552c', '#fff');
+    chair(S, 0, 3.85, 0, '#7a4a34');
+    S.person('Ritu, reception', 0, 3.85, 0, { top: '#f2c230', bottom: '#33404f', hairStyle: 'bun', sitting: true, pose: POSE.type, lines: ['Goodmorning! Class kahan hai?', 'Principal sir andar hain.', 'ID card dikhaiye please.'] });
+    table(S, -6.6, 3.4, 2.6, 1.1, 1, '#7a4a34'); chair(S, -7.6, 3.4, -PI / 2, '#5d3a26');
+    S.person('Principal Sir', -7.6, 3.4, PI / 2, { top: '#33404f', bottom: '#1a1818', glasses: true, sitting: true, pose: POSE.work, lines: ['Discipline sabse pehle.', 'Results is saal best aaye hain!', 'Assembly kal 8 baje hai.'] });
+    S.sign('PRINCIPAL', -8.85, 2.3, 3.4, PI / 2, 2.4, 0.5, '#7a4a34', '#ffd84d');
+    k.box('#8a5a3c', -8.6, 0, 1.6, 0.45, 1.9, 1.8); S.block(-8.6, 1.6, 0.6, 2, 1.9);
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 5; i++) k.box(['#e5313f', '#ffd84d', '#24617a', '#19a974'][(i + r) % 4], -8.35, 0.3 + r * 0.58, 0.95 + i * 0.32, 0.12, 0.42, 0.24, { line: false });
+    counter(S, 6.8, 4.4, 3.2, '#e8543f'); S.sign('CANTEEN', 6.8, 0.55, 4.9, 0, 2.2, 0.5, '#e8543f', '#fff');
+    S.person('Bablu, canteen', 6.8, 3.6, 0, { top: '#fff4e2', wear: 'apron', pose: POSE.work, lines: ['Garam samosa ready hai!', 'Chai ek cutting, ek full?', 'Maggi 5 minute mein!'] });
+    round(S, 4.6, 2.4, 0.8); round(S, 7.4, 2.2, 0.8);
+    chair(S, 3.85, 2.4, PI / 2); chair(S, 7.4, 2.95, 0);
+    S.person('Golu, canteen', 3.85, 2.4, PI / 2, { top: '#3d5bff', hairStyle: 'cap', capColor: '#e5313f', sitting: true, pose: POSE.eat, prop: 'cup', lines: ['Samosa khatam hone wala hai!', 'Break khatam hone se pehle chai!'] });
+    S.person('Simran, canteen', 7.4, 2.95, 0, { top: '#ff8fc0', hairStyle: 'long', sitting: true, pose: POSE.sip, prop: 'cup', lines: ['Cold drink thandi hai aaj.', 'Maggi share karte hain?'] });
+    k.box('#c9a061', 8.82, 0.9, 2, 0.12, 1.6, 2.6); S.sign('NOTICE BOARD', 8.74, 2.05, 2, -PI / 2, 2.4, 0.45, '#7a4a34', '#fff');
+    for (let i = 0; i < 5; i++) k.box('#fffaf0', 8.74, 1.05 + (i % 2) * 0.5, 1.15 + floor(i / 2) * 0.6, 0.04, 0.42, 0.5, { line: false });
+    plant(S, -8.3, 5.4, 1.1); plant(S, 8.3, 5.4, 1.1);
+  }
+
+  function classrooms(S) {
+    const { k } = S;
+    shell(S, { w: 14, d: 10, wall: '#d5e6c4', trim: '#4f6d8f', floor: '#b98a5e', name: 'Classrooms' });
+    const part = (x, z, w, d) => { k.box('#cfdcc0', x, 0, z, w, 1.15, d); S.block(x, z, w, d, 1.2); };
+    part(0, -2.5, 0.25, 5); part(0, 3.2, 0.25, 3.6);
+    const std = (name, x, z, top, h) => S.person(name, x, z, PI, { top, bottom: '#33404f', hairStyle: h, sitting: true, pose: POSE.type, lines: ['Notes likh raha hoon!', 'Yeh wala dobara batayein?', 'Homework kal tak hai na?'] });
+    /* science class, west */
+    k.box('#2f4f3e', -3.5, 1.15, -4.82, 4.6, 1.7, 0.12);
+    for (let i = 0; i < 3; i++) k.box('#fffaf0', -3.9 + (i % 2) * 0.5, 1.55 + i * 0.45, -4.74, 3.4 - i * 0.7, 0.05, 0.03, { line: false });
+    S.sign('CLASS 11-B · SCIENCE', -3.5, 3.05, -4.8, 0, 3.8, 0.5, '#2f4f3e', '#fff');
+    S.person('Dr. Rao, Chemistry', -3.5, -4.1, 0, { top: '#fffaf0', wear: 'shirt', glasses: true, pose: POSE.clip, lines: ['H2SO4 ka matlab sabko pata hai?', 'Experiment dhyan se dekho.', 'Safety glasses pehno pehle!'] });
+    table(S, -3.5, -2.7, 3, 1.1, 1, '#9fb3c8');
+    for (let i = 0; i < 5; i++) { k.tube(['#3fa9c9', '#19a974', '#e5313f', '#ffd84d', '#7b52c7'][i], -4.4 + i * 0.45, 1.0, -2.7, 0.09, 0.32, { seg: 8 }); k.ball(['#3fa9c9', '#19a974', '#e5313f', '#ffd84d', '#7b52c7'][i], -4.4 + i * 0.45, 1.36, -2.7, 0.09, { line: false }); }
+    for (const [x, z] of [[-5, -1.3], [-2, -1.3], [-5, 0.3], [-2, 0.3]]) { table(S, x, z, 1.7, 0.85, 0.85); chair(S, x, z + 0.9, PI); }
+    std('Tina', -5, -0.4, '#ff8fc0', 'long'); std('Rahul V', -2, -0.4, '#24617a', 'short'); std('Zoya', -5, 1.2, '#19a974', 'bun'); std('Kunal', -2, 1.2, '#f2672a', 'cap');
+    /* computer lab, east */
+    k.box('#e8eef2', 3.5, 1.15, -4.82, 4.6, 1.7, 0.12);
+    for (let i = 0; i < 3; i++) k.box('#33404f', 3.1 + (i % 2) * 0.5, 1.55 + i * 0.45, -4.74, 3.4 - i * 0.7, 0.05, 0.03, { line: false });
+    S.sign('COMPUTER LAB', 3.5, 3.05, -4.8, 0, 3.8, 0.5, '#24617a', '#fff');
+    for (const [x, z] of [[2.1, -3.2], [4.9, -3.2], [2.1, -1.2], [4.9, -1.2]]) {
+      table(S, x, z, 2.2, 0.95, 1, '#dfe6ee');
+      screen(k, x, 1.42, z - 0.28, 0, 1.1, 0.62);
+      k.box('#bfe9ff', x, 1.3, z - 0.2, 0.98, 0.5, 0.03, { lit: true, line: false });
+      chair(S, x, z + 0.95, PI, '#24324e');
+    }
+    S.person('Ms. Khan, Computers', 3.5, -4.1, 0, { top: '#24617a', hairStyle: 'long', pose: POSE.clip, loop: [[2.1, -2.1, 2, PI], [4.9, -2.1, 2, PI], [3.5, -4, 1.5, 0]], lines: ['Code save karna bhoolna mat!', 'Yeh wala program kal chala tha.', 'Internet band hai, offline kaam karo.'] });
+    std('Om C', 2.1, -2.25, '#3d5bff', 'short'); std('Riya C', 4.9, -2.25, '#e5313f', 'long'); std('Dev C', 2.1, -0.25, '#19a974', 'cap'); std('Tara C', 4.9, -0.25, '#7b52c7', 'bun');
+    /* trophy shelf by the door */
+    k.box('#8a5a3c', -2.5, 0, 4.55, 2.6, 1.15, 0.45); S.block(-2.5, 4.55, 2.7, 0.6, 1.2);
+    for (let i = 0; i < 3; i++) k.cup('#f7c843', -3.2 + i * 0.7, 1.15, 4.55, 0.32);
+    S.sign('HALL OF FAME', -2.5, 1.75, 4.82, PI, 2.4, 0.45, '#7a4a34', '#ffd84d');
+    plant(S, -6.4, 4.4, 1); plant(S, 6.4, 4.4, 1);
+  }
+
+  function office(S) {
+    const { k } = S, U = 3.3;
+    shell(S, { w: 18, d: 12, wall: '#dfe6ee', trim: '#24324e', floor: '#aeb9c6', name: 'AWWFISS Office', planks: false, windows: false, h: 3.4 });
+    S.v.upper = { x1: S.v.cx - 9, x2: S.v.cx + 9, z1: S.v.cz - 6, z2: S.v.cz + 0.2, y: U };
+    const part = (x, z, w, d) => { k.box('#d5dde8', x, 0, z, w, 1.15, d); S.block(x, z, w, d, 1.2); };
+    /* first floor over the back half */
+    k.box('#c9d2dc', 0, U - 0.25, -3, 18, 0.25, 6);
+    k.box('#24324e', 0, U - 0.68, 0.06, 7.5, 0.55, 0.12);
+    S.sign('AWWFISS · FIRST FLOOR', 0, U - 0.4, 0.14, 0, 7, 0.48, '#24324e', '#7ff0ff');
+    for (const px of [-8.7, 8.7]) { k.box('#9fb3c8', px, 0, 0, 0.45, U - 0.25, 0.45); S.block(px, 0, 0.6, 0.6, U); }
+    for (let i = 0; i < 8; i++) k.box('#9fb3c8', 7.6, 0, 3.2 - i * 0.42, 1.7, (i + 1) * (U / 8), 0.48); // stairs, east side
+    k.box('#24324e', -1.4, U + 0.88, 0, 15.2, 0.09, 0.09);
+    for (let x = -8.6; x <= 6.2; x += 1.5) k.box('#9fb3c8', x, U, 0, 0.07, 0.9, 0.07, { line: false });
+    /* reception */
+    counter(S, 0, 4.8, 3.8, '#24324e'); S.sign('AWWFISS', 0, 0.55, 5.28, 0, 2.6, 0.55, '#24324e', '#7ff0ff');
+    chair(S, 0, 3.95, 0, '#24324e');
+    S.person('Reema, reception', 0, 3.95, 0, { top: '#f2672a', bottom: '#24324e', hairStyle: 'bun', sitting: true, pose: POSE.type, lines: ['Welcome to AWWFISS!', 'Meeting room east side hai.', 'Visitor pass bana deti hoon.'] });
+    /* HR room, south-west */
+    part(-7, 2.6, 4, 0.25); part(-4.6, 4.7, 0.25, 2.6);
+    table(S, -6.8, 4.8, 2.4, 1, 1, '#8a5a3c'); chair(S, -6.8, 3.95, 0, '#24324e'); chair(S, -6.8, 5.55, PI, '#5d3a26'); chair(S, -7.6, 5.55, PI, '#5d3a26');
+    S.person('HR Kavita', -6.8, 3.95, 0, { top: '#7b52c7', bottom: '#33404f', hairStyle: 'long', sitting: true, pose: POSE.type, lines: ['Leave application yahin milegi.', 'Interview kal 10 baje hai.', 'Policy manual padh lena please.'] });
+    S.sign('HR ROOM', -6.9, 1.55, 2.78, 0, 2, 0.45, '#24324e', '#fff');
+    k.box('#8a5a3c', -8.65, 0, 4.6, 0.45, 1.9, 2.2); S.block(-8.65, 4.6, 0.6, 2.4, 1.9);
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 5; i++) k.box(['#e5313f', '#ffd84d', '#24617a', '#19a974'][(i + r) % 4], -8.35, 0.35 + r * 0.58, 3.85 + i * 0.38, 0.12, 0.42, 0.28, { line: false });
+    /* meeting room, east */
+    table(S, 6.2, 3.6, 3.6, 1.4, 1, '#8a5a3c');
+    for (const [x, z, ry] of [[4.05, 3.6, PI / 2], [8.35, 3.6, -PI / 2], [5.4, 4.65, PI], [7, 4.65, PI], [5.4, 2.55, 0], [7, 2.55, 0]]) chair(S, x, z, ry, '#24324e');
+    screen(k, 8.82, 1.9, 3.6, -PI / 2, 3.2, 1.8);
+    k.at(8.82, 1.9, 3.6, -PI / 2, () => k.box('#bfe9ff', 0, -0.85, 0.06, 2.9, 1.55, 0.03, { lit: true, line: false }));
+    S.sign('MEETING ROOM', 8.85, 3.15, 3.6, -PI / 2, 2.8, 0.5, '#24324e', '#fff');
+    S.person('Boss Arjun', 4.05, 3.6, PI / 2, { top: '#22304a', bottom: '#1a1818', sitting: true, pose: POSE.type, lines: ['Q3 numbers dekho sab.', 'Deadline Friday hai, final.', 'Agla point: budget.'] });
+    S.person('Neha PM', 5.4, 4.65, PI, { top: '#e5313f', hairStyle: 'long', sitting: true, pose: POSE.type, lines: ['Sprint kal khatam ho raha hai.', 'Client ko demo bhej diya.'] });
+    S.person('Rohit QA', 7, 2.55, 0, { top: '#19a974', sitting: true, actPose: 'read', prop: 'book', lines: ['Bug list ready hai sir.', 'Do critical issues bache hain.'] });
+    /* canteen corner, west */
+    k.box('#c98a55', -8.35, 0, 1.0, 0.95, 1.05, 3); k.box('#fff4e2', -8.35, 1.05, 1.0, 1.1, 0.09, 3.2); S.block(-8.35, 1.0, 1.1, 3.2, 1.1);
+    S.sign('CANTEEN', -7.8, 0.62, 1.0, -PI / 2, 2.2, 0.45, '#e8543f', '#fff');
+    for (let i = 0; i < 3; i++) k.tube('#fffaf0', -8.5, 1.14, 0.4 + i * 0.6, 0.07, 0.16, { seg: 7, line: false });
+    S.person('Bablu, canteen', -7.45, 1.0, -PI / 2, { top: '#fff4e2', wear: 'apron', pose: POSE.work, lines: ['Chai ready hai!', 'Poha aaj special hai.', 'Coffee machine kal saaf ki.'] });
+    round(S, -5.6, 0.9, 0.8); chair(S, -4.85, 0.9, -PI / 2);
+    S.person('Dev E', -4.85, 0.9, -PI / 2, { top: '#3d5bff', sitting: true, pose: POSE.eat, prop: 'cup', lines: ['Lunch break best hai.', 'Poha mast bana hai aaj.'] });
+    /* ground workstations */
+    for (const [wx, nm, tp] of [[2.6, 'Dev, developer', '#3d5bff'], [4.6, 'Sara, designer', '#ff8fc0']]) {
+      table(S, wx, 1.7, 1.8, 0.9, 1, '#eef2f6');
+      screen(k, wx, 1.42, 1.45, 0, 1.0, 0.58);
+      k.box('#bfe9ff', wx, 1.3, 1.5, 0.9, 0.48, 0.03, { lit: true, line: false });
+      chair(S, wx, 2.55, PI, '#24324e');
+      S.person(nm, wx, 2.55, PI, { top: tp, bottom: '#33404f', hairStyle: tp === '#ff8fc0' ? 'long' : 'short', sitting: true, pose: POSE.type, lines: ['Commit ho gaya!', 'Production pe mat bhejna abhi.', 'Design final hai, dev baki hai.'] });
+    }
+    /* first floor: manager cabin, workstations, server room, lounge */
+    k.box('#9fb3c8', -6.5, U, -2, 5, 1.15, 0.18);
+    S.sign('MANAGER', -6.5, U + 1.45, -1.88, 0, 2.2, 0.45, '#24324e', '#ffd84d');
+    k.box('#7a4a34', -6.5, U + 0.92, -4.4, 2.6, 0.09, 1.1);
+    for (const sx of [-1, 1]) k.box('#5d3a26', -6.5 + sx * 1.15, U, -4.4, 0.09, 0.92, 0.9, { line: false });
+    screen(k, -6.5, U + 1.42, -4.65, 0, 1.1, 0.62);
+    k.box('#24324e', -6.5, U + 0.6, -3.55, 0.55, 0.1, 0.52); k.box('#24324e', -6.5, U + 0.7, -3.3, 0.55, 0.65, 0.07);
+    S.person('Manager Sir', -6.5, -3.55, PI, { top: '#22304a', bottom: '#1a1818', glasses: true, sitting: true, pose: POSE.work, lines: ['Report kal subah chahiye.', 'Bahut accha kaam ho raha hai team.', 'Meeting 3 baje hai.'] });
+    for (const wx of [-0.5, 2.6]) {
+      k.box('#eef2f6', wx, U + 0.92, -4.6, 2.2, 0.09, 0.9);
+      for (const sx of [-1, 1]) k.box('#9fb3c8', wx + sx * 1.0, U, -4.6, 0.08, 0.92, 0.8, { line: false });
+      screen(k, wx, U + 1.42, -4.85, 0, 1.05, 0.6);
+      k.box('#bfe9ff', wx, U + 1.3, -4.78, 0.95, 0.5, 0.03, { lit: true, line: false });
+      k.box('#24324e', wx, U + 0.6, -5.45, 0.55, 0.1, 0.52); k.box('#24324e', wx, U + 0.7, -5.7, 0.55, 0.65, 0.07);
+      S.person(wx < 0 ? 'Ishaa, developer' : 'Rahul D', wx, -5.45, 0, { top: wx < 0 ? '#19a974' : '#f2672a', bottom: '#33404f', hairStyle: wx < 0 ? 'long' : 'short', sitting: true, pose: POSE.type, lines: ['Code review baki hai.', 'Yeh feature kal live hoga.', 'Coffee pehle, code baad mein.'] });
+    }
+    k.box('#1a1818', 8.45, U, -4.6, 0.85, 2.2, 2.6);
+    for (let r = 0; r < 5; r++) for (let j = 0; j < 3; j++) k.box(r % 2 ? '#19c98a' : '#ffd84d', 8.0, U + 0.35 + r * 0.38, -5.5 + j * 0.85, 0.05, 0.12, 0.3, { lit: true, line: false });
+    S.sign('SERVER ROOM', 8.0, U + 2.45, -4.6, -PI / 2, 2.4, 0.45, '#1a1818', '#9be08a');
+    S.person('Engineer Vikram', 7.3, -4.6, PI / 2, { top: '#33404f', glasses: true, pose: POSE.clip, lines: ['Server thanda hai, sab chal raha hai.', 'Backup kal raat complete hua.', 'Yeh light blink kare to mujhe bulao.'] });
+    k.box('#7b52c7', 8.2, U + 0.25, -1.6, 1.0, 0.5, 3.0); k.box('#7b52c7', 8.65, U + 0.55, -1.6, 0.3, 0.9, 3.0);
+    k.box('#8a5a3c', 7.3, U + 0.38, -1.6, 0.65, 0.08, 1.6);
+    S.person('Meera, reading', 8.2, -1.6, -PI / 2, { top: '#ffd84d', hairStyle: 'long', sitting: true, actPose: 'read', prop: 'book', lines: ['Break mein novel best hai.', 'Upar ki hawa acchi hai.'] });
+    k.tube('#c9774d', -8.4, U, -5.4, 0.3, 0.5, { seg: 8 }); k.ball('#4c9a4f', -8.4, U + 0.95, -5.4, 0.5);
+  }
+
   const group = (S) => S.group;
 
   /* ------------------------------------------------------------------------
@@ -631,7 +795,7 @@ window.TOWN_ROOMS = (g) => {
     v.update = (t, dt) => { for (const f of S.tick) f(t, dt); };
     return v;
   }
-  return { PAD, makeRocket, venue, build, SHOPS, shopOf, live, cafe, lab, POSE };
+  return { PAD, makeRocket, venue, build, SHOPS, shopOf, live, cafe, lab, college, classrooms, office, POSE };
 };
 window.TOWN_ROOMS.PAD = { x: -55, z: -24.5 };
 window.TOWN_ROOMS.outside = ({ town, sign, block, post, lamp, RING, CYL }) => { // what stands outside: pad, launch desk, cafe
