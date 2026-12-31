@@ -627,7 +627,7 @@ window.TOWN_GAME = function (ui) {
   /* --- homes, trees, flowers --- */
   house(-28, 21, 0, '#ffe2b8', '#4f6d8f', 3.2); house(-39, 22, 0, '#d5e6c4', '#a4552c', 5.2); house(-50, 21, 0.0, '#f6cbb7', '#56606e', 3.4);
   house(-27, 44, PI, '#cfe0ee', '#a4552c', 5.2); house(-40, 38, PI / 2, '#ffe2b8', '#7a4436', 3.4);
-  house(14, 51, PI, '#f6cbb7', '#4f6d8f', 3.2); house(27, -42, 0, '#cfe0ee', '#7a4436', 5.2); house(41, -39, 0, '#ffe2b8', '#4f6d8f', 3.4); house(52, -20, -PI / 2, '#d5e6c4', '#a4552c', 3.2);
+  house(14, 51, PI, '#f6cbb7', '#4f6d8f', 3.2); house(-24, 54, PI, '#cfe0ee', '#7a4436', 5.2); house(-44, 50, PI, '#ffe2b8', '#4f6d8f', 3.4); house(52, -20, -PI / 2, '#d5e6c4', '#a4552c', 3.2);
 
   /* --- fences, guard booths and supercars (used by the college and the office below) --- */
   const fenceRun = (x1, z1, x2, z2) => { // a straight fenced run: posts, two rails and a collider
@@ -664,7 +664,7 @@ window.TOWN_GAME = function (ui) {
   };
 
   /* --- college campus, beside the Hall of Wins (north-east) --- */
-  town.at(28, land(28, -33), -33, 0, () => { // main block, front faces south to the posters road
+  town.at(28, land(28, -41), -41, 0, () => { // main block, front faces south across the campus lawn
     town.box('#b9a48e', 0, -0.4, 0, 18.6, 0.7, 8.6);
     town.box('#f3e3c2', 0, 0.3, 0, 18, 7.2, 8);
     town.box('#a4552c', 0, 3.85, 3.9, 18.2, 0.35, 0.3, { line: false });
@@ -678,9 +678,9 @@ window.TOWN_GAME = function (ui) {
     sign('ANDAR COLLEGE HAI · E', 0, 2.46, 4.18, 0, 3.3, 0.54, '#24324e', '#ffd84d');
     town.tube('#33404f', -7, 7.5, 0, 0.06, 3.2, { seg: 6 }); town.box('#f2672a', -6.55, 8.9, 0, 0.85, 0.5, 0.05, { line: false });
   });
-  block(28, -33, 18.6, 8.6, 9.5);
-  doors.push({ kind: 'college', x: 28, z: -28.6, home: { stepX: 28, stepZ: -27.3, ry: 0 } });
-  town.at(50, land(50, -30), -30, 0, () => { // classroom block
+  block(28, -41, 18.6, 8.6, 9.5);
+  doors.push({ kind: 'college', x: 28, z: -36.6, home: { stepX: 28, stepZ: -35.3, ry: 0 } });
+  town.at(50, land(50, -38), -38, 0, () => { // classroom block
     town.box('#b9a48e', 0, -0.4, 0, 14.6, 0.7, 7.6);
     town.box('#d5e6c4', 0, 0.3, 0, 14, 5.8, 7);
     town.gable('#4f6d8f', 0, 6.1, 0, 15, 1.8, 8);
@@ -691,9 +691,9 @@ window.TOWN_GAME = function (ui) {
     town.box('#22304a', 0, 2.15, 3.6, 3.2, 0.6, 0.1);
     sign('ANDAR CLASSES HAI · E', 0, 2.45, 3.68, 0, 3.1, 0.52, '#22304a', '#ffd84d');
   });
-  block(50, -30, 14.6, 7.6, 8);
-  doors.push({ kind: 'classes', x: 50, z: -26.1, home: { stepX: 50, stepZ: -24.8, ry: 0 } });
-  town.at(19, land(19, -26), -26, 0, () => { // canteen stall inside the campus fence
+  block(50, -38, 14.6, 7.6, 8);
+  doors.push({ kind: 'classes', x: 50, z: -34.1, home: { stepX: 50, stepZ: -32.8, ry: 0 } });
+  town.at(19, land(19, -34), -34, 0, () => { // canteen stall inside the campus fence
     town.box('#b9a48e', 0, -0.2, 0, 7.6, 0.5, 5.4);
     town.box('#fff4e2', 0, 0.3, -1.8, 7, 3.2, 1.2);
     for (const sx of [-1, 1]) town.box('#8d2531', sx * 3.2, 0.3, 1.8, 0.4, 3.1, 0.4);
@@ -704,45 +704,45 @@ window.TOWN_GAME = function (ui) {
     awning(0, 3.1, 2.2, 7, '#e8543f', '#fff4e2');
     for (const sx of [-1, 1]) { town.tube('#8a5a3c', sx * 2, 0.3, 4.4, 0.55, 0.75, { seg: 8 }); town.ball('#4c9a4f', sx * 2, 1.25, 4.4, 0.4); }
   });
-  block(19, -26, 7.8, 5.6, 4);
-  place(19, -23.9, 2.4, 'Order', 'canteen snacks', () => ({
+  block(19, -34, 7.8, 5.6, 4);
+  place(19, -31.9, 2.4, 'Order', 'canteen snacks', () => ({
     kicker: 'COLLEGE CANTEEN', title: 'Chai, samosa aur maggi', text: 'Break ke 15 minute. Counter pe bheed lagi hai.',
     bullets: ['Cutting chai — ₹10', 'Samosa — ₹15', 'Maggi point — sabse famous', 'Cold drink — thandi wali']
   }));
-  town.box('#3f7d4c', 28, land(28, -26) + 0.02, -26, 9, 0.12, 5.5, { line: false }); // sports court in front of the main block
-  town.box('#fffaf0', 28, land(28, -26) + 0.15, -26, 0.18, 0.03, 5.5, { line: false });
-  town.box('#fffaf0', 28, land(28, -26) + 0.15, -28.4, 9, 0.03, 0.18, { line: false }); town.box('#fffaf0', 28, land(28, -26) + 0.15, -23.6, 9, 0.03, 0.18, { line: false });
-  town.tube('#33404f', 24.2, land(24.2, -26), -26, 0.09, 3.4, { seg: 6 }); town.box('#fff4e2', 24.3, land(24.2, -26) + 2.9, -26, 0.08, 0.9, 1.5);
-  town.put(RING(), '#f2672a', 24.5, land(24.2, -26) + 2.95, -26, 0.3, 0.3, 0.1, { rx: PI / 2, line: false });
-  town.ball('#f2672a', 27.5, land(27.5, -25.5) + 0.35, -25.5, 0.35);
-  post(24.2, -26, 0.25, 3.4);
-  town.tube('#33404f', 31.5, land(31.5, -23.8), -23.8, 0.07, 1.9, { seg: 6 }); town.box('#22304a', 31.5, land(31.5, -23.8) + 1.15, -23.8, 2.4, 0.65, 0.1);
-  sign('SPORTS COURT', 31.5, land(31.5, -23.8) + 1.47, -23.72, 0, 2.3, 0.55, '#22304a', '#ffd84d');
-  disc(38, -26, 3.1, 0.05, '#b9a48e'); // fountain between court and classroom block
-  town.tube('#7fb8c9', 38, 0.32, -26, 2.5, 0.25, { seg: 18 });
-  town.tube('#b9a48e', 38, 0, -26, 0.5, 1.5, { seg: 8 }); town.ball('#7fd8e8', 38, 1.7, -26, 0.55);
-  for (const a of [0, 1.6, 3.1, 4.7]) town.ball('#7fd8e8', 38 + sin(a) * 0.75, 1.35, -26 + cos(a) * 0.75, 0.2, { line: false });
-  post(38, -26, 3.2, 1.6);
-  ribbon([[28.5, -21], [28, -27]], 3, 0.06, '#e9d3b4'); // main gate path
-  ribbon([[28, -27], [38, -26], [50, -24.8]], 2.4, 0.06, '#e9d3b4');
-  disc(28, -27.5, 5, 0.055, '#e8dcc0');
-  lamp(24, -24.5); lamp(44, -24); lamp(56, -35);
-  pine(17, -39, 1.1); post(17, -39, 0.4, 2); buransh(40, -36, 1); post(40, -36, 0.4, 2); pine(56, -24, 1.1); post(56, -24, 0.4, 2); buransh(23.5, -29.5, 0.9); post(23.5, -29.5, 0.4, 2);
+  town.box('#3f7d4c', 28, land(28, -34) + 0.02, -34, 9, 0.12, 5.5, { line: false }); // sports court in front of the main block
+  town.box('#fffaf0', 28, land(28, -34) + 0.15, -34, 0.18, 0.03, 5.5, { line: false });
+  town.box('#fffaf0', 28, land(28, -34) + 0.15, -36.4, 9, 0.03, 0.18, { line: false }); town.box('#fffaf0', 28, land(28, -34) + 0.15, -31.6, 9, 0.03, 0.18, { line: false });
+  town.tube('#33404f', 24.2, land(24.2, -34), -34, 0.09, 3.4, { seg: 6 }); town.box('#fff4e2', 24.3, land(24.2, -34) + 2.9, -34, 0.08, 0.9, 1.5);
+  town.put(RING(), '#f2672a', 24.5, land(24.2, -34) + 2.95, -34, 0.3, 0.3, 0.1, { rx: PI / 2, line: false });
+  town.ball('#f2672a', 27.5, land(27.5, -33.5) + 0.35, -33.5, 0.35);
+  post(24.2, -34, 0.25, 3.4);
+  town.tube('#33404f', 31.5, land(31.5, -31.8), -31.8, 0.07, 1.9, { seg: 6 }); town.box('#22304a', 31.5, land(31.5, -31.8) + 1.15, -31.8, 2.4, 0.65, 0.1);
+  sign('SPORTS COURT', 31.5, land(31.5, -31.8) + 1.47, -31.72, 0, 2.3, 0.55, '#22304a', '#ffd84d');
+  disc(38, -34, 3.1, 0.05, '#b9a48e'); // fountain between court and classroom block
+  town.tube('#7fb8c9', 38, 0.32, -34, 2.5, 0.25, { seg: 18 });
+  town.tube('#b9a48e', 38, 0, -34, 0.5, 1.5, { seg: 8 }); town.ball('#7fd8e8', 38, 1.7, -34, 0.55);
+  for (const a of [0, 1.6, 3.1, 4.7]) town.ball('#7fd8e8', 38 + sin(a) * 0.75, 1.35, -34 + cos(a) * 0.75, 0.2, { line: false });
+  post(38, -34, 3.2, 1.6);
+  ribbon([[28.5, -21], [28, -35.3]], 3, 0.06, '#e9d3b4'); // main gate path, crossing the lawn well clear of the posters
+  ribbon([[28, -35.3], [38, -34], [50, -32.8]], 2.4, 0.06, '#e9d3b4');
+  disc(28, -35.5, 5, 0.055, '#e8dcc0');
+  lamp(24, -32.5); lamp(44, -32); lamp(56, -43);
+  pine(17, -44, 1.1); post(17, -44, 0.4, 2); buransh(40, -44, 1); post(40, -44, 0.4, 2); pine(56, -32, 1.1); post(56, -32, 0.4, 2); buransh(23.5, -36.2, 0.9); post(23.5, -36.2, 0.4, 2);
   /* campus fence with two gates, a guard booth by the main gate, and the staff parking */
-  fenceRun(16, -23, 26, -23); fenceRun(31, -23, 34, -23); fenceRun(39, -23, 48, -23);
-  fenceRun(16, -38, 25, -38); fenceRun(29, -38, 58, -38);
-  fenceRun(16, -38, 16, -23); fenceRun(58, -38, 58, -23);
-  for (const gx of [26, 31]) town.tube('#33404f', gx, 0, -23, 0.14, 3.1, { seg: 8 });
-  town.box('#24324e', 28.5, 2.75, -23, 5.6, 0.35, 0.3);
-  town.box('#24324e', 28.5, 3.1, -23.08, 6.4, 0.85, 0.12);
-  sign('AYUSH COLLEGE · MAIN GATE', 28.5, 3.52, -23, 0, 6.2, 0.75, '#24324e', '#ffd84d');
-  guardBooth(24.8, -24.7, 0);
-  town.box('#5b6472', 17.8, land(17.8, -33) + 0.02, -33, 3.4, 0.1, 11, { line: false });
-  supercar(17.8, -30.3, 0, '#24617a', 2.1, 4.6);
-  supercar(17.8, -35.3, 0, '#f2672a', 2.1, 4.6);
+  fenceRun(16, -31, 26, -31); fenceRun(31, -31, 34, -31); fenceRun(39, -31, 48, -31);
+  fenceRun(16, -46, 58, -46);
+  fenceRun(16, -46, 16, -31); fenceRun(58, -46, 58, -31);
+  for (const gx of [26, 31]) town.tube('#33404f', gx, 0, -31, 0.14, 3.1, { seg: 8 });
+  town.box('#24324e', 28.5, 2.75, -31, 5.6, 0.35, 0.3);
+  town.box('#24324e', 28.5, 3.1, -30.92, 6.4, 0.85, 0.12);
+  sign('AYUSH COLLEGE · MAIN GATE', 28.5, 3.52, -30.84, 0, 6.2, 0.75, '#24324e', '#ffd84d');
+  guardBooth(24.8, -32.7, 0);
+  town.box('#5b6472', 17.8, land(17.8, -40) + 0.02, -40, 3.4, 0.1, 11, { line: false });
+  supercar(17.8, -38.3, 0, '#24617a', 2.1, 4.6);
+  supercar(17.8, -43.3, 0, '#f2672a', 2.1, 4.6);
 
   /* --- AWWFISS: the two-floor office (south-east) --- */
-  town.at(50, land(50, 16), 16, PI, () => {
+  town.at(38, land(38, -19), -19, 0, () => { // office plot in the empty grass north of the east road
     town.box('#b9a48e', 0, -0.4, 0, 16.6, 0.7, 9.6);
     town.box('#dfe6ee', 0, 0.3, 0, 16, 4.2, 9);
     town.box('#24324e', 0, 4.5, 4.4, 16.2, 0.35, 0.3, { line: false });
@@ -759,19 +759,19 @@ window.TOWN_GAME = function (ui) {
     town.box('#f2672a', 0, 2.32, 4.6, 3.6, 0.62, 0.1);
     sign('ANDAR OFFICE HAI · E', 0, 2.63, 4.68, 0, 3.5, 0.54, '#f2672a', '#1a1818');
   });
-  block(50, 16, 16.6, 9.6, 9.2);
-  doors.push({ kind: 'office', x: 50, z: 11.0, home: { stepX: 50, stepZ: 9.9, ry: PI } });
-  town.box('#5b6472', 59, land(59, 16) + 0.02, 16, 4.5, 0.1, 9, { line: false });
-  supercar(59, 12.8, PI / 2, '#e5313f', 4.6, 2.1);
-  supercar(59, 18.6, PI / 2, '#ffd84d', 4.6, 2.1);
-  fenceRun(40, 9, 48, 9); fenceRun(52, 9, 62, 9);
-  fenceRun(40, 23, 62, 23); fenceRun(40, 9, 40, 23); fenceRun(62, 9, 62, 23);
-  for (const gx of [48, 52]) town.tube('#33404f', gx, 0, 9, 0.14, 3.1, { seg: 8 });
-  town.box('#1a1818', 50, 2.75, 9, 4.6, 0.35, 0.3);
-  town.box('#1a1818', 50, 3.1, 8.92, 5.2, 0.85, 0.12);
-  sign('AWWFISS · MAIN GATE', 50, 3.52, 8.84, PI, 5, 0.75, '#1a1818', '#7ff0ff');
-  guardBooth(46.6, 10.7, PI);
-  lamp(43.5, 10.5); pine(60.3, 21.8, 1.1); post(60.3, 21.8, 0.4, 2); buransh(43, 21, 1); post(43, 21, 0.4, 2);
+  block(38, -19, 16.6, 9.6, 9.2);
+  doors.push({ kind: 'office', x: 38, z: -14.1, home: { stepX: 38, stepZ: -12.9, ry: 0 } });
+  town.box('#5b6472', 44, land(44, -18.5) + 0.02, -18.5, 4.5, 0.1, 9, { line: false });
+  supercar(44, -16.2, 0, '#e5313f', 2.1, 4.6);
+  supercar(44, -21.4, 0, '#ffd84d', 2.1, 4.6);
+  fenceRun(29, -12, 36, -12); fenceRun(40, -12, 47, -12);
+  fenceRun(29, -26, 47, -26); fenceRun(29, -26, 29, -12); fenceRun(47, -26, 47, -12);
+  for (const gx of [36, 40]) town.tube('#33404f', gx, 0, -12, 0.14, 3.1, { seg: 8 });
+  town.box('#1a1818', 38, 2.75, -12, 4.6, 0.35, 0.3);
+  town.box('#1a1818', 38, 3.1, -11.92, 5.2, 0.85, 0.12);
+  sign('AWWFISS · MAIN GATE', 38, 3.52, -11.84, 0, 5, 0.75, '#1a1818', '#7ff0ff');
+  guardBooth(34.8, -13.6, 0);
+  lamp(41, -12.8); pine(30.5, -24.5, 1.1); post(30.5, -24.5, 0.4, 2); buransh(45.5, -13.5, 1); post(45.5, -13.5, 0.4, 2);
   const clear = (x, z, r) => roadGap(x, z) > r && lakeAt(x, z) > 1.12 && !(abs(x) < 23 && z < -32 && z > -52)
     && walls.every((w) => (w.r !== undefined ? hypot(x - w.x, z - w.z) > w.r + r : abs(x - w.x) > w.w + r || abs(z - w.z) > w.d + r));
   for (let i = 0, n = 0; i < 900 && n < 62; i++) {
@@ -890,7 +890,7 @@ window.TOWN_GAME = function (ui) {
 
   const C = (a, b) => [new T.Color(a), new T.Color(b)], tint = new T.Color();
   const hue = { sky: C('#d8efff', '#5b6cb4'), ground: C('#c79a78', '#2c2a52'), sun: C('#fff0d2', '#8fa4ee'), fog: C('#f7dcc0', '#2b2c50'), glow: C('#7fa6b8', '#ffd27a'), flat: C('#ffffff', '#d2cbe0') };
-  let nightGoal = document.documentElement.dataset.mode === 'dark' ? 1 : 0;
+  let nightGoal = 0; // the town always opens in daytime; the Night button is there when you want it
   let indoors = () => false;
   function paintLight() {
     const real = night.value, n = indoors() ? real * 0.3 : real, to = (k, c) => c.lerpColors(hue[k][0], hue[k][1], n);
@@ -1151,7 +1151,7 @@ window.TOWN_GAME = function (ui) {
     [14, -20.5], [26, -20], [36, -19.8],                // 35-37 posters park
     [29.2, -22], [29.2, -28.5],                         // 38-39 through the gap between the poster boards
     [-54, -4], [-54, -14], [4.7, 30.5],                // 40-42 rocket pad and cafe
-    [28.5, -24.5], [28.5, -21.8], [50, 10.8], [50, 8.2] // 43-46 college and office main gates, inside and out
+    [28.5, -32.5], [28.5, -21.8], [38, -13.2], [38, -10.8] // 43-46 college and office main gates, inside and out
   ].map(([x, z]) => ({ x, z }));
   const BASE_NODES = NODES.length;
   const ADJ = NODES.map(() => new Set());
@@ -1481,7 +1481,7 @@ window.TOWN_GAME = function (ui) {
       inside = v;
       showRoom(v);
       me.x = v.cx; me.z = v.cz + v.D - 2.5; me.y = 0; me.vy = 0; me.air = false; me.v = 0; me.a = PI;
-      view.yaw = 0; view.pitch = 0.5; view.dist = 7; view.intro = 0; near = undefined;
+      view.yaw = 0; view.pitch = v.camPitch ?? 0.5; view.dist = v.camDist ?? 7; view.intro = 0; near = undefined;
       view.x = me.x; view.y = 1.55; view.z = me.z;
       v.update(clock.value, 0.016);
       follow(0.016, true);
@@ -1524,9 +1524,9 @@ window.TOWN_GAME = function (ui) {
     doors.forEach((d) => {
       const v = d.kind === 'lab' ? rooms.venue('AI Lab', d.home, (S) => rooms.lab(S, rocket), { hello: 'Seven rooms, all working. There is something to try in each one.' })
         : d.kind === 'cafe' ? rooms.venue('Jheel Cafe', d.home, rooms.cafe, { hello: 'Find a seat by the stream. The cat is the manager.' })
-          : d.kind === 'college' ? rooms.venue('Ayush College', d.home, rooms.college, { hello: 'Classes chal rahi hain. Chup chaap andar aaiye.' })
-            : d.kind === 'classes' ? rooms.venue('Classrooms', d.home, rooms.classrooms, { hello: 'Science west mein, computers east mein.' })
-              : d.kind === 'office' ? rooms.venue('AWWFISS Office', d.home, rooms.office, { hello: 'Welcome to AWWFISS. Do floor hai — seedhi beech mein hai.' })
+          : d.kind === 'college' ? rooms.venue('Ayush College', d.home, rooms.college, { hello: 'Classes chal rahi hain. Chup chaap andar aaiye.', camPitch: 0.3, camDist: 5.2 })
+            : d.kind === 'classes' ? rooms.venue('Classrooms', d.home, rooms.classrooms, { hello: 'Science west mein, computers east mein.', camPitch: 0.3, camDist: 5.2 })
+              : d.kind === 'office' ? rooms.venue('AWWFISS Office', d.home, rooms.office, { hello: 'Welcome to AWWFISS. Do floor hai — seedhi beech mein hai.', camPitch: 0.32, camDist: 5.4 })
                 : rooms.venue(d.p.name, d.home, (S) => rooms.SHOPS[rooms.shopOf(d.p)](S, rooms.live.find((l) => l.name === d.p.name)), { hello: 'Look around. The real site is at the counter.' });
       venues.push(v);
       places.push({ x: d.x, z: d.z, r: d.kind === 'shop' ? 3.4 : 2.6, verb: 'Go into', name: d.kind === 'lab' ? 'the AI Lab' : v.name, act: () => enterVenue(v) });
@@ -1587,6 +1587,7 @@ window.TOWN_GAME = function (ui) {
     return want;
   }
   function stepToPoint(n, tx, tz, dt, speed) {
+    if (!isFinite(tx) || !isFinite(tz) || !isFinite(n.x) || !isFinite(n.z)) { n.walkAmt = 0; return true; }
     const dx = tx - n.x, dz = tz - n.z, d = hypot(dx, dz);
     if (d < 0.2) { n.walkAmt = 0; return true; }
     let want = Math.atan2(dx, dz);
@@ -1705,7 +1706,7 @@ window.TOWN_GAME = function (ui) {
     const nearSomeone = hypot(me.x - n.x, me.z - n.z) < 8 || folk.some((o) => o !== n && !o.away && hypot(o.x - n.x, o.z - n.z) < 7);
     return pickOf(nearSomeone ? ['look', 'phone', 'wave', 'stretch', 'look'] : ['look', 'phone', 'stretch', 'look']);
   }
-  const faceTo = (n, x, z, dt) => { n.a += turn(n.a, Math.atan2(x - n.x, z - n.z)) * min(1, dt * 5); };
+  const faceTo = (n, x, z, dt) => { if (!isFinite(x) || !isFinite(z) || !isFinite(n.x) || !isFinite(n.z)) return; n.a += turn(n.a, Math.atan2(x - n.x, z - n.z)) * min(1, dt * 5); };
   function startHome(n) {
     n.goingHome = true; n.leaving = false; if (n.role !== 'walker') { n.mode = 'back'; n.tries = 0; n.bounceY = 0; n.commute = true; } n.talkT = 0; n.enterT = 0; n.homeT = 0;
     if (n.role === 'duel') { DUEL.stage = 'calm'; DUEL.t = 18; } // tomorrow they argue again, from the start
@@ -1788,6 +1789,7 @@ window.TOWN_GAME = function (ui) {
         const b = folk[j];
         if (!onMap(b) || b.leaving || (b.mode === 'settle' && (b.sitting || b.pace))) continue;
         let dx = a.x - b.x, dz = a.z - b.z, d = hypot(dx, dz);
+        if (!isFinite(d)) continue; // one bad position must never poison everyone else
         const m = 0.34 * (a.scale + b.scale);
         if (d >= m) continue;
         const fa = settled(a), fb = settled(b);
@@ -1801,6 +1803,7 @@ window.TOWN_GAME = function (ui) {
     for (const n of folk) { // you, on foot or at the wheel
       if (n.away || n.enterT > 0 || !!n.indoor !== !!inside) continue;
       const dx = n.x - me.x, dz = n.z - me.z, d = hypot(dx, dz) || 0.01;
+      if (!isFinite(dx) || !isFinite(dz)) continue;
       if (driving) {
         if (d > 1.72 || n.pace || (n.sitting && posted(n))) continue;
         move(n, 0, 0, 0.34, false);
@@ -2146,8 +2149,8 @@ window.TOWN_GAME = function (ui) {
   post(-37.2, 28.8, 0.38, 1.2);
   disc(-37.4, 29.7, 1.0, 0.06, '#7fb8c9');
   const pumpWorker = addFolk({ name: 'Ganga', x: -36.3, z: 28.8, a: -PI / 2, top: '#19a974', bottom: '#33404f', skirt: '#ffd84d', dress: true, skin: '#b97a56', hairStyle: 'bun', accent: '#e5313f', role: 'worker', job: 'pump', homeIdx: 2, placeOff: [1.2, 0], act: 'pour', tour: [[-31, 27.4, -31, 30], [-44, 27.2, -44, 30]], lines: ['Paani bhar lo, thanda hai!', 'Pump chalana roz ka kaam hai.', 'Yeh wala paani sabse meetha!', 'Balti bhar gayi, ab chalti hoon.'] });
-  addFolk({ name: 'Guard Ramesh', x: 27, z: -24.3, a: 0, top: '#22304a', bottom: '#1a1818', skin: '#8a5a3c', hairStyle: 'cap', capColor: '#22304a', accent: '#ffd84d', role: 'worker', job: 'guard', homeIdx: 3, tour: [[25.5, -25.5, 29.5, -25.5]], lines: ['Gate pe rukiye, naam likhna hai.', 'College andar hai, seedha jaaiye.', 'Raat ko fence band rehta hai.'] });
-  addFolk({ name: 'Guard Suresh', x: 49, z: 10.4, a: PI, top: '#1a1818', bottom: '#33404f', skin: '#6e4530', hairStyle: 'cap', capColor: '#f2672a', accent: '#7ff0ff', role: 'worker', job: 'guard', homeIdx: 7, tour: [[47.5, 10.8, 50.5, 10.8]], lines: ['Visitor pass dikhaiye.', 'Parking east side hai.', 'AWWFISS mein welcome hai.'] });
+  addFolk({ name: 'Guard Ramesh', x: 27, z: -32.3, a: 0, top: '#22304a', bottom: '#1a1818', skin: '#8a5a3c', hairStyle: 'cap', capColor: '#22304a', accent: '#ffd84d', role: 'worker', job: 'guard', homeIdx: 3, tour: [[25.5, -33.5, 29.5, -33.5]], lines: ['Gate pe rukiye, naam likhna hai.', 'College andar hai, seedha jaaiye.', 'Raat ko fence band rehta hai.'] });
+  addFolk({ name: 'Guard Suresh', x: 34.5, z: -12.9, a: 0, top: '#1a1818', bottom: '#33404f', skin: '#6e4530', hairStyle: 'cap', capColor: '#f2672a', accent: '#7ff0ff', role: 'worker', job: 'guard', homeIdx: 7, tour: [[33.2, -12.9, 35.8, -12.9]], lines: ['Visitor pass dikhaiye.', 'Parking east side hai.', 'AWWFISS mein welcome hai.'] });
   scene.add(model((k) => { k.tube('#24617a', 0, 0, 0, 0.26, 0.5, { seg: 8 }); k.put(CYL(0.7, 8), '#7fb8c9', 0, 0.5, 0, 0.22, 0.06, 0.22, { line: false }); }));
   scene.children[scene.children.length - 1].position.set(-36.7, land(-36.7, 29.6), 29.6);
 
@@ -2410,7 +2413,7 @@ window.TOWN_GAME = function (ui) {
     view.x = mix(view.x, me.x, k); view.y = mix(view.y, me.y + h, k); view.z = mix(view.z, me.z, k);
     let dist = (driving ? 10.5 : 6.6) * (tall ? 1.18 : 1), pitch = view.pitch;
     if (view.intro > 0) { view.intro = max(0, view.intro - dt / 3.2); const q = view.intro ** 2 * (3 - 2 * view.intro); dist = mix(dist, 46, q); pitch = mix(pitch, 0.62, q); }
-    if (inside && inside.walk) { dist = 7.4 * (tall ? 1.2 : 1); pitch = clamp(view.pitch, 0.3, 1.1); } else if (inside) { dist = 11.5 * (tall ? 1.18 : 1); pitch = 0.92; } // dollhouse view: you look down into the room you are in
+    if (inside && inside.walk) { dist = (inside.camDist || 7.4) * (tall ? 1.2 : 1); pitch = clamp(inside.camPitch ?? view.pitch, 0.18, 1.1); } else if (inside) { dist = 11.5 * (tall ? 1.18 : 1); pitch = 0.92; } // dollhouse view: you look down into the room you are in
     const dx = sin(view.yaw) * cos(pitch), dy = sin(pitch), dz = cos(view.yaw) * cos(pitch);
     if (view.intro === 0) for (let s = 0.8; s < dist; s += 0.35) { // step in front of a wall instead of looking through it
       const x = view.x + dx * s, y = view.y + dy * s, z = view.z + dz * s;

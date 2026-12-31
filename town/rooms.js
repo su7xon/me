@@ -424,7 +424,7 @@ window.TOWN_ROOMS = (g) => {
   function college(S) {
     const { k } = S;
     shell(S, { w: 22, d: 16, wall: '#ffe9c4', trim: '#a4552c', floor: '#c9a876', name: 'Ayush College' });
-    const part = (x, z, w, d) => { k.box('#e8d3ae', x, 0, z, w, 2.3, d); S.block(x, z, w, d, 2.3); };
+    const part = (x, z, w, d) => { k.box('#e8d3ae', x, 0, z, w, 3, d); S.block(x, z, w, d, 3); };
     /* separate rooms off a middle corridor: library at the far end, classrooms either side, principal and canteen by the lobby */
     part(-4.5, -5.5, 0.25, 5); part(4.5, -5.5, 0.25, 5); // library sides
     part(-3.15, -3, 2.7, 0.25); part(3.15, -3, 2.7, 0.25); // library front, corridor opening in the middle
@@ -485,9 +485,9 @@ window.TOWN_ROOMS = (g) => {
     S.person('Simran, canteen', 8.4, 2.35, 0, { top: '#ff8fc0', hairStyle: 'long', sitting: true, pose: POSE.sip, prop: 'cup', lines: ['Cold drink thandi hai aaj.', 'Maggi share karte hain?'] });
     S.person('Harsh canteen', 9.15, 1.6, -PI / 2, { top: '#19a974', sitting: true, pose: POSE.eat, prop: 'cup', lines: ['Aaj ka menu best hai!', 'Ek aur samosa please.'] });
     /* lobby: reception, notice board, waiting bench */
-    counter(S, 0, 5.4, 3.6, '#a4552c'); S.sign('RECEPTION', 0, 0.55, 5.88, 0, 2.4, 0.5, '#a4552c', '#fff');
-    chair(S, 0, 4.55, 0, '#7a4a34');
-    S.person('Ritu, reception', 0, 4.55, 0, { top: '#f2c230', bottom: '#33404f', hairStyle: 'bun', sitting: true, pose: POSE.type, lines: ['Goodmorning! Class kahan hai?', 'Principal sir andar hain.', 'ID card dikhaiye please.'] });
+    counter(S, -3.2, 7.4, 3.4, '#a4552c'); S.sign('RECEPTION', -3.2, 0.55, 7.88, 0, 2.4, 0.5, '#a4552c', '#fff');
+    chair(S, -3.2, 6.55, 0, '#7a4a34');
+    S.person('Ritu, reception', -3.2, 6.55, 0, { top: '#f2c230', bottom: '#33404f', hairStyle: 'bun', sitting: true, pose: POSE.type, lines: ['Goodmorning! Class kahan hai?', 'Principal sir andar hain.', 'ID card dikhaiye please.'] });
     k.box('#c9a061', -10.82, 0.9, 5.5, 0.12, 1.6, 2.6); S.sign('NOTICE BOARD', -10.74, 2.05, 5.5, PI / 2, 2.4, 0.45, '#7a4a34', '#fff');
     for (let i = 0; i < 5; i++) k.box('#fffaf0', -10.74, 1.05 + (i % 2) * 0.5, 4.65 + floor(i / 2) * 0.6, 0.04, 0.42, 0.5, { line: false });
     k.box('#7b52c7', 10.5, 0.25, 6.8, 0.9, 0.5, 2.6); k.box('#7b52c7', 10.9, 0.55, 6.8, 0.3, 0.9, 2.6);
@@ -497,7 +497,7 @@ window.TOWN_ROOMS = (g) => {
   function classrooms(S) {
     const { k } = S;
     shell(S, { w: 16, d: 12, wall: '#d5e6c4', trim: '#4f6d8f', floor: '#b98a5e', name: 'Classrooms' });
-    const part = (x, z, w, d) => { k.box('#cfdcc0', x, 0, z, w, 2.3, d); S.block(x, z, w, d, 2.3); };
+    const part = (x, z, w, d) => { k.box('#cfdcc0', x, 0, z, w, 3, d); S.block(x, z, w, d, 3); };
     /* a corridor along the front, two proper rooms behind it */
     part(-6, 2, 4, 0.25); part(-1.25, 2, 2.5, 0.25); part(1.25, 2, 2.5, 0.25); part(6, 2, 4, 0.25); // door gaps at x -4..-2.5 and 2.5..4
     part(0, -2, 0.25, 8); // science | computers divider
@@ -538,8 +538,8 @@ window.TOWN_ROOMS = (g) => {
     const { k } = S, U = 3.3;
     shell(S, { w: 18, d: 12, wall: '#dfe6ee', trim: '#24324e', floor: '#aeb9c6', name: 'AWWFISS Office', planks: false, windows: false, h: 3.4 });
     S.v.upper = { x1: S.v.cx - 9, x2: S.v.cx + 9, z1: S.v.cz - 6, z2: S.v.cz + 0.2, y: U };
-    const part = (x, z, w, d, h = 2.3) => { k.box('#d5dde8', x, 0, z, w, h, d); S.block(x, z, w, d, h); };
-    const partU = (x, z, w, d) => { k.box('#d5dde8', x, U, z, w, 2.3, d); S.block(x, z, w, d, 2.3); };
+    const part = (x, z, w, d, h = 3) => { k.box('#d5dde8', x, 0, z, w, h, d); S.block(x, z, w, d, h); };
+    const partU = (x, z, w, d) => { k.box('#d5dde8', x, U, z, w, 2.8, d); S.block(x, z, w, d, 2.8); };
     /* first floor over the back half; the ground floor's back wall runs under its edge, stairs in the middle */
     k.box('#c9d2dc', 0, U - 0.25, -3, 18, 0.25, 6);
     k.box('#24324e', 0, U - 0.68, 0.06, 7.5, 0.55, 0.12);

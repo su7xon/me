@@ -103,8 +103,7 @@
       }
     }
     if (el.hidden) return; // left while it was loading
-    const dark = document.documentElement.dataset.mode === 'dark';
-    setNight(dark);
+    setNight(false); // always morning on arrival, whatever the site's own light mode is
     game.pause(false);
     game.start();
     load.classList.add('is-done');
