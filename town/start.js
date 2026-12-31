@@ -48,11 +48,18 @@
       <div class="tp__frame">
         <div class="tp__notch"></div>
         <div class="tp__status"><span id="tpClock">--:--</span><span>5G ▂▄▆</span></div>
+        <div class="tp__host" id="tpHost" hidden></div>
         <div class="tp__screen" id="tpScreen"></div>
+        <div class="tp__minibar" id="tpMinibar" hidden>
+          <span class="tp__now" id="tpMiniBarTitle"></span>
+          <button type="button" class="tp__miniBtn" data-mini-toggle aria-label="Play or pause">⏸</button>
+          <button type="button" class="tp__miniBtn" data-mini-stop aria-label="Stop">✕</button>
+        </div>
         <button type="button" class="tp__homebar" id="tpHomeBtn" aria-label="Phone home"><i></i></button>
       </div>
       <div class="tp__flash" id="tpFlash" aria-hidden="true"></div>
-    </div>`;
+    </div>
+    <div class="tp__pillrow"><button type="button" class="town__minipill" id="tpMini" hidden>🎵 <span id="tpMiniTitle"></span><span class="tp__ministop" data-ministop aria-label="Stop">✕</span></button></div>`;
   document.body.append(el);
   const canvas = $('.town__view', el), load = $('.town__load', el), card = $('#townCard'), map = $('#townMap'), useBtn = $('#townUse'), toastBox = $('.town__toast', el), hello = $('#townHello');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -302,16 +309,62 @@
     }
     if (my === tpSearchAbort) box.innerHTML = '<p class="tp__hint">Search is samay nahi ho paya — link paste karke seedha play kar sakte ho.</p>';
   }
+  let tpNowPlaying = null, tpPaused = false, tpFrame = null;
   function tpPlay(raw, title) {
     const s = String(raw || '').trim();
     const m = s.match(/(?:v=|youtu\.be\/|\/embed\/)([\w-]{6,})/) || s.match(/^[\w-]{11}$/);
     const id = m ? (m[1] || m[0]) : '';
-    const box = $('#tpPlayer');
-    if (!box) return;
-    if (!id) { box.innerHTML = '<p class="tp__hint">Link theek nahi laga — sahi YouTube link paste karo.</p>'; return; }
-    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(title || id)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    const status = $('#tpYtStatus');
+    if (!id) { if (status) status.textContent = 'Link theek nahi laga — sahi YouTube link paste karo.'; return; }
+    if (status) status.textContent = 'Abhi chal raha hai: ' + (title || id);
+    const host = $('#tpHost');
+    if (!tpFrame) {
+      tpFrame = document.createElement('iframe');
+      tpFrame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      tpFrame.allowFullscreen = true;
+      host.appendChild(tpFrame);
+    }
+    tpFrame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&enableapi=1`;
+    tpFrame.title = title || id;
+    host.hidden = false;
+    tpNowPlaying = { id, title: title || id };
+    tpPaused = false;
+    tpSyncMini();
     tpBeat(880, 0.08, 0.04, 'triangle');
   }
+  function tpStop() {
+    tpNowPlaying = null; tpPaused = false;
+    if (tpFrame) tpFrame.src = 'about:blank';
+    const host = $('#tpHost'); if (host) host.hidden = true;
+    tpSyncMini();
+  }
+  function tpPauseToggle() {
+    if (!tpFrame || !tpFrame.contentWindow || !tpNowPlaying) return;
+    tpPaused = !tpPaused;
+    tpFrame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: tpPaused ? 'pauseVideo' : 'playVideo', args: '' }), 'https://www.youtube-nocookie.com');
+    tpSyncMini();
+  }
+  function tpSyncMini() {
+    const show = !!tpNowPlaying;
+    const bar = $('#tpMinibar'), pill = $('#tpMini');
+    if (bar) bar.hidden = !show;
+    if (pill) pill.hidden = !show || !phoneEl.hidden;
+    if (show) {
+      const t1 = $('#tpMiniBarTitle'), t2 = $('#tpMiniTitle'), tg = $('[data-mini-toggle]');
+      if (t1) t1.textContent = tpNowPlaying.title;
+      if (t2) t2.textContent = tpNowPlaying.title;
+      if (tg) tg.textContent = tpPaused ? '▶' : '⏸';
+    }
+  }
+  $('#tpMinibar').addEventListener('click', (e) => {
+    if (e.target.closest('[data-mini-stop]')) tpStop();
+    else if (e.target.closest('[data-mini-toggle]')) tpPauseToggle();
+  });
+  $('#tpMini').addEventListener('click', (e) => {
+    if (e.target.closest('[data-ministop]')) { tpStop(); return; }
+    openPhone();
+    tpShow('youtube');
+  });
   function tpShow(name) {
     tpScreenName = name;
     tpSearchAbort++;
@@ -332,7 +385,7 @@
     } else if (name === 'youtube') {
       tpScreen.innerHTML = `
         <div class="tp__head">YouTube</div>
-        <div class="tp__player" id="tpPlayer"><p class="tp__hint">Neeche se koi video ya gaana chuno</p></div>
+        <p class="tp__hint" id="tpYtStatus">Neeche se koi video ya gaana chuno — phone band karne pe bhi bajta rahega.</p>
         <div class="tp__presets">
           <button type="button" data-preset="aqz-KE-bpKQ" data-title="Big Buck Bunny">🍿 Big Buck Bunny (film)</button>
           <button type="button" data-preset="kJQP7kiw5Fk" data-title="Despacito">🎵 Despacito — gaana</button>
@@ -391,6 +444,7 @@
     if (!card.hidden) closeCard();
     if (!map.hidden) closeMap();
     phoneEl.hidden = false;
+    tpSyncMini();
     const pb = $('[data-do="phone"]', el); if (pb) pb.setAttribute('aria-pressed', 'true');
     game.pause(true);
     hello.classList.remove('on');
@@ -404,6 +458,7 @@
     if (phoneEl.hidden) return;
     phoneEl.hidden = true;
     tpStopCall();
+    tpSyncMini(); // a song that is playing carries on in the little pill, even with the phone shut
     clearInterval(tpClockT); tpClockT = 0;
     const pb = $('[data-do="phone"]', el); if (pb) pb.setAttribute('aria-pressed', 'false');
     if (!silent && game && card.hidden && map.hidden) { game.pause(false); canvas.focus({ preventScroll: true }); }
