@@ -241,7 +241,8 @@
   })();
 
   /* ---------- The rolling number ---------- */
-  const digits = [];
+  const digits = [], marks = [];
+  let rolled = false;
   if (!still && numberEl.animate) {
     const text = numberEl.textContent.trim();
     numberEl.textContent = '';
@@ -250,17 +251,22 @@
       const col = document.createElement('span');
       col.className = 'crowd__col';
       if (/\d/.test(ch)) {
-        const strip = document.createElement('span'), last = place * 10 + Number(ch); // later digits spin further
+        const strip = document.createElement('span'), last = place * 10 + Number(ch); // later digits spin further, and all start blank
         strip.className = 'crowd__strip';
-        for (let i = 0; i <= last; i++) { const s = document.createElement('span'); s.textContent = i % 10; strip.append(s); }
+        for (let i = 0; i <= last; i++) { const s = document.createElement('span'); s.textContent = i ? i % 10 : '\u00a0'; strip.append(s); }
         col.append(strip); digits.push({ strip, last }); place++;
-      } else col.textContent = ch;
+      } else { col.textContent = ch; col.style.opacity = 0; marks.push(col); }
       numberEl.append(col);
     }
   }
-  const roll = () => digits.forEach(({ strip, last }, i) => strip.animate(
+  const roll = () => {
+    if (rolled) return;
+    rolled = true;
+    marks.forEach((m) => m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 500, fill: 'forwards' }));
+    digits.forEach(({ strip, last }, i) => strip.animate(
     [{ transform: 'translateY(0)' }, { transform: `translateY(${-last}em)` }],
-    { duration: 2300 + i * 180, easing: 'cubic-bezier(0.3, 0, 0.1, 1)', fill: 'forwards' }));
+    { duration: 2300 + i * 180, easing: 'cubic-bezier(0.2, 0.3, 0.1, 1)', fill: 'forwards' }));
+  };
 
   /* ---------- Wiring ---------- */
   function resize() {
@@ -277,17 +283,18 @@
   resize();
   new ResizeObserver(resize).observe(root);
 
-  function toGraph() { timer = 0; go('graph', 2600); roll(); }
+  function toGraph() { timer = 0; go('graph', 2600); }
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     if (visible && (moving || mouse.on)) wake();
     climber.wake();
+    if (visible && e.intersectionRatio > 0.2) roll(); // as soon as the heading is on screen
     if (visible && !started && !still && e.intersectionRatio > 0.45) {
       started = true;
       go('icon', 2000);
       timer = setTimeout(toGraph, 2700);
     }
-  }, { threshold: [0, 0.5] }).observe(root);
+  }, { threshold: [0, 0.25, 0.5] }).observe(root);
 
   const order = ['graph', 'word', 'icon'];
   button.addEventListener('click', () => {
