@@ -103,6 +103,7 @@ html.torch .glow { display: block; }
 .hall__nav button::before { content: ''; width: 16px; height: 24px; border: 2px solid #f4eee6; border-radius: 8px 8px 0 0; opacity: 0.55; transition: height 0.35s var(--e-spring), background-color 0.3s ease; }
 .hall__nav button[data-on]::before { height: 32px; opacity: 1; background: #ffb27d; border-color: #ffb27d; }
 @media (max-width: 759px) {
+  .hall h2 { font-size: clamp(2.4rem, 12vw, 3.4rem); }
   .is-live .hall__photos img { max-width: 84vw; max-height: 48svh; }
   .is-live .hall__photos img + img { right: -3%; bottom: -16%; max-width: 40%; }
   .is-live .hall__text { width: 86vw; text-align: center; }

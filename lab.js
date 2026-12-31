@@ -152,10 +152,10 @@
     }
 
     function draw() {
-      const vx = W / 2 - px * 70, vy = H * 0.5 - py * 36;
+      const vx = W / 2 - px * 70, vy = H * (small ? 0.46 : 0.5) - py * 36;
       ctx.fillStyle = '#0c0a0a';
       ctx.fillRect(0, 0, W, H);
-      const half = small ? 210 : 245, floor = H * 0.62, top = small ? 150 : 190;
+      const half = small ? Math.max(210, W * 0.62) : 245, floor = H * (small ? 0.66 : 0.62), top = 190;
       const last = Math.min(WALLS.length - 1, Math.ceil(cam) + 4);
       for (let i = last; i >= 0; i--) {
         const z = (cam - i - 0.55) * D;        // wall i closes off room i
