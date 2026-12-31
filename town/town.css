@@ -162,8 +162,18 @@ html:has(.in-town) { scrollbar-gutter: auto; } /* the town uses the full width *
 @keyframes tpBar { from { height: 10px; } to { height: 34px; } }
 .tp__endcall { background: #e5313f; color: #fff; border: 0; border-radius: 999px; padding: 0.85rem 1.6rem; font: inherit; font-weight: 800; cursor: pointer; margin-top: 1rem; min-height: 48px; }
 .tp__caption { min-height: 3.2em; color: #cfe3f5; font-size: 1.02rem; padding: 0 0.4rem; }
-.tp__player { aspect-ratio: 16/9; background: #000; border-radius: 14px; overflow: hidden; display: grid; place-items: center; margin-bottom: 0.8rem; }
-.tp__player iframe { width: 100%; height: 100%; border: 0; }
+.tp__host { aspect-ratio: 16/9; background: #000; flex: none; }
+.tp__host[hidden] { display: none; }
+.tp__host iframe { width: 100%; height: 100%; border: 0; display: block; }
+.tp__minibar { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; background: #1b2129; border-top: 1px solid #2b3542; }
+.tp__minibar[hidden] { display: none; }
+.tp__now { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem; font-weight: 700; }
+.tp__miniBtn { background: #2b3542; color: #eef2f6; border: 0; border-radius: 999px; width: 38px; height: 38px; font-size: 1rem; cursor: pointer; flex: none; padding: 0; }
+.tp__pillrow { position: absolute; left: 50%; translate: -50% 0; bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px)); pointer-events: none; z-index: 31; }
+.town__minipill { pointer-events: auto; display: flex; align-items: center; gap: 0.5rem; background: #101418; color: #eef2f6; border: 1px solid #2b3542; border-radius: 999px; padding: 0.55rem 1rem; font: inherit; font-weight: 700; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4); cursor: pointer; max-width: 82vw; }
+.town__minipill[hidden] { display: none; }
+#tpMiniTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46vw; }
+.tp__ministop { background: #e5313f; color: #fff; border-radius: 99px; width: 26px; height: 26px; display: grid; place-items: center; font-size: 0.8rem; flex: none; }
 .tp__presets { display: grid; gap: 0.5rem; margin-bottom: 0.8rem; }
 .tp__presets button { background: #1b2129; border: 1px solid #2b3542; color: #eef2f6; border-radius: 12px; padding: 0.7rem 0.9rem; font: inherit; font-weight: 700; cursor: pointer; text-align: left; min-height: 48px; }
 .tp__ytform { display: flex; gap: 0.5rem; margin-bottom: 0.6rem; }
